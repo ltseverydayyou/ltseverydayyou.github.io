@@ -250,6 +250,18 @@
       "status": "supported"
     },
     {
+      "id": "fnaf-world-multiplayer-maxed",
+      "name": "FNaF World Multiplayer - Maxed Unlocks",
+      "scriptUrl": "https://raw.githubusercontent.com/ltseverydayyou/uuuuuuu/refs/heads/main/FnafWorldMaxed.luau",
+      "placeIds": [
+        "116192088324578"
+      ],
+      "universeIds": [
+        "10743048214"
+      ],
+      "status": "supported"
+    },
+    {
       "id": "fnf-multiverse",
       "name": "Autoplayer",
       "scriptUrl": "https://raw.githubusercontent.com/ltseverydayyou/uuuuuuu/refs/heads/main/FNF%20Multiverse.luau",
@@ -589,18 +601,6 @@
       "name": "Vyperia Aimbot",
       "scriptUrl": "https://raw.githubusercontent.com/ltseverydayyou/uuuuuuu/refs/heads/main/NewAimbot.lua",
       "imageUrl": "https://raw.githubusercontent.com/ltseverydayyou/ltseverydayyou.github.io/refs/heads/main/images/VyperiaAimbot.png",
-      "status": "supported"
-    },
-    {
-      "id": "fnaf-world-multiplayer-maxed",
-      "name": "FNaF World Multiplayer - Maxed Unlocks",
-      "scriptUrl": "https://raw.githubusercontent.com/ltseverydayyou/uuuuuuu/refs/heads/main/FnafWorldMaxed.luau",
-      "placeIds": [
-        "116192088324578"
-      ],
-      "universeIds": [
-        "10743048214"
-      ],
       "status": "supported"
     }
   ]
