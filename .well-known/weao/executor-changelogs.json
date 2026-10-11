@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-10T06:14:26.826Z",
+  "fetchedAt": "2026-10-11T22:18:50.852Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -29223,8 +29223,8 @@
         "title": "Volcano",
         "trackerId": "WEAO57c866d0",
         "_id": "681baa53ab565e11d3feba0e",
-        "version": "v3.2.4.1",
-        "updatedDate": "10/09/2026 at 1:40 AM UTC",
+        "version": "v3.2.5.1",
+        "updatedDate": "10/11/2026 at 7:15 AM UTC",
         "changelogs": {
           "trackerId": "WEAO57c866d0",
           "name": "volcano",
@@ -29741,9 +29741,17 @@
               "date": "2026-10-09T01:40:08.782Z",
               "supportedRobloxVersion": "version-cec3ad5889b447cf",
               "updated": true
+            },
+            {
+              "version": "v3.2.5",
+              "changelog": "[>] Improved `replicatesignal` reliability\n[>] Fixed rare Drawing Library crashes\n[>] Hardened security vulnerabilities; Myriad Vulnerability test score: 100/100",
+              "timestamp": 1791701530509,
+              "date": "2026-10-11T06:52:10.509Z",
+              "supportedRobloxVersion": "version-cec3ad5889b447cf",
+              "updated": true
             }
           ],
-          "count": 64
+          "count": 65
         }
       },
       "WEAO622afd8b": {
