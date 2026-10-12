@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-11T22:18:50.852Z",
+  "fetchedAt": "2026-10-12T01:35:41.242Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -2431,8 +2431,8 @@
         "title": "Velocity",
         "trackerId": "WEAO4a1e0747",
         "_id": "680eaddf8b44717c060fcf8d",
-        "version": "1.4.9",
-        "updatedDate": "10/09/2026 at 10:16 PM UTC",
+        "version": "1.5.1",
+        "updatedDate": "10/11/2026 at 10:08 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1e0747",
           "name": "velocity",
@@ -28237,9 +28237,25 @@
               "date": "2026-10-09T22:16:56.405Z",
               "supportedRobloxVersion": "version-cec3ad5889b447cf",
               "updated": true
+            },
+            {
+              "version": "1.5.0",
+              "changelog": "Luau updated to luau 0.742\nResynced all fast flags to match Roblox\nFixed execution freezing the entire game\nUpdated the decompiler to support opcodes for bytecode version v13 & v14 ( Decompiler version is now 1.0.3 )\nAdded a Roblox version check into the injector to prevent idiots from injecting into an older client and intentionally crashes themself because their IQ is way to low to know to update their Client, even though they see a Roblox update yet they chose not to update their Roblox\nFixed code generation output bugs with the Decompiler incorrectly showing logic\n---------------\nVelocity is now version 1.5.0\nClose the UI and reopen to apply the update.",
+              "timestamp": 1791636347332,
+              "date": "2026-10-10T12:45:47.332Z",
+              "supportedRobloxVersion": "version-cec3ad5889b447cf",
+              "updated": true
+            },
+            {
+              "version": "1.5.1",
+              "changelog": "Fixed restorefunction crashing when called inside a hook and being called on an original\nFixed restorefunction not correctly restoring hookmetatable hook\nFixed memory leaks\nFixed raknet hooks not being cleared correctly\nFixed getsenv not respecting the GC\nFixed gethiddenproperty failing on Myriad test (back to 100%)\nFixed getactorthreads\n---------------\nVelocity is now version 1.5.1\nClose the UI and reopen to apply the update.",
+              "timestamp": 1791756531428,
+              "date": "2026-10-11T22:08:51.428Z",
+              "supportedRobloxVersion": "version-cec3ad5889b447cf",
+              "updated": true
             }
           ],
-          "count": 3225
+          "count": 3227
         }
       },
       "WEAO1af938a2": {
@@ -31416,8 +31432,8 @@
         "title": "Madium",
         "trackerId": "WEAO4a1j38nv",
         "_id": "69f25c438d1db84cb50c8cfe",
-        "version": "2.4.6",
-        "updatedDate": "10/09/2026 at 1:09 PM UTC",
+        "version": "2.5.3",
+        "updatedDate": "10/11/2026 at 7:50 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1j38nv",
           "name": "madium",
@@ -31792,9 +31808,65 @@
               "date": "2026-10-09T13:09:30.933Z",
               "supportedRobloxVersion": "version-cec3ad5889b447cf",
               "updated": true
+            },
+            {
+              "version": "2.4.7",
+              "changelog": "Ding, dong, 🚪 🔔 , what's that, another Luau release??? Luau 0.741 -> 0.742 this got buuurp me slapping my belly very cute loud fart and farting loud burp😂😂✌️✌️god I'm so gassy😂 loud fart ahh my stinky gurgle ✌️gas is coming outpsshhhhh oooh i think i need some gas release..😂pushes big belly oooahgh ...✌️✌️BUUURRPP😂 FAAARTTTTohhh..gurgle😂✌️Ooohh it was so good ... Hey buddy. How about you help me... buurp fuel more gas..? 😂Plase?... Ok. ✌️✌️fart bring me 67 mangoes covered✌️😂In mustard.inhale NOW. or else.fart",
+              "timestamp": 1791593301386,
+              "date": "2026-10-10T00:48:21.386Z",
+              "supportedRobloxVersion": "version-cec3ad5889b447cf",
+              "updated": true
+            },
+            {
+              "version": "2.4.8",
+              "changelog": "Raknet more like Fartnet 🤣 (Raknet fixes)",
+              "timestamp": 1791691522242,
+              "date": "2026-10-11T04:05:22.242Z",
+              "supportedRobloxVersion": "version-cec3ad5889b447cf",
+              "updated": true
+            },
+            {
+              "version": "2.4.9",
+              "changelog": "- Added a new animated Madium theme (now the default), the old one is now Madium Classic\n- Added 3 new animated themes: Olemad, Lxzp and Zerodetections\n- Animated themes are now at the top of the theme list\n- Added a Language option in Settings (21 languages) ( Not everything is translated )\n- Added the changelog to the home page\n- Added the Madium version and changelog to the setup screen\n- Reworked the setup screen so everything fits without scrolling\n- New loading screen with a quick logo glimmer, and the UI opens faster\n- Fixed the logo and icons disappearing on the Light theme\n- Fixed the status bar showing file info outside of the editor\n- Fixed the status bar always showing \"Spaces: 4\" instead of your tab size\n- Fixed the sidebar position and width not matching Settings\n- Fixed the layout breaking when the window was too small\n- Fixed badges overlapping the download button on the Versions page\n- Fixed the home page having no space at the bottom",
+              "timestamp": 1791733622728,
+              "date": "2026-10-11T15:47:02.728Z",
+              "supportedRobloxVersion": "version-cec3ad5889b447cf",
+              "updated": true
+            },
+            {
+              "version": "2.5.0",
+              "changelog": "- Added Israel Theme",
+              "timestamp": 1791735002818,
+              "date": "2026-10-11T16:10:02.818Z",
+              "supportedRobloxVersion": "version-cec3ad5889b447cf",
+              "updated": true
+            },
+            {
+              "version": "2.5.1",
+              "changelog": "- Fixed debug.getmetatable to accept all Luau value types",
+              "timestamp": 1791741002781,
+              "date": "2026-10-11T17:50:02.781Z",
+              "supportedRobloxVersion": "version-cec3ad5889b447cf",
+              "updated": true
+            },
+            {
+              "version": "2.5.2",
+              "changelog": "- Mb forgot to add other fix",
+              "timestamp": 1791741182756,
+              "date": "2026-10-11T17:53:02.756Z",
+              "supportedRobloxVersion": "version-cec3ad5889b447cf",
+              "updated": true
+            },
+            {
+              "version": "2.5.3",
+              "changelog": "- Fixed Drawing objects never rendering.",
+              "timestamp": 1791748202873,
+              "date": "2026-10-11T19:50:02.873Z",
+              "supportedRobloxVersion": "version-cec3ad5889b447cf",
+              "updated": true
             }
           ],
-          "count": 46
+          "count": 53
         }
       },
       "WEAO76ngr5y7": {
@@ -31815,8 +31887,8 @@
         "title": "Real",
         "trackerId": "WEAO4a1f93j6",
         "_id": "6a5095abbb457d55d62f8061",
-        "version": "2.7.5",
-        "updatedDate": "10/07/2026 at 5:03 PM UTC",
+        "version": "2.7.6",
+        "updatedDate": "10/11/2026 at 3:03 AM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1f93j6",
           "name": "real",
@@ -32309,9 +32381,17 @@
               "date": "2026-10-07T17:03:05.609Z",
               "supportedRobloxVersion": "version-cec3ad5889b447cf",
               "updated": true
+            },
+            {
+              "version": "2.7.6",
+              "changelog": "Sync to upstream/release/742 (#3038)\r\nDing, dong, 🚪 🔔 , what's that, another Luau release???\r\n\r\n* Luau 0.741 -> 0.742\r\n* Added support for RBXTransport (fixed raknet) and added RakNet.TransportChannel)\r\n* Removed hyperion's page encryption to make roblox faster\r\n* Fixed a cleanup issue\r\n* Fixed internal ui not being toggleable\r\n* Fixed Taskscheduler pointer offset being wrong 💔 (fixed getfpscap, setfpscap and Drawing)\r\n* Fixed Drawing images not working (fixed unnamed esp's color picker)\r\n* Fixed an issue with return values from debug.getproto\r\n* Fixed a rare delay crash",
+              "timestamp": 1791687838472,
+              "date": "2026-10-11T03:03:58.472Z",
+              "supportedRobloxVersion": "version-cec3ad5889b447cf",
+              "updated": true
             }
           ],
-          "count": 61
+          "count": 62
         }
       },
       "WEAO4ef9k768": {
@@ -32716,8 +32796,8 @@
         "title": "Madius",
         "trackerId": "WEAO957nhh9s",
         "_id": "6aa12a9285a6e208beacc14b",
-        "version": "1.11.3-beta",
-        "updatedDate": "09/30/2026 at 5:14 PM UTC",
+        "version": "1.11.4-beta",
+        "updatedDate": "10/10/2026 at 2:11 AM UTC",
         "changelogs": {
           "trackerId": "WEAO957nhh9s",
           "name": "rbxcli",
@@ -33626,9 +33706,17 @@
               "date": "2026-09-30T17:14:41.712Z",
               "supportedRobloxVersion": "version-02c37bc51a384b8f",
               "updated": true
+            },
+            {
+              "version": "1.11.4-beta",
+              "changelog": "\"Looping the (back)rooms—but no exit is to be found.\"\n  — Claude Haiku 5.5\n\nUpdate took longer (took a detour into training an AI for the MCP's memory system, still WIP!), sorry y'all; mainly stuck in sidequests to improve usage experience than core features :>\n\n- Temporarily removed gc.getgc while we fix it due to Luau 0.738 partially changing how GC is traversed.\n\n+ Updated SecondNewtonLaw/Fission to build 1.0.1-beta from dev.\n|--> Improved decompiler lifting.\n|--> Replaced 'local' declarations with 'const' declarations when they're only read in output.\n|--> Improved decompiler rewriters.\n\\--> Improved decompiler output correctness.\n\n",
+              "timestamp": 1791598311127,
+              "date": "2026-10-10T02:11:51.127Z",
+              "supportedRobloxVersion": "version-cec3ad5889b447cf",
+              "updated": true
             }
           ],
-          "count": 113
+          "count": 114
         }
       }
     }
