@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-12T18:45:53.889Z",
+  "fetchedAt": "2026-10-13T01:09:28.322Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -30669,8 +30669,8 @@
         "title": "MacSploit",
         "trackerId": "WEAO10179289",
         "_id": "692794d789eb1e034ad699c3",
-        "version": "742.3",
-        "updatedDate": "10/08/2026 at 10:01 AM UTC",
+        "version": "742.2",
+        "updatedDate": "10/13/2026 at 12:26 AM UTC",
         "changelogs": {
           "trackerId": "WEAO10179289",
           "name": "macsploit",
@@ -31027,9 +31027,17 @@
               "date": "2026-10-08T10:01:23.175Z",
               "supportedRobloxVersion": "version-f9247f9560044102",
               "updated": true
+            },
+            {
+              "version": "742.2",
+              "changelog": "- changed prompt security to activate on the transaction itself instead of the prompt.\n- fixed an issue with getconnections where once_connection was improperly updated\n- fixed an issue where getcallbackvalue crashed due to offests issue\n- fixed an issue with websockets where it does not follow sunc redirect bcz the location is https not wss",
+              "timestamp": 1791851168560,
+              "date": "2026-10-13T00:26:08.560Z",
+              "supportedRobloxVersion": "version-f9247f9560044102",
+              "updated": true
             }
           ],
-          "count": 44
+          "count": 45
         }
       },
       "WEAO8c4f2b91": {
