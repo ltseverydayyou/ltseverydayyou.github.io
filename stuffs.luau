@@ -222,7 +222,7 @@ local __lt = (function()
 	if typeof(loader) ~= "function" then
 		error("Service resolver loader unavailable")
 	end
-	local resolverSource, resolverFetchErr = httpGetText("https://ltseverydayyou.github.io/ServiceResolver.luau")
+	local resolverSource, resolverFetchErr = httpGetText("https://gitlab.com/ltseverydayyou/ltseverydayyou.github.io/-/raw/main/ServiceResolver.luau")
 	if not resolverSource then
 		error("Service resolver failed to fetch: " .. tostring(resolverFetchErr))
 	end
@@ -699,15 +699,15 @@ end);]]
 	end;
 end);]]
 safeCall(function()
-	runRemote("https://raw.githubusercontent.com/ltseverydayyou/uuuuuuu/refs/heads/main/DeltaCustomizationModule.luau")
+	runRemote("https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/DeltaCustomizationModule.luau")
 	--(loadstring(game:HttpGet("https://pastebin.com/raw/62ZF2Thh")))();
 end)
 safeCall(function()
 	--getgenv().ActivateAprilMode = true;
-	--(loadstring(game:HttpGet("https://raw.githubusercontent.com/ltseverydayyou/Nameless-Admin/main/Source.lua")))();
-	runRemote("https://raw.githubusercontent.com/ltseverydayyou/Nameless-Admin/main/NA%20testing.lua")
+	--(loadstring(game:HttpGet("https://gitlab.com/ltseverydayyou/Nameless-Admin/-/raw/main/Source.lua")))();
+	runRemote("https://gitlab.com/ltseverydayyou/Nameless-Admin/-/raw/main/NA%20testing.lua")
 	--(loadstring(game:HttpGet("https://raw.githubusercontent.com/FilteringEnabled/FE/refs/heads/main/executor")))();
-	--(loadstring(game:HttpGet("https://raw.githubusercontent.com/ltseverydayyou/Nameless-Admin/refs/heads/main/NAVerPicker.luau")))();
+	--(loadstring(game:HttpGet("https://gitlab.com/ltseverydayyou/Nameless-Admin/-/raw/main/NAVerPicker.luau")))();
 end)
 safeCall(function()
 	local function setupCharacter(c)
@@ -862,6 +862,6 @@ safeCall(function()
 			IconsOff = Color3.fromRGB(100, 100, 100),
 			Fade = false,
 		}
-		runRemote("https://raw.githubusercontent.com/ltseverydayyou/uuuuuuu/refs/heads/main/CodexClickbait.lua")
+		runRemote("https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/CodexClickbait.lua")
 	end
 end)

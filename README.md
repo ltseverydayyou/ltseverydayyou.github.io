@@ -8,8 +8,8 @@ Executor-only Luau helpers.
 ## Load
 
 ```luau
-local SR = loadstring(game:HttpGet("https://raw.githubusercontent.com/ltseverydayyou/ltseverydayyou.github.io/refs/heads/main/ServiceResolver.luau"))()
-local UIP = loadstring(game:HttpGet("https://raw.githubusercontent.com/ltseverydayyou/ltseverydayyou.github.io/refs/heads/main/UIprotector.luau"))()
+local SR = loadstring(game:HttpGet("https://gitlab.com/ltseverydayyou/ltseverydayyou.github.io/-/raw/main/ServiceResolver.luau"))()
+local UIP = loadstring(game:HttpGet("https://gitlab.com/ltseverydayyou/ltseverydayyou.github.io/-/raw/main/UIprotector.luau"))()
 ```
 
 ## Proper UI Usage
@@ -17,7 +17,7 @@ local UIP = loadstring(game:HttpGet("https://raw.githubusercontent.com/ltseveryd
 Create your UI first, then protect it:
 
 ```luau
-local UIP = loadstring(game:HttpGet("https://raw.githubusercontent.com/ltseverydayyou/ltseverydayyou.github.io/refs/heads/main/UIprotector.luau"))()
+local UIP = loadstring(game:HttpGet("https://gitlab.com/ltseverydayyou/ltseverydayyou.github.io/-/raw/main/UIprotector.luau"))()
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "MyUI"
@@ -53,7 +53,7 @@ UIP.protectUI(button, {
 ## ServiceResolver Usage
 
 ```luau
-local SR = loadstring(game:HttpGet("https://raw.githubusercontent.com/ltseverydayyou/ltseverydayyou.github.io/refs/heads/main/ServiceResolver.luau"))()
+local SR = loadstring(game:HttpGet("https://gitlab.com/ltseverydayyou/ltseverydayyou.github.io/-/raw/main/ServiceResolver.luau"))()
 
 local Players = SR.cs("Players", cloneref)
 local RunService = SR.gs("RunService")
@@ -232,8 +232,8 @@ Put this in autoexec if you want `stuffs.luau` and `game_checker.luau` to load a
 local queueOnTeleport = true
 
 local urls = {
-	"https://raw.githubusercontent.com/ltseverydayyou/ltseverydayyou.github.io/refs/heads/main/stuffs.luau",
-	"https://raw.githubusercontent.com/ltseverydayyou/ltseverydayyou.github.io/refs/heads/main/game_checker.luau",
+	"https://gitlab.com/ltseverydayyou/ltseverydayyou.github.io/-/raw/main/stuffs.luau",
+	"https://gitlab.com/ltseverydayyou/ltseverydayyou.github.io/-/raw/main/game_checker.luau",
 }
 
 local loaded: { [string]: boolean } = {}
