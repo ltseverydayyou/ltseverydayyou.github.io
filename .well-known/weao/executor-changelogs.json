@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-14T11:30:43.153Z",
+  "fetchedAt": "2026-10-14T16:49:40.475Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -31928,7 +31928,7 @@
         "trackerId": "WEAO4a1f93j6",
         "_id": "6a5095abbb457d55d62f8061",
         "version": "2.7.6",
-        "updatedDate": "10/11/2026 at 3:03 AM UTC",
+        "updatedDate": "10/14/2026 at 8:52 AM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1f93j6",
           "name": "real",
@@ -32429,17 +32429,25 @@
               "date": "2026-10-11T03:03:58.472Z",
               "supportedRobloxVersion": "version-cec3ad5889b447cf",
               "updated": true
+            },
+            {
+              "version": "2.7.6",
+              "changelog": "Sync to upstream/release/742 (#3038)\r\nDing, dong, 🚪 🔔 , what's that, another Luau release???\r\n\r\n* Luau 0.741 -> 0.742\r\n* Added support for RBXTransport (fixed raknet) and added RakNet.TransportChannel)\r\n* Removed hyperion's page encryption to make roblox faster\r\n* Fixed a cleanup issue\r\n* Fixed internal ui not being toggleable\r\n* Fixed Taskscheduler pointer offset being wrong 💔 (fixed getfpscap, setfpscap and Drawing)\r\n* Fixed Drawing images not working (fixed unnamed esp's color picker)\r\n* Fixed an issue with return values from debug.getproto\r\n* Fixed a rare delay crash",
+              "timestamp": 1791967961914,
+              "date": "2026-10-14T08:52:41.914Z",
+              "supportedRobloxVersion": "version-cec3ad5889b447cf",
+              "updated": false
             }
           ],
-          "count": 62
+          "count": 63
         }
       },
       "WEAO4ef9k768": {
         "title": "Axis",
         "trackerId": "WEAO4ef9k768",
         "_id": "6a8fee3adb361db6523cd934",
-        "version": "0.4.8-55e0018a57de7c12",
-        "updatedDate": "10/07/2026 at 5:02 PM UTC",
+        "version": "0.4.8-55e0018a1d22ced2",
+        "updatedDate": "10/13/2026 at 10:05 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4ef9k768",
           "name": "axis",
@@ -32580,9 +32588,17 @@
               "date": "2026-10-07T17:02:49.281Z",
               "supportedRobloxVersion": "version-cec3ad5889b447cf",
               "updated": true
+            },
+            {
+              "version": "0.4.8-55e0018a1d22ced2",
+              "changelog": "Updated to version-7a0c6d10fcb34a2c",
+              "timestamp": 1791929140044,
+              "date": "2026-10-13T22:05:40.044Z",
+              "supportedRobloxVersion": "version-7a0c6d10fcb34a2c",
+              "updated": true
             }
           ],
-          "count": 17
+          "count": 18
         }
       },
       "WEAO28fj47ht": {
