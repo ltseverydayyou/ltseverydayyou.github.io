@@ -11885,7 +11885,7 @@
                                 <span class="mcp-download__arrow" aria-hidden="true">↓</span>
                             </a>
                             <div class="mcp-link-row">
-                                <a class="mcp-link" data-mcp-release-link href="https://github.com/ltseverydayyou/roblox-mcp-bridge/releases/latest"
+                                <a class="mcp-link" data-mcp-release-link href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases"
                                     target="_blank" rel="noopener noreferrer">Release notes ↗</a>
                                 <a class="mcp-link" href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge"
                                     target="_blank" rel="noopener noreferrer">Source code ↗</a>
@@ -11919,7 +11919,7 @@
                         <span class="mcp-download__arrow" aria-hidden="true">↓</span>
                     </a>
                     <div class="mcp-link-row">
-                        <a class="mcp-link" href="https://github.com/ltseverydayyou/WindowsCompressor/releases/latest" target="_blank" rel="noopener noreferrer">Release notes ↗</a>
+                        <a class="mcp-link" href="https://gitlab.com/ltseverydayyou/WindowsCompressor/-/releases" target="_blank" rel="noopener noreferrer">Release notes ↗</a>
                         <a class="mcp-link" href="https://gitlab.com/ltseverydayyou/WindowsCompressor" target="_blank" rel="noopener noreferrer">Source code ↗</a>
                     </div>
                 </div>
@@ -11969,7 +11969,7 @@
                                 <span class="mcp-download__arrow" aria-hidden="true">↓</span>
                             </a>
                             <div class="mcp-link-row">
-                                <a class="mcp-link" data-mcp-release-link href="https://github.com/ltseverydayyou/roblox-mcp-bridge/releases/latest"
+                                <a class="mcp-link" data-mcp-release-link href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases"
                                     target="_blank" rel="noopener noreferrer">View release ↗</a>
                                 <a class="mcp-link" href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge"
                                     target="_blank" rel="noopener noreferrer">GitLab repo ↗</a>
@@ -12001,7 +12001,7 @@
                                 <span class="mcp-download__arrow" aria-hidden="true">↓</span>
                             </a>
                             <div class="mcp-link-row">
-                                <a class="mcp-link" href="https://github.com/ltseverydayyou/ltseverydayyou.github.io/releases/latest" target="_blank" rel="noopener noreferrer">View release ↗</a>
+                                <a class="mcp-link" href="https://gitlab.com/ltseverydayyou/ltseverydayyou.github.io/-/releases" target="_blank" rel="noopener noreferrer">View release ↗</a>
                                 <a class="mcp-link" href="https://gitlab.com/ltseverydayyou/ltseverydayyou.github.io" target="_blank" rel="noopener noreferrer">GitLab repo ↗</a>
                             </div>
                         </div>
@@ -24793,7 +24793,7 @@ self.addEventListener("message", async (event) => {
                 const release = await response.json();
                 const assets = Array.isArray(release.assets) ? release.assets : [];
                 const releaseVersion = release.tag_name || "latest";
-                const releaseUrl = release.html_url || "https://github.com/ltseverydayyou/roblox-mcp-bridge/releases/latest";
+                const releaseUrl = release.html_url || "https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases";
 
                 const assetFor = {
                     windows: assets.find((asset) => /^RobloxMcpManager(?:-v[\d.]+)?\.exe$/i.test(asset.name || "")),
