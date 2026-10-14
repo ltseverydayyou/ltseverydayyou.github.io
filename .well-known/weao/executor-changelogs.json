@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-14T16:49:40.475Z",
+  "fetchedAt": "2026-10-14T20:30:33.700Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -887,7 +887,7 @@
         "trackerId": "WEAO6c35cab4",
         "_id": "680ab721b50548f01fd62715",
         "version": "7.0",
-        "updatedDate": "10/07/2026 at 5:44 PM UTC",
+        "updatedDate": "10/14/2026 at 4:53 PM UTC",
         "changelogs": {
           "trackerId": "WEAO6c35cab4",
           "name": "photon",
@@ -32868,8 +32868,8 @@
         "title": "Madius",
         "trackerId": "WEAO957nhh9s",
         "_id": "6aa12a9285a6e208beacc14b",
-        "version": "1.11.4-beta",
-        "updatedDate": "10/10/2026 at 2:11 AM UTC",
+        "version": "1.11.5-beta",
+        "updatedDate": "10/14/2026 at 5:48 PM UTC",
         "changelogs": {
           "trackerId": "WEAO957nhh9s",
           "name": "rbxcli",
@@ -33786,9 +33786,17 @@
               "date": "2026-10-10T02:11:51.127Z",
               "supportedRobloxVersion": "version-cec3ad5889b447cf",
               "updated": true
+            },
+            {
+              "version": "1.11.5-beta",
+              "changelog": "+ Updated to latest roblox patch\n\nLGTM - \"Looks good to me\"",
+              "timestamp": 1792000134646,
+              "date": "2026-10-14T17:48:54.646Z",
+              "supportedRobloxVersion": "version-7a0c6d10fcb34a2c",
+              "updated": true
             }
           ],
-          "count": 114
+          "count": 115
         }
       }
     }
