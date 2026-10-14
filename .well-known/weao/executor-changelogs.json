@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-13T01:09:28.322Z",
+  "fetchedAt": "2026-10-14T00:30:43.878Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -225,7 +225,7 @@
         "trackerId": "WEAO7650fcf2",
         "_id": "67e0d0d87d091e8f8b6d2a35",
         "version": "v2",
-        "updatedDate": "10/07/2026 at 5:08 PM UTC",
+        "updatedDate": "10/13/2026 at 10:08 PM UTC",
         "changelogs": {
           "trackerId": "WEAO7650fcf2",
           "name": "matcha",
@@ -576,7 +576,7 @@
         "trackerId": "WEAO08b7927f",
         "_id": "679553cd2eea89d30d0dae57",
         "version": "1.3.60",
-        "updatedDate": "10/07/2026 at 5:02 PM UTC",
+        "updatedDate": "10/13/2026 at 10:05 PM UTC",
         "changelogs": {
           "trackerId": "WEAO08b7927f",
           "name": "xeno",
@@ -1125,8 +1125,8 @@
         "title": "DX9WARE V2",
         "trackerId": "WEAO1181f437",
         "_id": "66837bf003fe5828bec91bc5",
-        "version": "1.1.222",
-        "updatedDate": "10/07/2026 at 5:24 PM UTC",
+        "version": "1.1.223",
+        "updatedDate": "10/13/2026 at 10:53 PM UTC",
         "changelogs": {
           "trackerId": "WEAO1181f437",
           "name": "dx9ware",
