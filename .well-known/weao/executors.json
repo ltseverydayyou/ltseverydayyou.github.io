@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-14T00:30:43.878Z",
+  "fetchedAt": "2026-10-14T05:55:38.255Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -284,13 +284,13 @@
     {
       "_id": "67576d22d9181811c292bb79",
       "title": "Volt",
-      "version": "1.3.16.3",
-      "updatedDate": "10/07/2026 at 10:47 PM UTC",
+      "version": "1.3.17.2",
+      "updatedDate": "10/14/2026 at 2:02 AM UTC",
       "uncStatus": true,
       "free": false,
       "detected": true,
-      "rbxversion": "version-cec3ad5889b447cf",
-      "updateStatus": false,
+      "rbxversion": "version-7a0c6d10fcb34a2c",
+      "updateStatus": true,
       "websitelink": "https://voltbz.net/",
       "discordlink": "https://discord.com/invite/voltbz",
       "beta": false,
@@ -383,13 +383,13 @@
     {
       "_id": "66633ac4b29bacaa7a568fdc",
       "title": "Solara",
-      "version": "0.1.7b",
-      "updatedDate": "10/08/2026 at 1:56 AM UTC",
+      "version": "0.1.7c",
+      "updatedDate": "10/14/2026 at 1:16 AM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
-      "rbxversion": "version-cec3ad5889b447cf",
-      "updateStatus": false,
+      "rbxversion": "version-7a0c6d10fcb34a2c",
+      "updateStatus": true,
       "websitelink": "https://getsolara.dev",
       "discordlink": "https://getsolara.dev/discord",
       "beta": false,
