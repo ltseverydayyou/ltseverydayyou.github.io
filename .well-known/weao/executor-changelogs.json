@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-14T05:55:38.255Z",
+  "fetchedAt": "2026-10-14T11:30:43.153Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -30284,7 +30284,7 @@
         "trackerId": "WEAO30580ddb",
         "_id": "688c1b3ccc42af0ea95977e3",
         "version": "v2",
-        "updatedDate": "10/07/2026 at 5:02 PM UTC",
+        "updatedDate": "10/13/2026 at 10:05 PM UTC",
         "changelogs": {
           "trackerId": "WEAO30580ddb",
           "name": "serotonin",
@@ -30664,7 +30664,7 @@
         "trackerId": "WEAO4ef92j18",
         "_id": "6907cafc4b9bde193883d902",
         "version": "v2",
-        "updatedDate": "10/07/2026 at 5:03 PM UTC",
+        "updatedDate": "10/13/2026 at 10:06 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4ef92j18",
           "name": "severe",
@@ -31448,8 +31448,8 @@
         "title": "Madium",
         "trackerId": "WEAO4a1j38nv",
         "_id": "69f25c438d1db84cb50c8cfe",
-        "version": "2.5.4",
-        "updatedDate": "10/12/2026 at 2:01 PM UTC",
+        "version": "2.5.6",
+        "updatedDate": "10/12/2026 at 10:09 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1j38nv",
           "name": "madium",
@@ -31888,9 +31888,25 @@
               "date": "2026-10-12T14:01:12.383Z",
               "supportedRobloxVersion": "version-cec3ad5889b447cf",
               "updated": true
+            },
+            {
+              "version": "2.5.5",
+              "changelog": "- Added Discord Rich Presence, shows \"Using Madium\" on your Discord profile (toggle in Settings > General)\n- Added script snippets: a Snippets menu in the editor toolbar, also available through autocomplete\n- Improved the console: filter chips with counts, repeated lines grouped, search highlighting, timestamps, save log, and clickable line numbers\n- Completed translations for all 20 languages\n- Added an animated Claude Code theme\n- Moved the Lxzp and Claude Code themes to the Misc section",
+              "timestamp": 1791840563734,
+              "date": "2026-10-12T21:29:23.734Z",
+              "supportedRobloxVersion": "version-cec3ad5889b447cf",
+              "updated": true
+            },
+            {
+              "version": "2.5.6",
+              "changelog": "- Removed Israel Theme 😢😢😢😢😢\n\n* Added Chatgpt Theme",
+              "timestamp": 1791842963495,
+              "date": "2026-10-12T22:09:23.495Z",
+              "supportedRobloxVersion": "version-cec3ad5889b447cf",
+              "updated": true
             }
           ],
-          "count": 54
+          "count": 56
         }
       },
       "WEAO76ngr5y7": {
@@ -31898,7 +31914,7 @@
         "trackerId": "WEAO76ngr5y7",
         "_id": "6a0ea99cfd26ad90bea624eb",
         "version": "1.0.9",
-        "updatedDate": "10/07/2026 at 5:02 PM UTC",
+        "updatedDate": "10/13/2026 at 11:58 PM UTC",
         "changelogs": {
           "trackerId": "WEAO76ngr5y7",
           "name": "lumen",
