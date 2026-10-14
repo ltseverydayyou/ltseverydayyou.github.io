@@ -12931,7 +12931,7 @@
                             </button>
                         </div>
                         <p class="script-searcher__hint">
-                            Searches ScriptBlox, Rscripts, RobloxScripts.com, and HaxHell.
+                            Searches ScriptBlox, Rscripts, RoScripts, RobloxScripts.com, and HaxHell.
                         </p>
                         <div class="script-searcher__tabs" role="tablist" aria-label="Script search engines">
                             <button class="script-searcher__tab is-active" id="script-search-tab-scriptblox"
@@ -12943,6 +12943,11 @@
                                 role="tab" aria-selected="false" aria-controls="script-search-panel-rscripts"
                                 data-script-search-tab="rscripts">
                                 Rscripts
+                            </button>
+                            <button class="script-searcher__tab" id="script-search-tab-roscripts" type="button"
+                                role="tab" aria-selected="false" aria-controls="script-search-panel-roscripts"
+                                data-script-search-tab="roscripts">
+                                RoScripts
                             </button>
                             <button class="script-searcher__tab" id="script-search-tab-robloxscripts" type="button"
                                 role="tab" aria-selected="false" aria-controls="script-search-panel-robloxscripts"
@@ -13006,6 +13011,25 @@
                                 <div id="script-search-rscripts-error" class="script-searcher__error"
                                     aria-live="polite"></div>
                                 <div id="script-search-rscripts" class="script-searcher__grid"></div>
+                            </div>
+                            <div class="script-searcher__panel" id="script-search-panel-roscripts" role="tabpanel"
+                                aria-labelledby="script-search-tab-roscripts" data-script-search-panel="roscripts">
+                                <div class="script-searcher__panel-head">
+                                    <div class="script-searcher__panel-head-group">
+                                        <h3>RoScripts</h3>
+                                        <span id="script-search-roscripts-meta"></span>
+                                    </div>
+                                    <div class="script-searcher__panel-controls">
+                                        <button type="button" id="script-search-roscripts-prev"
+                                            aria-label="Previous RoScripts page">Prev</button>
+                                        <span id="script-search-roscripts-page" class="script-searcher__panel-page">Page 1</span>
+                                        <button type="button" id="script-search-roscripts-next"
+                                            aria-label="Next RoScripts page">Next</button>
+                                    </div>
+                                </div>
+                                <div id="script-search-roscripts-error" class="script-searcher__error"
+                                    aria-live="polite"></div>
+                                <div id="script-search-roscripts" class="script-searcher__grid"></div>
                             </div>
                             <div class="script-searcher__panel" id="script-search-panel-robloxscripts" role="tabpanel"
                                 aria-labelledby="script-search-tab-robloxscripts"
@@ -13937,6 +13961,10 @@
                 page: 1,
                 maxPages: 1
             },
+            roscripts: {
+                page: 1,
+                maxPages: 1
+            },
             robloxscripts: {
                 page: 1,
                 maxPages: 1
@@ -13972,6 +14000,17 @@
                 pageLabel: q("#script-search-scriptblox-page"),
                 prev: q("#script-search-scriptblox-prev"),
                 next: q("#script-search-scriptblox-next")
+            },
+            roscripts: {
+                panelEl: q("#script-search-panel-roscripts"),
+                tab: q("#script-search-tab-roscripts"),
+                container: q("#script-search-roscripts"),
+                meta: q("#script-search-roscripts-meta"),
+                error: q("#script-search-roscripts-error"),
+                label: "RoScripts",
+                pageLabel: q("#script-search-roscripts-page"),
+                prev: q("#script-search-roscripts-prev"),
+                next: q("#script-search-roscripts-next")
             },
             robloxscripts: {
                 panelEl: q("#script-search-panel-robloxscripts"),
@@ -14119,8 +14158,8 @@
                     null;
             const keyRequired = entry.keySystem ?? entry.flags?.keySystem ?? entry.key ?? entry.accessType === "key";
             const scriptType = entry.scriptType || entry.accessType || "";
-            const universal = Boolean(entry.isUniversal || entry.type === "universal");
-            const patched = Boolean(entry.isPatched || entry.flags?.patched);
+            const universal = Boolean(entry.isUniversal || entry.universal || entry.type === "universal");
+            const patched = Boolean(entry.isPatched || entry.patched || entry.flags?.patched);
             const verified =
                 entry.user?.verified ??
                 entry.author?.verified ??
@@ -14217,6 +14256,9 @@
                     null) ||
                 (source === "Rscripts" && entry.slug ?
                     `https://rscripts.net/script/${entry.slug}` :
+                    null) ||
+                (source === "RoScripts" && entry.slug ?
+                    `https://roscripts.io/s/${encodeURIComponent(entry.slug)}` :
                     null) ||
                 (source === "ScriptBlox" && entry.slug ?
                     `https://scriptblox.com/script/${entry.slug}` :
@@ -14347,14 +14389,27 @@
             });
             buttonRow.appendChild(copyBtn);
 
-            if (source === "Rscripts" && entry.discord) {
+            const discordUrl = source === "RoScripts" ? entry.discordUrl :
+                source === "Rscripts" ? entry.discord : null;
+            if (typeof discordUrl === "string" && /^https:\/\//i.test(discordUrl)) {
                 const discordBtn = document.createElement("a");
                 discordBtn.className = "script-card__button";
                 discordBtn.textContent = "Open Discord";
-                discordBtn.href = entry.discord;
+                discordBtn.href = discordUrl;
                 discordBtn.target = "_blank";
                 discordBtn.rel = "noopener noreferrer";
                 buttonRow.appendChild(discordBtn);
+            }
+
+            if (source === "RoScripts" && typeof entry.marketplaceUrl === "string" &&
+                /^https:\/\//i.test(entry.marketplaceUrl)) {
+                const buyBtn = document.createElement("a");
+                buyBtn.className = "script-card__button";
+                buyBtn.textContent = "Marketplace";
+                buyBtn.href = entry.marketplaceUrl;
+                buyBtn.target = "_blank";
+                buyBtn.rel = "noopener noreferrer";
+                buttonRow.appendChild(buyBtn);
             }
 
             if (metaInfo.gameLink) {
@@ -14453,6 +14508,15 @@
                     maxPages: Math.max(info.maxPages || 1, 1)
                 };
             }
+            if (panelKey === "roscripts") {
+                const result = payload?.result || {};
+                const meta = payload?.meta || {};
+                const pages = Number(result.totalPages ?? meta.totalPages);
+                return {
+                    scripts: Array.isArray(result.scripts) ? result.scripts : [],
+                    maxPages: Number.isFinite(pages) && pages > 0 ? Math.floor(pages) : 1
+                };
+            }
             if (panelKey === "haxhell") {
                 const pagination = payload?.pagination || {};
                 const currentPage = scriptSearcherState.haxhell?.page || 1;
@@ -14512,6 +14576,44 @@
                 throw new Error("ScriptBlox API error");
             }
             return response.json();
+        }
+
+        const roscriptsCache = new Map();
+
+        async function fetchRoScripts(query = "", page = 1) {
+            const endpoint = query ?
+                "https://api.roscripts.io/v1/scripts/search" :
+                "https://api.roscripts.io/v1/scripts";
+            const url = new URL(endpoint);
+            url.searchParams.set("page", String(page));
+            url.searchParams.set("max", String(MAX_SCRIPT_RESULTS));
+            if (query) {
+                url.searchParams.set("q", query);
+            } else {
+                url.searchParams.set("sortBy", "updatedAt");
+                url.searchParams.set("order", "desc");
+            }
+            const key = url.toString();
+            const cached = roscriptsCache.get(key);
+            if (cached && Date.now() - cached.time < 30000) {
+                return cached.payload;
+            }
+            const response = await fetch(key, { mode: "cors" });
+            if (!response.ok) {
+                if (response.status === 429) {
+                    throw new Error("RoScripts rate limit reached. Try again shortly.");
+                }
+                throw new Error(`RoScripts API error (${response.status})`);
+            }
+            const payload = await response.json();
+            if (!Array.isArray(payload?.result?.scripts)) {
+                throw new Error("RoScripts returned an unexpected response.");
+            }
+            if (roscriptsCache.size >= 24) {
+                roscriptsCache.delete(roscriptsCache.keys().next().value);
+            }
+            roscriptsCache.set(key, { time: Date.now(), payload });
+            return payload;
         }
 
         async function fetchRobloxScripts(query = "", page = 1) {
@@ -14575,7 +14677,10 @@
 
         async function copyScriptCode(entry, source) {
             let scriptBody = entry.script;
-            const rawScriptUrl = entry.rawScript || entry.rawScriptUrl || entry.links?.raw;
+            const rawScriptUrl = entry.rawScript || entry.rawScriptUrl || entry.rawUrl || entry.links?.raw;
+            const loadUrl = source === "RoScripts" &&
+                typeof entry.loadstring === "string" &&
+                /^https:\/\//i.test(entry.loadstring) ? entry.loadstring : null;
             if (!scriptBody && rawScriptUrl) {
                 try {
                     const isHaxHellSource = source === "HaxHell" || /^https:\/\/(?:www\.)?haxhell\.com\//i.test(rawScriptUrl);
@@ -14597,9 +14702,14 @@
                     }
                 } catch (error) {
                     console.error(error);
-                    toast("Unable to fetch script content");
-                    return;
+                    if (!loadUrl) {
+                        toast("Unable to fetch script content");
+                        return;
+                    }
                 }
+            }
+            if (!scriptBody && loadUrl) {
+                scriptBody = `loadstring(game:HttpGet(${JSON.stringify(loadUrl)}))()`;
             }
             if (!scriptBody) {
                 toast("Script content unavailable");
@@ -14630,6 +14740,8 @@
                 let payload;
                 if (panelKey === "rscripts") {
                     payload = await fetchRscripts(scriptSearcherState.query, page);
+                } else if (panelKey === "roscripts") {
+                    payload = await fetchRoScripts(scriptSearcherState.query, page);
                 } else if (panelKey === "robloxscripts") {
                     payload = await fetchRobloxScripts(scriptSearcherState.query, page);
                 } else if (panelKey === "haxhell") {
@@ -14646,7 +14758,7 @@
                 const friendlyMessage =
                     panelKey === "scriptblox" ?
                         "ScriptBlox data requires direct API access. Try again shortly." :
-                        (panelKey === "robloxscripts" || panelKey === "haxhell") && error instanceof Error ?
+                        (panelKey === "robloxscripts" || panelKey === "haxhell" || panelKey === "roscripts") && error instanceof Error ?
                             error.message :
                             "Unable to load scripts.";
                 setPanelError(panel, friendlyMessage);
