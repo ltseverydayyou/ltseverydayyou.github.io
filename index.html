@@ -11875,13 +11875,13 @@
                         </div>
                         <div class="mcp-spotlight__actions" aria-label="Roblox MCP Bridge downloads">
                             <a class="mcp-download mcp-download--windows" data-mcp-platform="windows"
-                                href="https://github.com/ltseverydayyou/roblox-mcp-bridge/releases/download/v2.4.7/RobloxMcpManager-v2.4.7.exe">
+                                href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases/v2.6.1/downloads/RobloxMcpManager-v2.6.1.exe">
                                 <span class="mcp-download__copy"><strong>Download for Windows</strong><span data-mcp-asset-version>.exe · v2.4.7</span></span>
                                 <span class="mcp-download__arrow" aria-hidden="true">↓</span>
                             </a>
                             <a class="mcp-download mcp-download--android" data-mcp-platform="android"
-                                href="https://github.com/ltseverydayyou/roblox-mcp-bridge/releases/download/v2.4.7/RobloxMcpManager-Android-v0.4.9.apk">
-                                <span class="mcp-download__copy"><strong>Download for Android</strong><span data-mcp-asset-version>.apk · v0.4.9</span></span>
+                                href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases">
+                                <span class="mcp-download__copy"><strong>Download for Android</strong><span data-mcp-asset-version>View Android releases</span></span>
                                 <span class="mcp-download__arrow" aria-hidden="true">↓</span>
                             </a>
                             <div class="mcp-link-row">
@@ -11959,13 +11959,13 @@
                         </div>
                         <div class="mcp-spotlight__actions" aria-label="Roblox MCP Bridge downloads">
                             <a class="mcp-download mcp-download--windows" data-mcp-platform="windows"
-                                href="https://github.com/ltseverydayyou/roblox-mcp-bridge/releases/download/v2.4.7/RobloxMcpManager-v2.4.7.exe">
+                                href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases/v2.6.1/downloads/RobloxMcpManager-v2.6.1.exe">
                                 <span class="mcp-download__copy"><strong>Windows manager</strong><span data-mcp-asset-version>Download .exe · v2.4.7</span></span>
                                 <span class="mcp-download__arrow" aria-hidden="true">↓</span>
                             </a>
                             <a class="mcp-download mcp-download--android" data-mcp-platform="android"
-                                href="https://github.com/ltseverydayyou/roblox-mcp-bridge/releases/download/v2.4.7/RobloxMcpManager-Android-v0.4.9.apk">
-                                <span class="mcp-download__copy"><strong>Android manager</strong><span data-mcp-asset-version>Download .apk · v0.4.9</span></span>
+                                href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases">
+                                <span class="mcp-download__copy"><strong>Android manager</strong><span data-mcp-asset-version>View Android releases</span></span>
                                 <span class="mcp-download__arrow" aria-hidden="true">↓</span>
                             </a>
                             <div class="mcp-link-row">
@@ -11992,12 +11992,12 @@
                             </div>
                         </div>
                         <div class="mcp-spotlight__actions" aria-label="ltseverydayyou Hub downloads">
-                            <a class="mcp-download mcp-download--windows" href="https://github.com/ltseverydayyou/ltseverydayyou.github.io/releases/latest/download/ltseverydayyou-Hub-Windows.exe">
+                            <a class="mcp-download mcp-download--windows" data-hub-platform="windows" href="https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/releases/dungeon-windows-v1.1.2/downloads/ltseverydayyou-Hub-Windows.exe">
                                 <span class="mcp-download__copy"><strong>Windows app</strong><span>Download .exe</span></span>
                                 <span class="mcp-download__arrow" aria-hidden="true">↓</span>
                             </a>
-                            <a class="mcp-download mcp-download--android" href="https://github.com/ltseverydayyou/ltseverydayyou.github.io/releases/latest/download/ltseverydayyou-Hub.apk">
-                                <span class="mcp-download__copy"><strong>Android app</strong><span>Download .apk</span></span>
+                            <a class="mcp-download mcp-download--android" data-hub-platform="android" href="https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/releases">
+                                <span class="mcp-download__copy"><strong>Android app</strong><span>View releases</span></span>
                                 <span class="mcp-download__arrow" aria-hidden="true">↓</span>
                             </a>
                             <div class="mcp-link-row">
@@ -23007,7 +23007,8 @@ self.addEventListener("message", async (event) => {
       <p>Edit this sample to test the live preview, formatting, and highlight extras.</p>
       <button>Action</button>
     </main>
-  </body>
+      <script type="module" src="scripts/release-downloads.mjs"></script>
+</body>
 </html>`;
 
         function escapeHtmlLite(value) {
@@ -23990,7 +23991,8 @@ self.addEventListener("message", async (event) => {
     ${note}
     <pre><code${codeClass}>${highlighted}</code></pre>
     ${prismScripts}
-  </body>
+      <script type="module" src="scripts/release-downloads.mjs"></script>
+</body>
 </html>`;
             const blob = new Blob([highlightHtml], { type: "text/html" });
             const url = URL.createObjectURL(blob);
@@ -24779,58 +24781,7 @@ self.addEventListener("message", async (event) => {
             })();
         }
 
-        async function syncMcpReleaseDownloads() {
-            const releaseApi = "https://api.github.com/repos/ltseverydayyou/roblox-mcp-bridge/releases/latest";
-
-            try {
-                const response = await fetch(releaseApi, {
-                    headers: { Accept: "application/vnd.github+json" }
-                });
-                if (!response.ok) {
-                    throw new Error(`GitHub release API returned ${response.status}`);
-                }
-
-                const release = await response.json();
-                const assets = Array.isArray(release.assets) ? release.assets : [];
-                const releaseVersion = release.tag_name || "latest";
-                const releaseUrl = release.html_url || "https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases";
-
-                const assetFor = {
-                    windows: assets.find((asset) => /^RobloxMcpManager(?:-v[\d.]+)?\.exe$/i.test(asset.name || "")),
-                    android: assets.find((asset) => /^RobloxMcpManager-Android-.*\.apk$/i.test(asset.name || ""))
-                };
-
-                document.querySelectorAll("[data-mcp-platform]").forEach((link) => {
-                    const platform = link.dataset.mcpPlatform;
-                    const asset = assetFor[platform];
-                    if (!asset || !asset.browser_download_url) {
-                        return;
-                    }
-
-                    link.href = asset.browser_download_url;
-                    const versionMatch = (asset.name || "").match(/v\d+(?:\.\d+)+/gi);
-                    const assetVersion = versionMatch ? versionMatch[versionMatch.length - 1] : releaseVersion;
-                    const extension = platform === "android" ? ".apk" : ".exe";
-                    const versionLabel = link.querySelector("[data-mcp-asset-version]");
-                    if (versionLabel) {
-                        const prefix = versionLabel.textContent.trim().toLowerCase().startsWith("download") ? "Download " : "";
-                        versionLabel.textContent = `${prefix}${extension} · ${assetVersion}`;
-                    }
-                });
-
-                document.querySelectorAll("[data-mcp-release-version]").forEach((label) => {
-                    label.textContent = releaseVersion;
-                });
-                document.querySelectorAll("[data-mcp-release-link]").forEach((link) => {
-                    link.href = releaseUrl;
-                });
-            } catch (error) {
-                console.info("Using verified fallback MCP release links.", error);
-            }
-        }
-
         window.addEventListener("DOMContentLoaded", () => {
-            syncMcpReleaseDownloads();
 
             const topTabs = q("#nb");
             if (topTabs) {
@@ -26154,6 +26105,7 @@ self.addEventListener("message", async (event) => {
 
 
 
+    <script type="module" src="scripts/release-downloads.mjs"></script>
 </body>
 
 </html>

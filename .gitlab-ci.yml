@@ -1,5 +1,46 @@
 stages:
+  - build
+  - publish
   - deploy
+
+variables:
+  PUBLISH_WINDOWS: "0"
+  RELEASE_TAG: dungeon-windows-v1.1.2
+  RELEASE_TITLE: ltseverydayyou Hub for Windows v1.1.2
+  RELEASE_PACKAGE: dungeon-windows
+  RELEASE_NOTES: >-
+    Windows v1.1.2 loads the live Dungeon from GitLab Pages and checks GitLab releases
+    for app updates using published SHA-256 metadata. This self-contained x64 build
+    uses Microsoft Edge WebView2. The EXE, checksum, and size metadata are published by GitLab CI.
+
+build-windows:
+  stage: build
+  tags: [saas-windows-medium-amd64]
+  timeout: 1h
+  variables:
+    GCM_INTERACTIVE: Never
+  hooks:
+    pre_get_sources_script:
+      - '[IO.File]::AppendAllText((Join-Path $env:USERPROFILE ".gitconfig"), "`n[credential]`nhelper =`n[core]`nlongpaths = true`n")'
+  rules:
+    - if: '$PUBLISH_WINDOWS == "1" || $CI_COMMIT_TAG =~ /^dungeon-windows-v/'
+  script:
+    - powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/build-windows-gitlab.ps1
+  artifacts:
+    paths: [dist/release/ltseverydayyou-Hub-Windows.exe]
+    expire_in: 7 days
+
+publish-windows:
+  stage: publish
+  image: node:24-bookworm
+  tags: [saas-linux-small-amd64]
+  needs: [build-windows]
+  resource_group: windows-releases
+  rules:
+    - if: '$PUBLISH_WINDOWS == "1" || $CI_COMMIT_TAG =~ /^dungeon-windows-v/'
+  script:
+    - node --test tests/gitlab-release.test.mjs tests/release-downloads.test.mjs
+    - node scripts/publish-gitlab-release.mjs dist/release/*.exe
 
 deploy-pages:
   stage: deploy

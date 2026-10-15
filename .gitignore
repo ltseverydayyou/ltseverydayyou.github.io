@@ -1,0 +1,7 @@
+
+dist/
+windows/bin/
+windows/obj/
+windows/Assets/
+tests/windows-update/bin/
+tests/windows-update/obj/

@@ -11,8 +11,7 @@ namespace LtseverydayyouHub;
 public partial class MainWindow : Window
 {
     private const string HomeUrl = "https://ltseverydayyou.gitlab.io/";
-    private const string ReleaseApi = "https://api.github.com/repos/ltseverydayyou/ltseverydayyou.github.io/releases/tags/dungeon-1.1";
-    private const string ReleasePage = "https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/tags/dungeon-1.1";
+    private const string ReleaseApi = "https://gitlab.com/api/v4/projects/87649078/releases?per_page=20";
     private static readonly HttpClient Http = CreateHttpClient();
 
     public MainWindow()
@@ -34,8 +33,8 @@ public partial class MainWindow : Window
     private static HttpClient CreateHttpClient()
     {
         var client = new HttpClient { Timeout = TimeSpan.FromSeconds(8) };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("ltseverydayyou-Hub-Windows/1.1.1");
-        client.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("ltseverydayyou-Hub-Windows/1.1.2");
+        client.DefaultRequestHeaders.Accept.ParseAdd("application/json");
         return client;
     }
 
@@ -107,32 +106,24 @@ public partial class MainWindow : Window
         {
             var json = await Http.GetStringAsync(ReleaseApi);
             using var doc = JsonDocument.Parse(json);
-            if (!doc.RootElement.TryGetProperty("assets", out var assets)) return;
-
-            foreach (var asset in assets.EnumerateArray())
+            var current = typeof(MainWindow).Assembly.GetName().Version ?? new Version(0, 0, 0);
+            var release = HubRelease.FindLatest(doc.RootElement, current);
+            if (release is null) return;
+            var metadata = await Http.GetStringAsync(release.Download + ".json");
+            using var checksum = JsonDocument.Parse(metadata);
+            var remoteDigest = HubRelease.ReadDigest(checksum.RootElement);
+            var executablePath = Environment.ProcessPath;
+            if (string.IsNullOrWhiteSpace(executablePath) || !File.Exists(executablePath)) return;
+            await using var stream = File.OpenRead(executablePath);
+            var localDigest = "sha256:" + Convert.ToHexString(await SHA256.HashDataAsync(stream)).ToLowerInvariant();
+            if (string.Equals(remoteDigest, localDigest, StringComparison.OrdinalIgnoreCase)) return;
+            await Dispatcher.InvokeAsync(() =>
             {
-                if (asset.GetProperty("name").GetString() != "ltseverydayyou-Hub-Windows.exe") continue;
-                if (!asset.TryGetProperty("digest", out var digestValue)) return;
-                var remoteDigest = digestValue.GetString();
-                if (string.IsNullOrWhiteSpace(remoteDigest) || !remoteDigest.StartsWith("sha256:", StringComparison.OrdinalIgnoreCase)) return;
-
-                var executablePath = Environment.ProcessPath;
-                if (string.IsNullOrWhiteSpace(executablePath) || !File.Exists(executablePath)) return;
-                using var stream = File.OpenRead(executablePath);
-                var localDigest = "sha256:" + Convert.ToHexString(SHA256.HashData(stream)).ToLowerInvariant();
-                if (string.Equals(remoteDigest, localDigest, StringComparison.OrdinalIgnoreCase)) return;
-
-                await Dispatcher.InvokeAsync(() =>
-                {
-                    var answer = MessageBox.Show(
-                        "A newer ltseverydayyou Hub Windows build is available.\n\nOpen the release page to update?",
-                        "ltseverydayyou Hub update",
-                        MessageBoxButton.YesNo,
-                        MessageBoxImage.Information);
-                    if (answer == MessageBoxResult.Yes) OpenExternal(ReleasePage);
-                });
-                return;
-            }
+                var answer = MessageBox.Show(
+                    "A newer ltseverydayyou Hub Windows build is available.\n\nOpen the GitLab release page to update?",
+                    "ltseverydayyou Hub update", MessageBoxButton.YesNo, MessageBoxImage.Information);
+                if (answer == MessageBoxResult.Yes) OpenExternal(release.Page);
+            });
         }
         catch (Exception ex)
         {
