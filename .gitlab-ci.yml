@@ -1,4 +1,5 @@
 stages:
+  - refresh
   - build
   - publish
   - deploy
@@ -18,6 +19,92 @@ variables:
     Windows v1.1.2 loads the live Dungeon from GitLab Pages and checks GitLab releases
     for app updates using published SHA-256 metadata. This self-contained x64 build
     uses Microsoft Edge WebView2. The EXE, checksum, and size metadata are published by GitLab CI.
+
+
+refresh-script-catalog:
+  stage: refresh
+  image: node:20-bookworm
+  resource_group: site-cache-updates
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      changes:
+        - scripts/catalog.json
+        - scripts/sync-script-catalog.js
+        - .gitlab-ci.yml
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"'
+      changes:
+        - scripts/catalog.json
+        - scripts/sync-script-catalog.js
+        - .gitlab-ci.yml
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "web" && $CACHE_TASK == "catalog"'
+  before_script:
+    - command -v git >/dev/null || (apt-get update -qq && apt-get install -y -qq git)
+  script:
+    - |
+      if [ "$CI_PIPELINE_SOURCE" = "merge_request_event" ]; then
+        node scripts/sync-script-catalog.js
+      else
+        git fetch origin "+refs/heads/${CI_DEFAULT_BRANCH}:refs/remotes/origin/${CI_DEFAULT_BRANCH}"
+        git checkout -B "$CI_DEFAULT_BRANCH" "origin/$CI_DEFAULT_BRANCH"
+        node scripts/sync-script-catalog.js --write
+        sh scripts/gitlab-push-generated.sh scripts/catalog.json
+      fi
+  artifacts:
+    paths:
+      - scripts/catalog.json
+    expire_in: 1 day
+
+refresh-buildericons:
+  stage: refresh
+  image: python:3.12-alpine
+  resource_group: site-cache-updates
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $CACHE_TASK == "buildericons"'
+    - if: '$CI_PIPELINE_SOURCE == "web" && $CACHE_TASK == "buildericons" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      changes:
+        - scripts/buildericons-cache.py
+        - scripts/gitlab-push-generated.sh
+        - .gitlab-ci.yml
+  before_script:
+    - apk add --no-cache git
+    - pip install --no-cache-dir fonttools
+  script:
+    - git fetch origin "+refs/heads/${CI_DEFAULT_BRANCH}:refs/remotes/origin/${CI_DEFAULT_BRANCH}"
+    - git checkout -B "$CI_DEFAULT_BRANCH" "origin/$CI_DEFAULT_BRANCH"
+    - python scripts/buildericons-cache.py
+    - sh scripts/gitlab-push-generated.sh .well-known/buildericons/icons.json
+  artifacts:
+    paths:
+      - .well-known/buildericons/icons.json
+    expire_in: 1 day
+
+refresh-weao:
+  stage: refresh
+  image: node:20-bookworm
+  resource_group: site-cache-updates
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $CACHE_TASK == "weao"'
+    - if: '$CI_PIPELINE_SOURCE == "web" && $CACHE_TASK == "weao" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      changes:
+        - scripts/weao-cache.js
+        - scripts/apply-weao-changelog-ui.js
+        - scripts/gitlab-push-generated.sh
+        - .gitlab-ci.yml
+  before_script:
+    - command -v git >/dev/null || (apt-get update -qq && apt-get install -y -qq git)
+  script:
+    - git fetch origin "+refs/heads/${CI_DEFAULT_BRANCH}:refs/remotes/origin/${CI_DEFAULT_BRANCH}"
+    - git checkout -B "$CI_DEFAULT_BRANCH" "origin/$CI_DEFAULT_BRANCH"
+    - node scripts/apply-weao-changelog-ui.js
+    - node scripts/weao-cache.js
+    - sh scripts/gitlab-push-generated.sh index.html .well-known/weao/versions.json .well-known/weao/executors.json .well-known/weao/executor-changelogs.json
+  artifacts:
+    paths:
+      - index.html
+      - .well-known/weao/
+    expire_in: 1 day
 
 build-windows:
   stage: build
