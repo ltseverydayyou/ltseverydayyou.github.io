@@ -149,7 +149,7 @@ jobs:
           Android signing: ${APK_KIND}
           Signing certificate SHA-256: ${CERT_SHA256}
 
-          Includes GitHub-profile branding, app-only interface animations, customizable Android launcher icons, live loading from https://ltseverydayyou.github.io/, Windows support, and in-app update notifications.
+          Includes GitHub-profile branding, app-only interface animations, customizable Android launcher icons, live loading from https://ltseverydayyou.gitlab.io/, Windows support, and in-app update notifications.
           EOF_NOTES
 
           if gh release view "${TAG}" >/dev/null 2>&1; then

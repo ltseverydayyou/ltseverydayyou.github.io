@@ -221,7 +221,7 @@ local __lt = (function()
 	if typeof(loader) ~= "function" then
 		error("Service resolver loader unavailable")
 	end
-	local resolverSource, resolverFetchErr = httpGetText("https://gitlab.com/ltseverydayyou/ltseverydayyou.github.io/-/raw/main/ServiceResolver.luau")
+	local resolverSource, resolverFetchErr = httpGetText("https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/raw/main/ServiceResolver.luau")
 	if not resolverSource then
 		error("Service resolver failed to fetch: " .. tostring(resolverFetchErr))
 	end

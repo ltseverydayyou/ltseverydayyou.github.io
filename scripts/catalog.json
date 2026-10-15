@@ -445,7 +445,7 @@
       "id": "animation-spoofer",
       "name": "Animation Spoofer",
       "scriptUrl": "https://gitlab.com/ltseverydayyou/Nameless-Admin/-/raw/main/Animation%20Spoofer",
-      "imageUrl": "https://gitlab.com/ltseverydayyou/ltseverydayyou.github.io/-/raw/main/images/AnimSpoof.png",
+      "imageUrl": "https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/raw/main/images/AnimSpoof.png",
       "status": "supported"
     },
     {
@@ -458,7 +458,7 @@
       "id": "autoclicker",
       "name": "Autoclicker",
       "scriptUrl": "https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/AutoClicker.luau",
-      "imageUrl": "https://gitlab.com/ltseverydayyou/ltseverydayyou.github.io/-/raw/main/images/clicker.png",
+      "imageUrl": "https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/raw/main/images/clicker.png",
       "status": "supported"
     },
     {
@@ -471,7 +471,7 @@
       "id": "custom-backpack",
       "name": "Custom Backpack",
       "scriptUrl": "https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/mobileBACKPACK.lua",
-      "imageUrl": "https://gitlab.com/ltseverydayyou/ltseverydayyou.github.io/-/raw/main/images/baackpackkk.png",
+      "imageUrl": "https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/raw/main/images/baackpackkk.png",
       "status": "supported"
     },
     {
@@ -484,35 +484,35 @@
       "id": "dex",
       "name": "Dex",
       "scriptUrl": "https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/DexByMoonMobile",
-      "imageUrl": "https://gitlab.com/ltseverydayyou/ltseverydayyou.github.io/-/raw/main/images/oldDex.png",
+      "imageUrl": "https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/raw/main/images/oldDex.png",
       "status": "supported"
     },
     {
       "id": "dex-plus-plus-backup",
       "name": "Dex ++ (Backup)",
       "scriptUrl": "https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/DexPlusBackup.luau",
-      "imageUrl": "https://gitlab.com/ltseverydayyou/ltseverydayyou.github.io/-/raw/main/images/DexPlusPlus.png",
+      "imageUrl": "https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/raw/main/images/DexPlusPlus.png",
       "status": "supported"
     },
     {
       "id": "game-universe-viewer",
       "name": "Game Universe Viewer",
       "scriptUrl": "https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/Universe%20Viewer",
-      "imageUrl": "https://gitlab.com/ltseverydayyou/ltseverydayyou.github.io/-/raw/main/images/UniverseViewer.png",
+      "imageUrl": "https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/raw/main/images/UniverseViewer.png",
       "status": "supported"
     },
     {
       "id": "image-scanner",
       "name": "Image Scanner",
       "scriptUrl": "https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/ImageScanner.lua",
-      "imageUrl": "https://gitlab.com/ltseverydayyou/ltseverydayyou.github.io/-/raw/main/images/ImgScan.png",
+      "imageUrl": "https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/raw/main/images/ImgScan.png",
       "status": "supported"
     },
     {
       "id": "minimap",
       "name": "Minimap",
       "scriptUrl": "https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/minimap.luau",
-      "imageUrl": "https://gitlab.com/ltseverydayyou/ltseverydayyou.github.io/-/raw/main/images/minimap.png",
+      "imageUrl": "https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/raw/main/images/minimap.png",
       "status": "supported"
     },
     {
@@ -548,7 +548,7 @@
       "id": "old-f9-console",
       "name": "old F9 console",
       "scriptUrl": "https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/OldConsole.lua",
-      "imageUrl": "https://gitlab.com/ltseverydayyou/ltseverydayyou.github.io/-/raw/main/images/oldConsole.png",
+      "imageUrl": "https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/raw/main/images/oldConsole.png",
       "status": "supported"
     },
     {
@@ -561,7 +561,7 @@
       "id": "simple-spy-reworked",
       "name": "Simple Spy Reworked",
       "scriptUrl": "https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/SimpleSpyRework.luau",
-      "imageUrl": "https://gitlab.com/ltseverydayyou/ltseverydayyou.github.io/-/raw/main/images/SSpy.png",
+      "imageUrl": "https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/raw/main/images/SSpy.png",
       "status": "supported"
     },
     {
@@ -574,7 +574,7 @@
       "id": "turtle-spy",
       "name": "Turtle Spy",
       "scriptUrl": "https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/Turtle%20Spy.lua",
-      "imageUrl": "https://gitlab.com/ltseverydayyou/ltseverydayyou.github.io/-/raw/main/images/tSpy.png",
+      "imageUrl": "https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/raw/main/images/tSpy.png",
       "status": "supported"
     },
     {
@@ -587,7 +587,7 @@
       "id": "virtual-keyboard",
       "name": "Virtual Keyboard",
       "scriptUrl": "https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/VirtualKeyboard.lua",
-      "imageUrl": "https://gitlab.com/ltseverydayyou/ltseverydayyou.github.io/-/raw/main/images/Keyboard.png",
+      "imageUrl": "https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/raw/main/images/Keyboard.png",
       "status": "supported"
     },
     {
@@ -600,7 +600,7 @@
       "id": "vyperia-aimbot",
       "name": "Vyperia Aimbot",
       "scriptUrl": "https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/NewAimbot.lua",
-      "imageUrl": "https://gitlab.com/ltseverydayyou/ltseverydayyou.github.io/-/raw/main/images/VyperiaAimbot.png",
+      "imageUrl": "https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/raw/main/images/VyperiaAimbot.png",
       "status": "supported"
     }
   ]

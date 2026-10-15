@@ -10,9 +10,9 @@ namespace LtseverydayyouHub;
 
 public partial class MainWindow : Window
 {
-    private const string HomeUrl = "https://ltseverydayyou.github.io/";
+    private const string HomeUrl = "https://ltseverydayyou.gitlab.io/";
     private const string ReleaseApi = "https://api.github.com/repos/ltseverydayyou/ltseverydayyou.github.io/releases/tags/dungeon-1.1";
-    private const string ReleasePage = "https://gitlab.com/ltseverydayyou/ltseverydayyou.github.io/-/tags/dungeon-1.1";
+    private const string ReleasePage = "https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/tags/dungeon-1.1";
     private static readonly HttpClient Http = CreateHttpClient();
 
     public MainWindow()

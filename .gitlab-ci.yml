@@ -1,0 +1,14 @@
+stages:
+  - deploy
+
+deploy-pages:
+  stage: deploy
+  image: alpine:3.20
+  script:
+    - mkdir -p public
+    - cp index.html site.css site-motion.js .nojekyll ServiceResolver.luau UIprotector.luau game_checker.luau stuffs.luau public/
+    - cp -R .well-known images SFX scripts tools tests public/
+    - test -s public/index.html
+  pages: true
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
