@@ -50,11 +50,11 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      - name: Fetch GitHub profile icon
+      - name: Fetch GitLab profile icon
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path windows/Assets | Out-Null
-          Invoke-WebRequest -Uri 'https://avatars.githubusercontent.com/u/117316014?s=512&v=4' -OutFile windows/Assets/profile.png
+          Invoke-WebRequest -Uri 'https://gitlab.com/uploads/-/system/user/avatar/22199783/avatar.png' -OutFile windows/Assets/profile.png
           Add-Type -AssemblyName System.Drawing
           ${bmp} = [System.Drawing.Bitmap]::FromFile((Resolve-Path 'windows/Assets/profile.png'))
           ${resized} = New-Object System.Drawing.Bitmap 256,256

@@ -172,7 +172,7 @@ public final class MainActivity extends Activity {
                 "<button data-action='clear-cache'>Clear cached page</button>" +
                 "<div class='hub-panel-divider'></div>" +
                 "<div class='hub-panel-section'>App icon</div>" +
-                "<button data-action='icon-profile'>GitHub profile icon</button>" +
+                "<button data-action='icon-profile'>GitLab profile icon</button>" +
                 "<button data-action='icon-dark'>Hub dark icon</button>" +
                 "<button data-action='icon-light'>Hub light icon</button>" +
                 "<div class='hub-panel-divider'></div>" +
@@ -264,7 +264,7 @@ public final class MainActivity extends Activity {
         new AlertDialog.Builder(this)
                 .setTitle("About ltseverydayyou Hub")
                 .setMessage("Android WebView wrapper\n\nInstalled build: " + getInstalledVersionCode() +
-                        "\n\nThe app loads the live GitHub Pages hub.")
+                        "\n\nThe app loads the live GitLab Pages hub.")
                 .setPositiveButton("OK", null)
                 .show();
     }

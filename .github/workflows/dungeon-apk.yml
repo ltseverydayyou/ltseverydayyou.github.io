@@ -41,12 +41,12 @@ jobs:
       - name: Install Android SDK packages
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
-      - name: Fetch GitHub profile icon
+      - name: Fetch GitLab profile icon
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p android/app/src/main/res/drawable
-          curl -fL --retry 3 "https://avatars.githubusercontent.com/u/117316014?s=512&v=4" -o /tmp/profile-avatar
+          curl -fL --retry 3 "https://gitlab.com/uploads/-/system/user/avatar/22199783/avatar.png" -o /tmp/profile-avatar
           python3 - <<'PY'
           from pathlib import Path
           p = Path('/tmp/profile-avatar').read_bytes()
