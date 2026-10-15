@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-15T16:58:30.294Z",
+  "fetchedAt": "2026-10-15T17:10:25.067Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -2431,8 +2431,8 @@
         "title": "Velocity",
         "trackerId": "WEAO4a1e0747",
         "_id": "680eaddf8b44717c060fcf8d",
-        "version": "1.5.1",
-        "updatedDate": "10/11/2026 at 10:08 PM UTC",
+        "version": "1.5.3",
+        "updatedDate": "10/15/2026 at 2:06 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1e0747",
           "name": "velocity",
@@ -28253,9 +28253,25 @@
               "date": "2026-10-11T22:08:51.428Z",
               "supportedRobloxVersion": "version-cec3ad5889b447cf",
               "updated": true
+            },
+            {
+              "version": "1.5.2",
+              "changelog": "Updated for Roblox version (version-7a0c6d10fcb34a2c)\nPatched weak table detection on getgc\n---------------\nVelocity is now version 1.5.2\nClose the UI and reopen to apply the update.",
+              "timestamp": 1792067551191,
+              "date": "2026-10-15T12:32:31.191Z",
+              "supportedRobloxVersion": "version-7a0c6d10fcb34a2c",
+              "updated": true
+            },
+            {
+              "version": "1.5.3",
+              "changelog": "Fixed injector (it wasn't injecting but now it will bbg)\n---------------\nVelocity is now version 1.5.3\nClose the UI and reopen to apply the update.",
+              "timestamp": 1792073183600,
+              "date": "2026-10-15T14:06:23.600Z",
+              "supportedRobloxVersion": "version-7a0c6d10fcb34a2c",
+              "updated": true
             }
           ],
-          "count": 3227
+          "count": 3229
         }
       },
       "WEAO1af938a2": {
@@ -31927,8 +31943,8 @@
         "title": "Real",
         "trackerId": "WEAO4a1f93j6",
         "_id": "6a5095abbb457d55d62f8061",
-        "version": "2.7.6",
-        "updatedDate": "10/14/2026 at 8:52 AM UTC",
+        "version": "2.7.7",
+        "updatedDate": "10/15/2026 at 4:55 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1f93j6",
           "name": "real",
@@ -32437,17 +32453,25 @@
               "date": "2026-10-14T08:52:41.914Z",
               "supportedRobloxVersion": "version-cec3ad5889b447cf",
               "updated": false
+            },
+            {
+              "version": "2.7.7",
+              "changelog": "* Updated for version-7a0c6d10fcb34a2c\r\n\r\nyo volcano what happened to skidding sirhurt's injection method as an alternative 😭🙏",
+              "timestamp": 1792083351596,
+              "date": "2026-10-15T16:55:51.596Z",
+              "supportedRobloxVersion": "version-7a0c6d10fcb34a2c",
+              "updated": true
             }
           ],
-          "count": 63
+          "count": 64
         }
       },
       "WEAO4ef9k768": {
         "title": "Axis",
         "trackerId": "WEAO4ef9k768",
         "_id": "6a8fee3adb361db6523cd934",
-        "version": "0.4.8-55e0018a1d22ced2",
-        "updatedDate": "10/13/2026 at 10:05 PM UTC",
+        "version": "0.4.9-a93fdfbc1d22ced2",
+        "updatedDate": "10/15/2026 at 8:47 AM UTC",
         "changelogs": {
           "trackerId": "WEAO4ef9k768",
           "name": "axis",
@@ -32596,17 +32620,25 @@
               "date": "2026-10-13T22:05:40.044Z",
               "supportedRobloxVersion": "version-7a0c6d10fcb34a2c",
               "updated": true
+            },
+            {
+              "version": "0.4.9-a93fdfbc1d22ced2",
+              "changelog": "👻🎃\n- Halloween Update\n- Fixed Sticky AIm losing target if they're at high speeds.\n- Added Center Head (Customer Request)\n- Fixed Target UI Causing silentaim crashes.",
+              "timestamp": 1792054035614,
+              "date": "2026-10-15T08:47:15.614Z",
+              "supportedRobloxVersion": "version-7a0c6d10fcb34a2c",
+              "updated": true
             }
           ],
-          "count": 18
+          "count": 19
         }
       },
       "WEAO28fj47ht": {
         "title": "Isaeva",
         "trackerId": "WEAO28fj47ht",
         "_id": "6a97a0b604f7721eb84803fd",
-        "version": "2.4.5",
-        "updatedDate": "10/12/2026 at 10:33 PM UTC",
+        "version": "2.4.6",
+        "updatedDate": "10/14/2026 at 9:19 PM UTC",
         "changelogs": {
           "trackerId": "WEAO28fj47ht",
           "name": "isaeva",
@@ -32859,9 +32891,17 @@
               "date": "2026-10-12T22:33:37.003Z",
               "supportedRobloxVersion": "version-cec3ad5889b447cf",
               "updated": true
+            },
+            {
+              "version": "2.4.6",
+              "changelog": "\u001b[2;32m[+]\u001b[0m Updated to version-7a0c6d10fcb34a2c\n\u001b[2;32m[+]\u001b[0m Added Music Player to Internal Menu\n\u001b[2;34m[*]\u001b[0m Improved Logs & Cleaned Up Module\n\u001b[2;34m[*]\u001b[0m Improved small Design Issues on Interface\n\u001b[2;34m[*]\u001b[0m Improved Auto Execute Timing During Game Loading\n\u001b[2;33m[!]\u001b[0m Fixed Queued Scripts Being Dropped Before Execution\n\u001b[2;33m[!]\u001b[0m Reduced Internal and Interface Run Button Cooldown",
+              "timestamp": 1792012776353,
+              "date": "2026-10-14T21:19:36.353Z",
+              "supportedRobloxVersion": "version-7a0c6d10fcb34a2c",
+              "updated": true
             }
           ],
-          "count": 31
+          "count": 32
         }
       },
       "WEAO957nhh9s": {
