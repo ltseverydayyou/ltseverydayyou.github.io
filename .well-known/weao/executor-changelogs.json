@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-15T17:10:25.067Z",
+  "fetchedAt": "2026-10-15T20:09:35.755Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -886,8 +886,8 @@
         "title": "Photon",
         "trackerId": "WEAO6c35cab4",
         "_id": "680ab721b50548f01fd62715",
-        "version": "7.0",
-        "updatedDate": "10/14/2026 at 4:53 PM UTC",
+        "version": "7.1",
+        "updatedDate": "10/15/2026 at 8:02 PM UTC",
         "changelogs": {
           "trackerId": "WEAO6c35cab4",
           "name": "photon",
@@ -1116,9 +1116,17 @@
               "date": "2026-09-22T17:26:53.861Z",
               "supportedRobloxVersion": "version-2366ba214ec740ca",
               "updated": true
+            },
+            {
+              "version": "7.1",
+              "changelog": "[+] updated to version-11f155f3450f4c8e",
+              "timestamp": 1792094551625,
+              "date": "2026-10-15T20:02:31.625Z",
+              "supportedRobloxVersion": "version-11f155f3450f4c8e",
+              "updated": true
             }
           ],
-          "count": 28
+          "count": 29
         }
       },
       "WEAO1181f437": {
@@ -1740,8 +1748,8 @@
         "title": "SirHurt",
         "trackerId": "WEAO5caeb4a7",
         "_id": "67c8a2cb376f9e598b466705",
-        "version": "V5.473",
-        "updatedDate": "10/13/2026 at 10:06 PM UTC",
+        "version": "V5.474",
+        "updatedDate": "10/15/2026 at 7:58 PM UTC",
         "changelogs": {
           "trackerId": "WEAO5caeb4a7",
           "name": "sirhurt",
@@ -30300,7 +30308,7 @@
         "trackerId": "WEAO30580ddb",
         "_id": "688c1b3ccc42af0ea95977e3",
         "version": "v2",
-        "updatedDate": "10/13/2026 at 10:05 PM UTC",
+        "updatedDate": "10/15/2026 at 7:56 PM UTC",
         "changelogs": {
           "trackerId": "WEAO30580ddb",
           "name": "serotonin",
@@ -30680,7 +30688,7 @@
         "trackerId": "WEAO4ef92j18",
         "_id": "6907cafc4b9bde193883d902",
         "version": "v2",
-        "updatedDate": "10/13/2026 at 10:06 PM UTC",
+        "updatedDate": "10/15/2026 at 8:05 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4ef92j18",
           "name": "severe",
