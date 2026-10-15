@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-14T00:30:43.878Z",
+  "fetchedAt": "2026-10-15T19:08:40.060Z",
   "data": {
     "current": {
       "Windows": "version-7a0c6d10fcb34a2c",
@@ -26,29 +26,29 @@
         "version": "2.742.1059",
         "timestamp": 1791586620
       },
-      "iOS": "2.742.1053",
-      "iOSDate": "10/8/2026, 3:04:58 PM UTC",
+      "iOS": "2.743.1134",
+      "iOSDate": "10/15/2026, 7:08:30 PM UTC",
       "iOSResponse": {
-        "version": "2.742.1053",
-        "timestamp": 1791471898
+        "version": "2.743.1134",
+        "timestamp": 1792091310
       }
     },
     "future": {
-      "Windows": "version-7a0c6d10fcb34a2c",
-      "WindowsDate": "10/12/2026, 7:14:09 PM UTC",
+      "Windows": "version-hidden",
+      "WindowsDate": "10/15/2026, 3:42:28 PM UTC",
       "WindowsResponse": {
-        "version": "0.743.0.7431129",
-        "clientVersionUpload": "version-7a0c6d10fcb34a2c",
-        "bootstrapperVersion": "0, 743, 0, 7431129",
-        "timestamp": 1791832449
+        "version": "0.743.0.7431134",
+        "clientVersionUpload": "version-hidden",
+        "bootstrapperVersion": "0, 743, 0, 7431134",
+        "timestamp": 1792078948
       },
-      "Mac": "version-f641ec9ebf6145c3",
-      "MacDate": "10/12/2026, 7:39:15 PM UTC",
+      "Mac": "version-hidden",
+      "MacDate": "10/15/2026, 3:49:16 PM UTC",
       "MacResponse": {
-        "version": "0.743.0.7431129",
-        "clientVersionUpload": "version-f641ec9ebf6145c3",
-        "bootstrapperVersion": "0,743,0,7431129",
-        "timestamp": 1791833955
+        "version": "0.743.0.7431134",
+        "clientVersionUpload": "version-hidden",
+        "bootstrapperVersion": "0,743,0,7431134",
+        "timestamp": 1792079356
       }
     },
     "past": {
