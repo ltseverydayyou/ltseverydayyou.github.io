@@ -1,6 +1,19 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import fs from "node:fs";
+import vm from "node:vm";
 import { selectReleaseAssets } from "../scripts/release-downloads.mjs";
+
+test("the download module loads once and embedded HTML templates cannot break page scripts", () => {
+    const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+    assert.equal(html.split('src="scripts/release-downloads.mjs"').length - 1, 1);
+    let checked = 0;
+    for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+        if (/\bsrc\s*=|application\/ld\+json/.test(match[1])) continue;
+        new vm.Script(match[2], { filename: `page-script-${checked++}.js` });
+    }
+    assert.ok(checked >= 2);
+});
 
 function release(project, tag, names, extra = {}) {
     return { tag_name: tag, ...extra, assets: { links: names.map(name => ({ name,

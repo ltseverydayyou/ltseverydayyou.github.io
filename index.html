@@ -23007,8 +23007,7 @@ self.addEventListener("message", async (event) => {
       <p>Edit this sample to test the live preview, formatting, and highlight extras.</p>
       <button>Action</button>
     </main>
-      <script type="module" src="scripts/release-downloads.mjs"></script>
-</body>
+  </body>
 </html>`;
 
         function escapeHtmlLite(value) {
@@ -23991,8 +23990,7 @@ self.addEventListener("message", async (event) => {
     ${note}
     <pre><code${codeClass}>${highlighted}</code></pre>
     ${prismScripts}
-      <script type="module" src="scripts/release-downloads.mjs"></script>
-</body>
+  </body>
 </html>`;
             const blob = new Blob([highlightHtml], { type: "text/html" });
             const url = URL.createObjectURL(blob);
