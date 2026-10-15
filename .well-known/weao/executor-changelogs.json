@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-15T20:09:35.755Z",
+  "fetchedAt": "2026-10-15T21:08:24.276Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -225,7 +225,7 @@
         "trackerId": "WEAO7650fcf2",
         "_id": "67e0d0d87d091e8f8b6d2a35",
         "version": "v2",
-        "updatedDate": "10/13/2026 at 10:08 PM UTC",
+        "updatedDate": "10/15/2026 at 8:28 PM UTC",
         "changelogs": {
           "trackerId": "WEAO7650fcf2",
           "name": "matcha",
@@ -1133,8 +1133,8 @@
         "title": "DX9WARE V2",
         "trackerId": "WEAO1181f437",
         "_id": "66837bf003fe5828bec91bc5",
-        "version": "1.1.223",
-        "updatedDate": "10/13/2026 at 10:53 PM UTC",
+        "version": "1.1.224",
+        "updatedDate": "10/15/2026 at 8:58 PM UTC",
         "changelogs": {
           "trackerId": "WEAO1181f437",
           "name": "dx9ware",
@@ -32478,8 +32478,8 @@
         "title": "Axis",
         "trackerId": "WEAO4ef9k768",
         "_id": "6a8fee3adb361db6523cd934",
-        "version": "0.4.9-a93fdfbc1d22ced2",
-        "updatedDate": "10/15/2026 at 8:47 AM UTC",
+        "version": "0.4.9-a93fdfbc5c61ce75",
+        "updatedDate": "10/15/2026 at 7:57 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4ef9k768",
           "name": "axis",
@@ -32636,9 +32636,17 @@
               "date": "2026-10-15T08:47:15.614Z",
               "supportedRobloxVersion": "version-7a0c6d10fcb34a2c",
               "updated": true
+            },
+            {
+              "version": "0.4.9-a93fdfbc5c61ce75",
+              "changelog": "Updated to version-11f155f3450f4c8e",
+              "timestamp": 1792094236379,
+              "date": "2026-10-15T19:57:16.379Z",
+              "supportedRobloxVersion": "version-11f155f3450f4c8e",
+              "updated": true
             }
           ],
-          "count": 19
+          "count": 20
         }
       },
       "WEAO28fj47ht": {
