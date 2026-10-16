@@ -12892,7 +12892,7 @@
                         const apks = (release.assets || []).filter((asset) => {
                             const name = asset.name || "";
                             return /\.apk$/i.test(name) &&
-                                !/blockadstv|(?:^|[-_.])android[-_.]?tv(?:[-_.]|$)/i.test(name) &&
+                                !/blockads[-_.]?tv|(?:^|[-_.])(?:android[-_.]?tv|tv)(?:[-_.]|$)/i.test(name) &&
                                 typeof asset.browser_download_url === "string";
                         });
                         const apk = apks.find((asset) => /universal/i.test(asset.name || "")) ||
