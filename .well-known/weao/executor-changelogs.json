@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-16T00:10:12.519Z",
+  "fetchedAt": "2026-10-16T01:11:07.422Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -28287,7 +28287,7 @@
         "trackerId": "WEAO1af938a2",
         "_id": "66633ac4b29bacaa7a568fdc",
         "version": "0.1.7c",
-        "updatedDate": "10/14/2026 at 1:16 AM UTC",
+        "updatedDate": "10/16/2026 at 12:56 AM UTC",
         "changelogs": {
           "trackerId": "WEAO1af938a2",
           "name": "solara",
