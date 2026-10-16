@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-16T15:10:01.831Z",
+  "fetchedAt": "2026-10-16T17:08:45.387Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -1050,8 +1050,8 @@
     {
       "_id": "69f25c438d1db84cb50c8cfe",
       "title": "Madium",
-      "version": "2.5.8",
-      "updatedDate": "10/16/2026 at 9:34 AM UTC",
+      "version": "2.5.9",
+      "updatedDate": "10/16/2026 at 4:46 PM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
@@ -1207,13 +1207,13 @@
     {
       "_id": "6a97a0b604f7721eb84803fd",
       "title": "Isaeva",
-      "version": "2.4.6",
-      "updatedDate": "10/14/2026 at 9:19 PM UTC",
+      "version": "2.4.7",
+      "updatedDate": "10/16/2026 at 4:53 PM UTC",
       "uncStatus": true,
       "free": false,
       "detected": true,
-      "rbxversion": "version-7a0c6d10fcb34a2c",
-      "updateStatus": false,
+      "rbxversion": "version-11f155f3450f4c8e",
+      "updateStatus": true,
       "websitelink": "https://isaeva.xyz/",
       "discordlink": "https://discord.gg/6xFWKd4Qcr",
       "beta": false,
