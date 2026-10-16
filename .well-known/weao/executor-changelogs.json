@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-16T01:11:07.422Z",
+  "fetchedAt": "2026-10-16T13:13:30.278Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -31472,8 +31472,8 @@
         "title": "Madium",
         "trackerId": "WEAO4a1j38nv",
         "_id": "69f25c438d1db84cb50c8cfe",
-        "version": "2.5.6",
-        "updatedDate": "10/12/2026 at 10:09 PM UTC",
+        "version": "2.5.8",
+        "updatedDate": "10/16/2026 at 9:34 AM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1j38nv",
           "name": "madium",
@@ -31928,9 +31928,25 @@
               "date": "2026-10-12T22:09:23.495Z",
               "supportedRobloxVersion": "version-cec3ad5889b447cf",
               "updated": true
+            },
+            {
+              "version": "2.5.7",
+              "changelog": "- Updated to version-11f155f3450f4c8e\n\n* Reworked Emulator\n* Reworked Installation on the Ui For Emulation installation ( Hopefully no bugs as no testing but should work )\n\nUI :\n\n- Added 4 new animated marble themes: Obsidian, Pearl, Aurora and Ember\n- Added 5 new animated background themes: Silk, Nebula, Lava Lamp, Lagoon and Borealis\n- Added 4 new still themes with textured backgrounds: Blueprint, Phosphor, Velvet and Paper\n- Added theme share codes: copy a short code from any theme and paste it in Appearance to add it, animated background included\n- Added an Animated background section to the theme editor: Soft glow, Flowing marble, Silk, Nebula, Lava lamp, Caustics, Northern lights, Pattern or a built-in scene, with your own colours, speed, size and strength\n- Animated backgrounds now pause when Madium isn't focused, so games get the GPU (Settings > General > Pause animated backgrounds)\n- Fixed slider values wrapping onto two lines",
+              "timestamp": 1792142142904,
+              "date": "2026-10-16T09:15:42.904Z",
+              "supportedRobloxVersion": "version-11f155f3450f4c8e",
+              "updated": true
+            },
+            {
+              "version": "2.5.8",
+              "changelog": "- Fixed bug on installation, oopsie poopsie",
+              "timestamp": 1792143283036,
+              "date": "2026-10-16T09:34:43.036Z",
+              "supportedRobloxVersion": "version-11f155f3450f4c8e",
+              "updated": true
             }
           ],
-          "count": 56
+          "count": 58
         }
       },
       "WEAO76ngr5y7": {
