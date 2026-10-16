@@ -30,12 +30,10 @@ refresh-script-catalog:
       changes:
         - scripts/catalog.json
         - scripts/sync-script-catalog.js
-        - .gitlab-ci.yml
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"'
       changes:
         - scripts/catalog.json
         - scripts/sync-script-catalog.js
-        - .gitlab-ci.yml
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "web" && $CACHE_TASK == "catalog"'
   before_script:
     - command -v git >/dev/null || (apt-get update -qq && apt-get install -y -qq git)
@@ -65,7 +63,6 @@ refresh-buildericons:
       changes:
         - scripts/buildericons-cache.py
         - scripts/gitlab-push-generated.sh
-        - .gitlab-ci.yml
   before_script:
     - apk add --no-cache git
     - pip install --no-cache-dir fonttools
@@ -91,7 +88,6 @@ refresh-weao:
         - scripts/weao-cache.js
         - scripts/apply-weao-changelog-ui.js
         - scripts/gitlab-push-generated.sh
-        - .gitlab-ci.yml
   before_script:
     - command -v git >/dev/null || (apt-get update -qq && apt-get install -y -qq git)
   script:
