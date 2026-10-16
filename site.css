@@ -445,6 +445,63 @@ body.dungeon-ui .workspace-head { animation: dungeonPage 350ms var(--ui-ease) bo
     body.dungeon-ui #cursor-aura.aura-active { opacity: calc(var(--ambientA) * .35); }
 }
 
+
+body.dungeon-ui .home-blockads__versions {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+    margin-bottom: 4px;
+}
+body.dungeon-ui .home-blockads__release-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin-bottom: 4px;
+    font-size: 0.6875rem;
+    color: var(--mu);
+}
+body.dungeon-ui .home-blockads__release-meta strong {
+    color: var(--tx);
+    font-size: 0.75rem;
+}
+body.dungeon-ui .home-blockads__versions label {
+    color: var(--tx);
+    font-size: 0.6875rem;
+    font-weight: 750;
+}
+body.dungeon-ui .home-blockads__versions select {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--ui-line);
+    border-radius: var(--radius-control);
+    background: var(--g2);
+    color: var(--tx);
+    font: inherit;
+    cursor: pointer;
+}
+body.dungeon-ui .home-blockads__versions select:disabled { cursor: default; opacity: .65; }
+body.dungeon-ui .home-blockads__versions select:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+body.dungeon-ui .home-blockads__versions small {
+    display: block;
+    color: var(--mu);
+    font-size: 0.625rem;
+    line-height: 1.5;
+}
+body.dungeon-ui .home-blockads__download,
+body.dungeon-ui .home-blockads__all {
+    min-height: 56px;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
 @media (min-width: 1700px) { body.dungeon-ui main { padding-inline: 60px; } }
 @media (max-width: 1380px) {
     body.dungeon-ui .home-social-hub__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
