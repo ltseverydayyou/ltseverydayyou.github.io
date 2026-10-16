@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-16T14:09:53.734Z",
+  "fetchedAt": "2026-10-16T15:10:01.831Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -9,8 +9,8 @@
         "title": "Potassium",
         "trackerId": "WEAO00393718",
         "_id": "67d6005efa8c791236079278",
-        "version": "2.5.3",
-        "updatedDate": "10/15/2026 at 3:05 PM UTC",
+        "version": "2.5.4",
+        "updatedDate": "10/16/2026 at 2:46 PM UTC",
         "changelogs": {
           "trackerId": "WEAO00393718",
           "name": "potassium",
@@ -29279,8 +29279,8 @@
         "title": "Volcano",
         "trackerId": "WEAO57c866d0",
         "_id": "681baa53ab565e11d3feba0e",
-        "version": "v3.2.5.1",
-        "updatedDate": "10/11/2026 at 7:15 AM UTC",
+        "version": "v3.2.6",
+        "updatedDate": "10/16/2026 at 2:33 PM UTC",
         "changelogs": {
           "trackerId": "WEAO57c866d0",
           "name": "volcano",
@@ -29805,9 +29805,17 @@
               "date": "2026-10-11T06:52:10.509Z",
               "supportedRobloxVersion": "version-cec3ad5889b447cf",
               "updated": true
+            },
+            {
+              "version": "v3.2.6",
+              "changelog": "[>] Updated for version-11f155f3450f4c8e\n[>] Added ScriptHub Section on UI (robloxscripts.com)",
+              "timestamp": 1792161195236,
+              "date": "2026-10-16T14:33:15.236Z",
+              "supportedRobloxVersion": "version-11f155f3450f4c8e",
+              "updated": true
             }
           ],
-          "count": 65
+          "count": 66
         }
       },
       "WEAO622afd8b": {
