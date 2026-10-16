@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-16T15:10:01.831Z",
+  "fetchedAt": "2026-10-16T17:08:45.387Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -31488,8 +31488,8 @@
         "title": "Madium",
         "trackerId": "WEAO4a1j38nv",
         "_id": "69f25c438d1db84cb50c8cfe",
-        "version": "2.5.8",
-        "updatedDate": "10/16/2026 at 9:34 AM UTC",
+        "version": "2.5.9",
+        "updatedDate": "10/16/2026 at 4:46 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1j38nv",
           "name": "madium",
@@ -31960,9 +31960,17 @@
               "date": "2026-10-16T09:34:43.036Z",
               "supportedRobloxVersion": "version-11f155f3450f4c8e",
               "updated": true
+            },
+            {
+              "version": "2.5.9",
+              "changelog": "- Fixed Performance issues in some games",
+              "timestamp": 1792169203206,
+              "date": "2026-10-16T16:46:43.206Z",
+              "supportedRobloxVersion": "version-11f155f3450f4c8e",
+              "updated": true
             }
           ],
-          "count": 58
+          "count": 59
         }
       },
       "WEAO76ngr5y7": {
@@ -32701,8 +32709,8 @@
         "title": "Isaeva",
         "trackerId": "WEAO28fj47ht",
         "_id": "6a97a0b604f7721eb84803fd",
-        "version": "2.4.6",
-        "updatedDate": "10/14/2026 at 9:19 PM UTC",
+        "version": "2.4.7",
+        "updatedDate": "10/16/2026 at 4:53 PM UTC",
         "changelogs": {
           "trackerId": "WEAO28fj47ht",
           "name": "isaeva",
@@ -32963,9 +32971,17 @@
               "date": "2026-10-14T21:19:36.353Z",
               "supportedRobloxVersion": "version-7a0c6d10fcb34a2c",
               "updated": true
+            },
+            {
+              "version": "2.4.7",
+              "changelog": "\u001b[2;32m[+]\u001b[0m Updated to version-11f155f3450f4c8e\n\u001b[2;32m[+]\u001b[0m Added Roblox Settings with saved profiles and automatic setup for new clients\n\u001b[2;32m[+]\u001b[0m Added per-account VIP links and Job IDs\n\u001b[2;32m[+]\u001b[0m Added account drag reordering and bulk monitor selection\n\u001b[2;32m[+]\u001b[0m Added user:pass login\n\u001b[2;32m[+]\u001b[0m Added a standalone Account Manager\n\u001b[2;32m[+]\u001b[0m Added Mute Audio to Monitor\n\u001b[2;32m[+]\u001b[0m Added live client CPU/RAM usage and separate searches per tab\n\u001b[2;34m[*]\u001b[0m Improved Monitor Status and Monitored Users with compact rows, cleaner separators and scrolling\n\u001b[2;34m[*]\u001b[0m Improved Explorer, Account Manager, login dialogs, icons, fonts and dropdowns\n\u001b[2;34m[*]\u001b[0m Improved checkbox consistency across the interface\n\u001b[2;33m[!]\u001b[0m Fixed monitor status flickering\n\u001b[2;33m[!]\u001b[0m Fixed CPU/memory limits on new clients and windows staying on top after manager mode\n\u001b[2;33m[!]\u001b[0m Fixed account dragging, dropdown scrolling and Console right-click menu over output\n\u001b[2;33m[!]\u001b[0m Fixed Console client dropdown sizing and alignment\n\u001b[2;33m[!]\u001b[0m Fixed delayed Script Hub hover blur\n\u001b[2;33m[!]\u001b[0m Fixed toggle glow overflow, rounded corners and clipped account rows\n\u001b[2;33m[!]\u001b[0m Fixed small parser issues on Module\n\nsorry for late update",
+              "timestamp": 1792169600730,
+              "date": "2026-10-16T16:53:20.730Z",
+              "supportedRobloxVersion": "version-11f155f3450f4c8e",
+              "updated": true
             }
           ],
-          "count": 32
+          "count": 33
         }
       },
       "WEAO957nhh9s": {
