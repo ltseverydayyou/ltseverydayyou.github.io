@@ -141,7 +141,7 @@ deploy-pages:
   script:
     - mkdir -p public
     - cp index.html site.css site-motion.js .nojekyll ServiceResolver.luau UIprotector.luau game_checker.luau stuffs.luau public/
-    - cp -R .well-known images SFX scripts tools tests public/
+    - cp -R .well-known images SFX scripts tools public/
     - test -s public/index.html
   pages: true
   rules:
