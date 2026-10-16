@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-16T13:13:30.278Z",
+  "fetchedAt": "2026-10-16T14:09:53.734Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -2439,8 +2439,8 @@
         "title": "Velocity",
         "trackerId": "WEAO4a1e0747",
         "_id": "680eaddf8b44717c060fcf8d",
-        "version": "1.5.3",
-        "updatedDate": "10/15/2026 at 2:06 PM UTC",
+        "version": "1.5.4",
+        "updatedDate": "10/16/2026 at 11:08 AM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1e0747",
           "name": "velocity",
@@ -28277,9 +28277,17 @@
               "date": "2026-10-15T14:06:23.600Z",
               "supportedRobloxVersion": "version-7a0c6d10fcb34a2c",
               "updated": true
+            },
+            {
+              "version": "1.5.4",
+              "changelog": "Updated for Roblox version-11f155f3450f4c8e\n---------------\nVelocity is now version 1.5.4\nClose the UI and reopen to apply the update.",
+              "timestamp": 1792148884029,
+              "date": "2026-10-16T11:08:04.029Z",
+              "supportedRobloxVersion": "version-11f155f3450f4c8e",
+              "updated": true
             }
           ],
-          "count": 3229
+          "count": 3230
         }
       },
       "WEAO1af938a2": {
@@ -31967,8 +31975,8 @@
         "title": "Real",
         "trackerId": "WEAO4a1f93j6",
         "_id": "6a5095abbb457d55d62f8061",
-        "version": "2.7.7",
-        "updatedDate": "10/15/2026 at 4:55 PM UTC",
+        "version": "2.7.9",
+        "updatedDate": "10/16/2026 at 10:38 AM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1f93j6",
           "name": "real",
@@ -32485,9 +32493,25 @@
               "date": "2026-10-15T16:55:51.596Z",
               "supportedRobloxVersion": "version-7a0c6d10fcb34a2c",
               "updated": true
+            },
+            {
+              "version": "2.7.8",
+              "changelog": "* Updated for version-11f155f3450f4c8e\r\nyou keep me under your spell\r\nit's like i've waited too long\r\nbut all the scars you can see\r\nthey're permanent, i am not\r\ni want an innocent love\r\nthe rest of time\r\nbut all the scars you can see\r\nwhen i take my clothes off\r\nOH AH AH UH AH AH AH OH OH",
+              "timestamp": 1792145322952,
+              "date": "2026-10-16T10:08:42.952Z",
+              "supportedRobloxVersion": "version-11f155f3450f4c8e",
+              "updated": true
+            },
+            {
+              "version": "2.7.9",
+              "changelog": "fixed \"version not supported\" because the injector was not injectoring yes",
+              "timestamp": 1792147123273,
+              "date": "2026-10-16T10:38:43.273Z",
+              "supportedRobloxVersion": "version-11f155f3450f4c8e",
+              "updated": true
             }
           ],
-          "count": 64
+          "count": 66
         }
       },
       "WEAO4ef9k768": {
