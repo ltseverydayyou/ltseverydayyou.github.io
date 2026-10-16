@@ -12856,6 +12856,97 @@
     })();
 
     (() => {
+        const apiUrl = "https://api.github.com/repos/pass-with-high-score/blockads-android/releases?per_page=100";
+        const fallbackUrl = "https://github.com/pass-with-high-score/blockads-android/releases";
+        const versionSelect = document.getElementById("blockads-version");
+        const downloadLink = document.getElementById("blockads-download");
+        const latestValue = document.getElementById("blockads-latest");
+        const statusText = document.getElementById("blockads-status");
+        const rank = document.getElementById("blockads-rank");
+
+        if (!versionSelect || !downloadLink || !latestValue || !statusText || !rank) return;
+
+        const setDownload = (release) => {
+            downloadLink.href = release.url;
+            downloadLink.textContent = "Download BlockAds " + release.version + " ";
+            const arrow = document.createElement("span");
+            arrow.setAttribute("aria-hidden", "true");
+            arrow.textContent = "↓";
+            downloadLink.appendChild(arrow);
+        };
+
+        const loadBlockAds = async () => {
+            try {
+                const response = await fetch(apiUrl, {
+                    headers: { Accept: "application/vnd.github+json" }
+                });
+                if (!response.ok) throw new Error("GitHub API returned " + response.status);
+
+                const data = await response.json();
+                if (!Array.isArray(data)) throw new Error("Unexpected GitHub release response");
+
+                const appReleases = data
+                    .filter((release) => !release.draft && !release.prerelease &&
+                        /^v?\d+\.\d+\.\d+(?:[-+][\w.]+)?$/i.test(release.tag_name || ""))
+                    .map((release) => {
+                        const apks = (release.assets || []).filter((asset) => {
+                            const name = asset.name || "";
+                            return /\.apk$/i.test(name) &&
+                                !/blockadstv|(?:^|[-_.])android[-_.]?tv(?:[-_.]|$)/i.test(name) &&
+                                typeof asset.browser_download_url === "string";
+                        });
+                        const apk = apks.find((asset) => /universal/i.test(asset.name || "")) ||
+                            apks.find((asset) => !/x86/i.test(asset.name || "")) || apks[0];
+
+                        return apk ? {
+                            version: release.tag_name,
+                            url: apk.browser_download_url,
+                            date: Date.parse(release.published_at || release.created_at || "") || 0
+                        } : null;
+                    })
+                    .filter(Boolean)
+                    .sort((a, b) => b.date - a.date);
+
+                if (!appReleases.length) throw new Error("No Android APK assets were found");
+
+                versionSelect.replaceChildren();
+                for (const [index, release] of appReleases.entries()) {
+                    const option = document.createElement("option");
+                    option.value = release.url;
+                    option.textContent = release.version + (index === 0 ? " — latest" : "");
+                    option.dataset.version = release.version;
+                    versionSelect.appendChild(option);
+                }
+
+                latestValue.textContent = appReleases[0].version;
+                rank.textContent = "Latest " + appReleases[0].version;
+                statusText.textContent = appReleases.length + " APK version" +
+                    (appReleases.length === 1 ? "" : "s") + " available";
+                versionSelect.disabled = false;
+                setDownload(appReleases[0]);
+
+                versionSelect.addEventListener("change", () => {
+                    const selected = versionSelect.selectedOptions[0];
+                    if (selected) setDownload({
+                        version: selected.dataset.version,
+                        url: selected.value
+                    });
+                });
+            } catch (error) {
+                versionSelect.replaceChildren(new Option("Release list unavailable", ""));
+                versionSelect.disabled = true;
+                downloadLink.href = fallbackUrl;
+                downloadLink.textContent = "View BlockAds releases ↗";
+                latestValue.textContent = "Unavailable";
+                rank.textContent = "Android APK";
+                statusText.textContent = "Could not fetch versions — view releases on GitHub.";
+            }
+        };
+
+        loadBlockAds();
+    })();
+
+    (() => {
         const iosPageUrl = "https://deltaexploits.gg/delta-executor-ios";
         const fallbackIpaUrl = "https://cdn.glopdelivery.com/file/Delta-2.739.687.ipa";
         const downloadLink = document.getElementById("delta-ios-download");
