@@ -452,6 +452,25 @@ body.dungeon-ui .workspace-head { animation: dungeonPage 350ms var(--ui-ease) bo
 }
 
 
+body.dungeon-ui .home-blockads-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-block: 24px;
+}
+body.dungeon-ui .home-blockads-grid .home-blockads { min-width: 0; margin: 0; }
+body.dungeon-ui .home-blockads-grid .mcp-spotlight__inner { height: 100%; grid-template-rows: auto 1fr; }
+body.dungeon-ui .home-blockads-grid .mcp-spotlight__actions { grid-column: 1 / -1; align-self: end; }
+body.dungeon-ui .home-blockads__note {
+    grid-column: 1 / -1;
+    color: var(--mu);
+    font-size: 0.625rem;
+    line-height: 1.5;
+}
+@media (max-width: 1199px) {
+    body.dungeon-ui .home-blockads-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
 body.dungeon-ui .home-blockads__versions {
     grid-column: 1 / -1;
     display: grid;

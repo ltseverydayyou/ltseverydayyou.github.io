@@ -11690,7 +11690,7 @@
 <link rel="stylesheet" href="tools/dat-editor.css?v=4.1" />
     <script defer src="tools/dat-editor.js"></script>
 
-<link rel="stylesheet" href="site.css?v=5.4" />
+<link rel="stylesheet" href="site.css?v=5.5" />
     <script defer src="site-motion.js?v=5.1"></script>
 </head>
 
@@ -11987,55 +11987,105 @@
         </section>
 
 
-                <section class="mcp-spotlight home-blockads" aria-labelledby="home-blockads-title">
-                    <div class="mcp-spotlight__inner">
-                        <div class="mcp-spotlight__logo" aria-hidden="true">
-                            <img src="https://gitlab.com/ltseverydayyou/blockads-android/-/raw/main/fastlane/metadata/android/en-US/images/icon.png"
-                                alt="" loading="lazy" />
-                        </div>
-                        <div class="mcp-spotlight__copy">
-                            <p class="mcp-spotlight__eyebrow">Recommended app · Android <span id="blockads-rank">Android APK</span></p>
-                            <h2 id="home-blockads-title">BlockAds</h2>
-                            <p class="mcp-spotlight__description">
-                                Free, open-source system-wide ad blocking for Android. Choose a version and download
-                                its APK directly from the upstream release repository.
-                            </p>
-                            <p class="mcp-origin">
-                                A project by <a href="https://github.com/pass-with-high-score/blockads-android"
-                                    target="_blank" rel="noopener noreferrer">pass-with-high-score ↗</a>.
-                                Shared here as an unofficial recommendation and a quick download shortcut.
-                            </p>
-                            <div class="mcp-spotlight__tags" aria-label="BlockAds highlights">
-                                <span>Android</span>
-                                <span>System-wide ad blocking</span>
-                                <span>Open source</span>
-                                <span>Direct APK downloads</span>
+                <div class="home-blockads-grid">
+                    <section class="mcp-spotlight home-blockads" aria-labelledby="home-blockads-title">
+                        <div class="mcp-spotlight__inner">
+                            <div class="mcp-spotlight__logo" aria-hidden="true">
+                                <img src="https://gitlab.com/ltseverydayyou/blockads-android/-/raw/main/fastlane/metadata/android/en-US/images/icon.png"
+                                    alt="" loading="lazy" />
                             </div>
-                        </div>
-                        <div class="mcp-spotlight__actions" aria-label="BlockAds Android releases">
-                            <div class="home-blockads__versions">
-                                <div class="home-blockads__release-meta">
-                                    <span>Latest release</span>
-                                    <strong id="blockads-latest">Loading…</strong>
+                            <div class="mcp-spotlight__copy">
+                                <p class="mcp-spotlight__eyebrow">Original app · Android <span id="blockads-rank">Android APK</span></p>
+                                <h2 id="home-blockads-title">BlockAds for Android</h2>
+                                <p class="mcp-spotlight__description">
+                                    The original, open-source BlockAds app for Android. Choose a version and download
+                                    its APK directly from the original project's GitHub releases.
+                                </p>
+                                <p class="mcp-origin">
+                                    Original app by <a href="https://github.com/pass-with-high-score/blockads-android"
+                                        target="_blank" rel="noopener noreferrer">pass-with-high-score ↗</a>.
+                                    Listed here as a recommendation and a direct download shortcut to the original app.
+                                </p>
+                                <div class="mcp-spotlight__tags" aria-label="BlockAds highlights">
+                                    <span>Android</span>
+                                    <span>System-wide ad blocking</span>
+                                    <span>Open source</span>
+                                    <span>Direct APK downloads</span>
                                 </div>
-                                <label for="blockads-version">Choose APK version</label>
-                                <select id="blockads-version" disabled>
-                                    <option>Loading GitHub releases…</option>
-                                </select>
-                                <small id="blockads-status" role="status" aria-live="polite">Fetching Android APK releases…</small>
                             </div>
-                            <a class="mcp-download mcp-download--android home-blockads__download" id="blockads-download"
-                                href="https://github.com/pass-with-high-score/blockads-android/releases/latest">
-                                View latest release <span aria-hidden="true">↗</span>
-                            </a>
-                            <a class="mcp-download home-blockads__all"
-                                href="https://github.com/pass-with-high-score/blockads-android/releases"
-                                target="_blank" rel="noopener noreferrer">
-                                All releases <span aria-hidden="true">↗</span>
-                            </a>
+                            <div class="mcp-spotlight__actions" aria-label="BlockAds Android releases">
+                                <div class="home-blockads__versions">
+                                    <div class="home-blockads__release-meta">
+                                        <span>Latest release</span>
+                                        <strong id="blockads-latest">Loading…</strong>
+                                    </div>
+                                    <label for="blockads-version">Choose APK version</label>
+                                    <select id="blockads-version" disabled>
+                                        <option>Loading GitHub releases…</option>
+                                    </select>
+                                    <small id="blockads-status" role="status" aria-live="polite">Fetching Android APK releases…</small>
+                                </div>
+                                <a class="mcp-download mcp-download--android home-blockads__download" id="blockads-download"
+                                    href="https://github.com/pass-with-high-score/blockads-android/releases/latest">
+                                    View latest release <span aria-hidden="true">↗</span>
+                                </a>
+                                <a class="mcp-download home-blockads__all"
+                                    href="https://github.com/pass-with-high-score/blockads-android/releases"
+                                    target="_blank" rel="noopener noreferrer">
+                                    All releases <span aria-hidden="true">↗</span>
+                                </a>
+                            </div>
                         </div>
-                    </div>
-                </section>
+                    </section>
+
+                    <section class="mcp-spotlight home-blockads home-blockads--windows" aria-labelledby="home-blockads-windows-title">
+                        <div class="mcp-spotlight__inner">
+                            <div class="mcp-spotlight__logo" aria-hidden="true">
+                                <img src="https://gitlab.com/ltseverydayyou/blockads-android/-/raw/main/fastlane/metadata/android/en-US/images/icon.png"
+                                    alt="" loading="lazy" />
+                            </div>
+                            <div class="mcp-spotlight__copy">
+                                <p class="mcp-spotlight__eyebrow">Edited Windows version · Unofficial port <span>v2.0.0</span></p>
+                                <h2 id="home-blockads-windows-title">BlockAds for Windows</h2>
+                                <p class="mcp-spotlight__description">
+                                    My Windows-specific version of BlockAds, with local web filtering, cosmetic blocking,
+                                    and Windows app rules.
+                                </p>
+                                <p class="mcp-origin">
+                                    Edited and maintained by <a href="https://gitlab.com/ltseverydayyou"
+                                        target="_blank" rel="noopener noreferrer">ltseverydayyou ↗</a>, based on the original
+                                    <a href="https://github.com/pass-with-high-score/blockads-android"
+                                        target="_blank" rel="noopener noreferrer">BlockAds by pass-with-high-score ↗</a>.
+                                </p>
+                                <div class="mcp-spotlight__tags" aria-label="BlockAds Windows highlights">
+                                    <span>Windows 10/11</span>
+                                    <span>HTTP/HTTPS filtering</span>
+                                    <span>App firewall</span>
+                                    <span>Open source</span>
+                                </div>
+                            </div>
+                            <div class="mcp-spotlight__actions" aria-label="BlockAds Windows downloads">
+                                <a class="mcp-download mcp-download--windows"
+                                    href="https://gitlab.com/ltseverydayyou/blockads-android/-/releases/windows-v2.0.0/downloads/BlockAds-Windows-Setup-v2.0.0.exe">
+                                    <span class="mcp-download__copy"><strong>Windows installer</strong><span>EXE · v2.0.0</span></span>
+                                    <span class="mcp-download__arrow" aria-hidden="true">↓</span>
+                                </a>
+                                <a class="mcp-download"
+                                    href="https://gitlab.com/ltseverydayyou/blockads-android/-/releases/windows-v2.0.0/downloads/BlockAds-Windows-Portable-v2.0.0.zip">
+                                    <span class="mcp-download__copy"><strong>Portable ZIP</strong><span>Windows x64 · v2.0.0</span></span>
+                                    <span class="mcp-download__arrow" aria-hidden="true">↓</span>
+                                </a>
+                                <div class="mcp-link-row">
+                                    <a class="mcp-link" href="https://gitlab.com/ltseverydayyou/blockads-android/-/releases"
+                                        target="_blank" rel="noopener noreferrer">All Windows releases ↗</a>
+                                    <a class="mcp-link" href="https://gitlab.com/ltseverydayyou/blockads-android"
+                                        target="_blank" rel="noopener noreferrer">Windows source code ↗</a>
+                                </div>
+                                <small class="home-blockads__note">HTTPS page filtering needs certificate setup and apps using the Windows proxy.</small>
+                            </div>
+                        </div>
+                    </section>
+                </div>
 
                 <div id="home_sections"></div>
             </section>
