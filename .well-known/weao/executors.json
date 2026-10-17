@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-17T17:18:11.079Z",
+  "fetchedAt": "2026-10-17T23:08:23.146Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -804,7 +804,7 @@
       "uncStatus": true,
       "free": false,
       "detected": true,
-      "rbxversion": "version-e7d81637d42c4b23",
+      "rbxversion": "version-02c37bc51a384b8f",
       "updateStatus": false,
       "websitelink": "https://z.synapse.do",
       "discordlink": "https://discord.gg/synz",
