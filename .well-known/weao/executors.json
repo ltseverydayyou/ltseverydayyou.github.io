@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-16T23:08:26.591Z",
+  "fetchedAt": "2026-10-17T01:14:43.690Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -1095,7 +1095,8 @@
           "https://cdn.weao.gg/slug/madium/screenshot6.png"
         ]
       },
-      "keysystem": true
+      "keysystem": true,
+      "purchaselink": "http://wyv.gg/product/madium/ref/weao/"
     },
     {
       "_id": "6a0ea99cfd26ad90bea624eb",
@@ -1283,7 +1284,8 @@
         "screenshots": [
           ""
         ]
-      }
+      },
+      "purchaselink": "http://wyv.gg/product/madius/ref/weao/"
     }
   ]
 }
