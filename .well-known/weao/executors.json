@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-17T23:08:23.146Z",
+  "fetchedAt": "2026-10-18T06:09:20.549Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -956,13 +956,13 @@
     {
       "_id": "69a4acadfa8a3af13c8930a9",
       "title": "Opiumware",
-      "version": "v2.5.5",
-      "updatedDate": "10/10/2026 at 5:09 AM UTC",
+      "version": "v2.5.6",
+      "updatedDate": "10/18/2026 at 5:36 AM UTC",
       "uncStatus": true,
       "free": true,
       "detected": false,
-      "rbxversion": "version-f9247f9560044102",
-      "updateStatus": false,
+      "rbxversion": "version-212bac6bdccd4673",
+      "updateStatus": true,
       "websitelink": "https://use.opiumware.today/",
       "discordlink": "https://discord.gg/opiumware",
       "beta": false,
