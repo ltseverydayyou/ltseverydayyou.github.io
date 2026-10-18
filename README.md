@@ -107,7 +107,7 @@ local allowedLookupMethods = {
 
 `UIprotector` installs its `gethui` alias overrides when loaded. A native `BasePlayerGui` is the primary root; a native `Folder` is also reused directly. Neither receives changes to its attributes, name, `Archivable`, or parent, and no extra manager is nested inside it. Luau does not construct the abstract `BasePlayerGui` class. For a `CoreGui` alias, a legacy `ScreenGui`, an unsupported root, or no native root, it creates a managed `Folder` under `CoreGui`, with `PlayerGui` as the service-availability fallback. A legacy `ScreenGui` has its existing content migrated into that Folder and a child `ScreenGui` where needed. Rendering uses child `ScreenGui` instances.
 
-The helper reads and caches the original native root before changing any aliases or installing hooks. Later lookups use that snapshot, so executor getters that delegate to another alias cannot recursively call the new manager. Reentrant initialization and recovery callbacks receive the pending container.
+The helper reads and caches the original native root before changing any aliases or installing hooks. Later lookups use that snapshot, so executor getters that delegate to another alias cannot recursively call the new manager. The helper is registered before reading the native root so another load during that lookup reuses the same module. Root getters return nil until the native lookup finishes; reentrant container setup and recovery callbacks then receive the pending container.
 
 The helper overrides the aliases in every registered environment. Native `hookfunction` forwarding and native `crypt` calls are disabled by default. Existing local copies of executor functions retain their original behavior. Repeated loads reuse the helper, current container, and configured options.
 
@@ -122,7 +122,7 @@ UIP.install({
 
 With `nativeHooks = true`, captured native getter references forward to the manager when hooking succeeds. Setting it back to false disables that forwarding while the global aliases remain managed. `nativeCrypt` affects markers created after enabling it; existing markers retain their original encoding. `status().nativeHooksEnabled` and `status().nativeCryptEnabled` report the configured options.
 
-Upgrades use `peekRoot()` when available and never initialize roots through the old v5 getters. UI under an older v5 manager is left in place until its script reattaches it.
+Upgrades use `peekRoot()` when available and never initialize roots through the old v5 getters. Safe versions transfer their cached native root and reuse an existing owned fallback Folder when it still has the expected parent. When an owned wrapper is replaced by a native root, its children are migrated and the empty wrapper is removed. Wrappers containing children that could not be moved are retained. This avoids creating a second manager on version changes. Native roots and unrelated folders are preserved; copied markers never establish ownership. UI under older v5 versions without a passive root getter remains in place until its script reattaches it.
 
 Moving the manager or its native Folder host schedules recovery. The next getter also checks immediately. Recovery creates a fresh `Folder`, moves surviving children, retargets their parent locks, and releases the old manager's connections and owned markers. A moved native `BasePlayerGui` also falls back to a `Folder`, because Luau cannot construct a replacement native root. Destruction callbacks only invalidate tracking and queue recovery; they do not create or reparent containers during destruction. Getters return nil while the root is being destroyed. After destruction, the manager and managed `ScreenGui` can be recreated, but already destroyed UI cannot be resurrected. Reacquire `gethui()` when creating more UI after recovery; previously cached container instances become ordinary instances. The watchdog also repairs alias assignments and locked properties while installed.
 
@@ -207,7 +207,7 @@ UIP.protectUI(frame, {
 | `getBaseParent()` | Gets `CoreGui`, or `PlayerGui` when CoreGui is unavailable. |
 | `lockInstance(obj, props)` | Locks listed properties and restores them if changed. |
 | `harden(obj, opts)` | Sets `Archivable = false`, optional rename/deep/watch. |
-| `getCustomHui(parent)` | Returns the current manager or creates its fallback `Folder`. |
+| `getCustomHui(parent)` | Reuses the current/native manager, or creates its fallback `Folder` when no native root is available. |
 | `huiGrabber()` | Main protected UI parent getter. |
 | `getScreenGui(name)` | Gets/creates protected `ScreenGui`. |
 | `resolveParent(opts)` | Resolves parent from options or hidden UI. |

@@ -1,7 +1,7 @@
 --!nonstrict
 
 local build = "shared_hui_singleton_v5"
-local patch = "managed_native_roots_v5"
+local patch = "single_manager_handoff_v6"
 
 type AnyTable = { [any]: any }
 type PropertyMap = { [string]: any }
@@ -119,6 +119,7 @@ local state: AnyTable = {
 	rootWatch = nil,
 	legacyRoot = legacyRoot,
 	closed = false,
+	loading = true,
 	repairing = false,
 	repairPending = false,
 	recoveries = 0,
@@ -914,6 +915,10 @@ local function rawHui()
 		return nil
 	end
 	state.rawChecked = true
+	if isInstance(legacyRaw) and not state.retired[legacyRaw] then
+		state.rawHui = legacyRaw
+		return legacyRaw
+	end
 	for i = 1, #names do
 		local fn = nativeFunction(state.nativeHuiFns[names[i]])
 		local ret = tryCall(fn)
@@ -1488,6 +1493,14 @@ local function finishLegacy(root)
 		old:SetAttribute("__lt_ui_protector_role", nil)
 		old:SetAttribute("__lt_ui_protector_key", nil)
 	end)
+	if not sameInstance(old, root) and not sameInstance(old, legacyRaw) and isA(old, "Folder") then
+		local parent = getProperty(old, "Parent")
+		local children = tryCall(function() return old:GetChildren() end)
+		if type(children) == "table" and #children == 0
+			and (sameInstance(parent, root) or sameInstance(parent, getProperty(root, "Parent"))) then
+			pcall(function() old:Destroy() end)
+		end
+	end
 	state.legacyRoot = nil
 end
 
@@ -1611,21 +1624,37 @@ repairRoot = function(force)
 	return folder
 end
 
+local function useNative(root)
+	state.records[root] = { role = roleHui, native = true }
+	watchRoot(root, getProperty(root, "Parent"), false, nil)
+	finishLegacy(root)
+	return root
+end
+
 function protector.getCustomHui(parent: any): Instance?
-	if state.closed then return nil end
+	if state.closed or state.loading then return nil end
 	if isInstance(state.nextRoot) then return state.nextRoot end
 	if isInstance(state.customHui) then return repairRoot() end
+	local hidden = rawHui()
+	local kind = huiKind(hidden)
+	if (kind == "root" or kind == "folder") and not state.retired[hidden] then return useNative(hidden) end
 	local host = isA(parent, "Folder") and not state.retired[parent] and parent or nil
 	parent = getFolderParent(parent)
 	if not isInstance(parent) or state.retired[parent] then parent = protector.getBaseParent() end
 	if not isInstance(parent) then return nil end
-	local ok, folder = pcall(Instance.new, "Folder")
-	if not ok or not isInstance(folder) then return nil end
+	local folder = state.legacyRoot
+	local reuse = isA(folder, "Folder") and not sameInstance(folder, legacyRaw)
+		and sameInstance(getProperty(folder, "Parent"), parent)
+	if not reuse then
+		local ok, value = pcall(Instance.new, "Folder")
+		if not ok or not isInstance(value) then return nil end
+		folder = value
+	end
 	state.nextRoot = folder
-	protectFolder(folder, parent)
+	protectFolder(folder, parent, reuse and getProperty(folder, "Name") or nil)
 	if not sameInstance(getProperty(folder, "Parent"), parent) then
 		protector.cleanup(folder)
-		pcall(function() folder:Destroy() end)
+		if not reuse then pcall(function() folder:Destroy() end) end
 		state.records[folder] = nil
 		state.nextRoot = nil
 		return nil
@@ -1735,10 +1764,7 @@ local function resolveHui()
 	local hidden = protector.rawHuiGrabber()
 	local kind = huiKind(hidden)
 	if (kind == "root" or kind == "folder") and not state.retired[hidden] then
-		state.records[hidden] = { role = roleHui, native = true }
-		watchRoot(hidden, getProperty(hidden, "Parent"), false, nil)
-		finishLegacy(hidden)
-		return hidden
+		return useNative(hidden)
 	elseif kind == "screen" then
 		return absorbScreenHui(hidden)
 	elseif kind == "alias" then
@@ -1748,7 +1774,7 @@ local function resolveHui()
 end
 
 function protector.huiGrabber(): Instance?
-	if state.closed then return nil end
+	if state.closed or state.loading then return nil end
 	if state.huiBusy then return state.nextRoot or state.customHui or rawHui() end
 	state.huiBusy = true
 	local ok, value = pcall(resolveHui)
@@ -1918,7 +1944,7 @@ function protector.bindEnvironment(env: any): ()
 end
 
 function protector.installGetHuiOverride(opts: any): boolean
-	if state.closed then return false end
+	if state.closed or state.loading then return false end
 	if type(opts) == "table" then
 		if opts.nativeHooks ~= nil then state.useHooks = opts.nativeHooks == true end
 		if opts.nativeCrypt ~= nil then state.useCrypt = opts.nativeCrypt == true end
@@ -2161,14 +2187,15 @@ protector.ready = true
 protector.build = build
 protector.patch = patch
 
-rawHui()
-pcall(function()
-	protector.installGetHuiOverride()
-end)
-
 for i = 1, #cacheHosts do
 	pcall(rawset, cacheHosts[i], cacheKey, protector)
 end
+
+rawHui()
+state.loading = false
+pcall(function()
+	protector.installGetHuiOverride()
+end)
 
 protector.setTableReadonly(protector, true)
 
