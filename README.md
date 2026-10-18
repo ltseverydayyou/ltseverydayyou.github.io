@@ -3,7 +3,9 @@
 Executor-only Luau helpers.
 
 - `ServiceResolver.luau`: gets Roblox services safely.
-- `UIprotector.luau`: gives you a protected UI parent and protects your UI.
+- `UIprotector.luau`: manages a native `BasePlayerGui` or a fallback `Folder`, repairs moved containers, and protects your UI.
+
+Repeated loads return the same initialized helper in shared executor environments. Loading the UI helper from another script also installs the aliases in that script's environment. `destroy()` clears its cache so the next load starts fresh.
 
 ## Load
 
@@ -57,14 +59,14 @@ local SR = loadstring(game:HttpGet("https://gitlab.com/ltseverydayyou/ltseveryda
 
 local Players = SR.cs("Players", cloneref)
 local RunService = SR.gs("RunService")
-local CoreGui = SR.cv(game:GetService("CoreGui"))
+local CoreGui = SR.gs("CoreGui")
 ```
 
-Use `SR.gs("ServiceName")` for normal service grabbing.
+`SR.gs("ServiceName")` and `SR.cs("ServiceName")` use `cloneref` automatically when available. `SR.cs("ServiceName", refFn)` selects a custom reference function with its own cache. Acquisition runs directly inside that function in this order: `refFn(game:FindFirstChild(name))`, `refFn(Instance.new(name))`, then `refFn(game:GetService(name))`. An error, nil, or wrong instance class advances to the next stage. Constructors run once per acquisition attempt; unsupported service classes fall through to `GetService`. Missing services can be retried on later calls.
 
-Use `SR.cs("ServiceName", cloneref)` when you want a cloned/ref-safe service.
+Use `SR.cm("ServiceName", "MethodName", ...)` for receiver compatibility. It tries the cloned receiver first and retries the actual method on a raw service if the call errors or returns only nil values. Successful zero-return calls and results containing false are preserved without retry. Arguments and return values retain their nil positions. This applies to all callable service methods, including methods outside `ig()`.
 
-Use `SR.cm("ServiceName", "MethodName", ...)` to call a method on a resolved service.
+A direct call such as `SR.gs("Players"):GetPlayerByUserId(id)` uses the executor's normal cloned-reference behavior. Use `SR.cm("Players", "GetPlayerByUserId", id)` for automatic fallback. A method that legitimately returns explicit nil may run again during that fallback; use direct calls where that retry would be inappropriate.
 
 ```luau
 local player = SR.cm("Players", "GetPlayerFromCharacter", character)
@@ -75,14 +77,14 @@ local player = SR.cm("Players", "GetPlayerFromCharacter", character)
 | Method | Use |
 | --- | --- |
 | `sv(value)` | Checks if `value` is an `Instance`. |
-| `fs(name)` | Safe `game:FindService(name)`. |
-| `gfs(name)` | Safe `game:GetService(name)`. |
-| `ns(name)` | Safe `Instance.new(name)`. |
-| `gs(name)` | Main service getter. Returns service/fallback or `nil`. |
+| `fs(name)` | Safe `cloneref(game:FindFirstChild(name))` when available. |
+| `gfs(name)` | Safe `cloneref(game:GetService(name))` when available. |
+| `ns(name)` | Safe `cloneref(Instance.new(name))` when available. |
+| `gs(name)` | Cached getter using the default reference function and ordered fallbacks. |
 | `cv(value)` | Runs `cloneref(value)` if possible. |
-| `cs(name, refFn)` | Gets service and passes it through `refFn`. |
+| `cs(name, refFn)` | Acquires directly inside `refFn`; defaults to `cloneref` when omitted. |
 | `ig(method)` | Checks if a method name is an allowed child/descendant lookup. |
-| `cm(name, method, ...)` | Gets a service and calls `service[method](service, ...)`. |
+| `cm(name, method, ...)` | Calls a cloned service method, with raw-receiver fallback on error or nil. |
 
 Allowed `ig()` method names:
 
@@ -103,7 +105,15 @@ local allowedLookupMethods = {
 
 ## UIprotector Usage
 
-`UIprotector` installs its `gethui` override when loaded.
+`UIprotector` installs its `gethui` override when loaded. It retains a native `BasePlayerGui` returned by the executor. Luau does not construct that abstract class. When the executor returns a `Folder`, the helper places its managed `Folder` inside that native hierarchy. For a `CoreGui` alias, a legacy `ScreenGui`, an unsupported root, or no native root, it creates a managed `Folder` under `CoreGui`, with `PlayerGui` as the service-availability fallback. Rendering uses child `ScreenGui` instances.
+
+The helper overrides the aliases in every registered environment. Where `hookfunction` works, existing references to the captured native functions also forward to the manager. Without that capability, existing local copies of executor functions retain their original behavior. Repeated loads reuse the hook transport and current container.
+
+Moving the manager or its native Folder host schedules recovery. The next getter also checks immediately. Recovery creates a fresh `Folder`, moves existing children, retargets their parent locks, and releases the old manager's connections and markers. A moved native `BasePlayerGui` also falls back to a `Folder`, because Luau cannot construct a replacement native root. Reacquire `gethui()` when creating more UI after recovery; previously cached container instances become ordinary instances. The watchdog also repairs alias assignments and locked properties while installed. Already destroyed UI cannot be resurrected.
+
+Container identity is held in private per-session records. Copied attributes never authorize another instance, and foreign containers are neither adopted nor deleted. Attribute names vary by session; values use checked native `crypt` AES encryption when available, otherwise opaque random markers. `UIP.status().metadataMode` reports `encrypted`, `opaque`, or `mixed`. The encryption key stays in the helper's closure.
+
+Attributes remain enumerable through Roblox APIs, and equally privileged executor code can still inspect the client. Native visibility protection depends on the executor. These checks prevent accidental adoption and repair tampering; they do not provide universal invisibility.
 
 These names point to `UIP.huiGrabber()` after install:
 
@@ -179,10 +189,10 @@ UIP.protectUI(frame, {
 | `setTableReadonly(tbl, value)` | Calls `setreadonly(tbl, value)` if available. |
 | `rawHuiGrabber()` | Gets the original hidden UI before override. |
 | `getRawHuiKind()` | Returns `alias`, `screen`, `folder`, `root`, `other`, or `nil`. |
-| `getBaseParent()` | Gets `CoreGui.RobloxGui`, `CoreGui`, or `PlayerGui`. |
+| `getBaseParent()` | Gets `CoreGui`, or `PlayerGui` when CoreGui is unavailable. |
 | `lockInstance(obj, props)` | Locks listed properties and restores them if changed. |
 | `harden(obj, opts)` | Sets `Archivable = false`, optional rename/deep/watch. |
-| `getCustomHui(parent)` | Gets/creates protected `Folder`. |
+| `getCustomHui(parent)` | Returns the current manager or creates its fallback `Folder`. |
 | `huiGrabber()` | Main protected UI parent getter. |
 | `getScreenGui(name)` | Gets/creates protected `ScreenGui`. |
 | `resolveParent(opts)` | Resolves parent from options or hidden UI. |
@@ -191,18 +201,21 @@ UIP.protectUI(frame, {
 | `protectName(obj, prop)` | Randomizes `prop` or `Name`. |
 | `installGetHuiOverride()` | Installs `gethui`/hidden UI overrides. |
 | `install()` | Alias for `installGetHuiOverride()`. |
-| `restore()` | Restores original hidden UI functions. |
+| `restore()` | Disables hook forwarding and restores aliases still owned by this helper. |
 | `cleanup(obj)` | Stops tracking one object. |
-| `cleanup()` | Stops all tracking. |
+| `cleanup()` | Stops all tracking and watchdog connections; install/getters can reattach manager checks. |
 | `destroy()` | Cleans up, restores functions, destroys created containers. |
 | `support()` | Returns available executor helper functions. |
-| `status()` | Returns current protector state. |
+| `status()` | Returns protector state, metadata mode, native hook count, and recovery count. |
+| `isAlive()` | Checks whether the helper has been destroyed. |
+| `bindEnvironment(env)` | Registers another script environment; repeated loads do this automatically. |
 
 ## Common Calls
 
 ```luau
 local status = UIP.status()
 print(status.parentPath, status.screenPath, status.tracked)
+print(status.metadataMode, status.nativeHooks, status.recoveries)
 
 local support = UIP.support()
 print(support.gethui, support.cloneref, support.protect_gui)
@@ -322,3 +335,4 @@ end
 	end
 end
 ```
+

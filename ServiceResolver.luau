@@ -13,227 +13,166 @@ export type Resolver = {
 	ns: (string) -> Instance?,
 	gs: (string) -> Instance?,
 	cv: (any) -> any,
-	cs: (string, any) -> Instance?,
+	cs: (string, any?) -> Instance?,
 	ig: (string) -> boolean,
 	cm: (string, string, ...any) -> any,
+	ready: boolean,
+	build: string,
 }
 
-type AnyTable = { [any]: any }
+local build = "service_resolver_v3"
+local key = "__lt_service_resolver"
+local hosts = {}
 
-local function safeGetGlobalEnv(): AnyTable
-	local ok, env = pcall(function()
-		if type(getgenv) == "function" then
-			return getgenv()
+local function addHost(env)
+	if type(env) ~= "table" then
+		return
+	end
+	for i = 1, #hosts do
+		if hosts[i] == env then
+			return
 		end
-
-		return _G
-	end)
-
-	if ok and type(env) == "table" then
-		return env
 	end
-
-	if type(_G) == "table" then
-		return _G
-	end
-
-	return {}
+	hosts[#hosts + 1] = env
 end
 
-local function safeSharedEnv(): AnyTable?
-	local ok, env = pcall(function()
-		return shared
-	end)
+pcall(function() addHost(shared) end)
+pcall(function() addHost(getgenv()) end)
+pcall(function() addHost(getfenv()) end)
+addHost(_G)
+pcall(function() addHost(rawget(_G, "shared")) end)
 
-	if ok and type(env) == "table" then
-		return env
-	end
-
-	ok, env = pcall(function()
-		return rawget(_G, "shared")
-	end)
-
-	if ok and type(env) == "table" then
-		return env
-	end
-
-	return nil
-end
-
-local globalEnv = safeGetGlobalEnv()
-local sharedEnv = safeSharedEnv()
-local cacheHost = type(sharedEnv) == "table" and sharedEnv or (type(globalEnv) == "table" and globalEnv or nil)
-
-if cacheHost then
-	local cached = rawget(cacheHost, "__lt_service_resolver")
-	if type(cached) == "table" then
+for i = 1, #hosts do
+	local cached = rawget(hosts[i], key)
+	if type(cached) == "table" and cached.ready == true and cached.build == build
+		and type(cached.cs) == "function" and type(cached.cm) == "function" then
+		for j = 1, #hosts do
+			pcall(rawset, hosts[j], key, cached)
+		end
 		return cached
 	end
 end
 
-local cloneRefFn = nil
-pcall(function()
-	if type(cloneref) == "function" then
-		cloneRefFn = cloneref
-	elseif type(globalEnv) == "table" and type(rawget(globalEnv, "cloneref")) == "function" then
-		cloneRefFn = rawget(globalEnv, "cloneref")
+local refFn
+pcall(function() refFn = cloneref end)
+if type(refFn) ~= "function" then
+	for i = 1, #hosts do
+		local fn = rawget(hosts[i], "cloneref")
+		if type(fn) == "function" then
+			refFn = fn
+			break
+		end
 	end
-end)
+end
 
-local __lt: Resolver = {
-	cr = cloneRefFn,
-	svc = {
-		cache = {},
-		fallback = {},
-		invalid = {},
-	},
-} :: any
+local resolver = {
+	cr = type(refFn) == "function" and refFn or nil,
+	svc = { cache = {}, fallback = {}, invalid = {} },
+	build = build,
+	ready = false,
+}
+local caches = setmetatable({}, { __mode = "k" })
+local direct = function(value) return value end
 
-function __lt.sv(value: any): boolean
+function resolver.sv(value)
 	return typeof(value) == "Instance"
 end
 
-function __lt.fs(name: string): Instance?
-	local ok, service = pcall(function()
-		return game:FindService(name)
-	end)
-
-	if ok and __lt.sv(service) then
-		return service
+local function valid(value, name)
+	if not resolver.sv(value) then
+		return false
 	end
-
-	return nil
+	local ok, result = pcall(function() return value.ClassName == name or value:IsA(name) end)
+	return ok and result == true
 end
 
-function __lt.gfs(name: string): Instance?
-	local ok, service = pcall(function()
-		return game:GetService(name)
-	end)
-
-	if ok and __lt.sv(service) then
-		return service
-	end
-
-	return nil
-end
-
-function __lt.ns(name: string): Instance?
-	local ok, service = pcall(Instance.new, name)
-
-	if ok and __lt.sv(service) then
-		return service
-	end
-
-	return nil
-end
-
-function __lt.gs(name: string): Instance?
-	local cached = __lt.svc.cache[name]
-	local isFallback = __lt.svc.fallback[name] == true
-
-	if __lt.sv(cached) and not isFallback then
-		return cached
-	end
-
-	local service = __lt.fs(name)
-	if __lt.sv(service) then
-		__lt.svc.invalid[name] = nil
-		__lt.svc.cache[name] = service :: Instance
-		__lt.svc.fallback[name] = nil
-		return service
-	end
-
-	if __lt.sv(cached) and isFallback then
-		return cached
-	end
-
-	if __lt.svc.invalid[name] then
+local function acquire(name, stage, ref)
+	if type(name) ~= "string" or name == "" then
 		return nil
 	end
-
-	service = __lt.ns(name)
-	if __lt.sv(service) then
-		__lt.svc.cache[name] = service :: Instance
-		__lt.svc.fallback[name] = true
-		return service
+	local ok, value = pcall(function()
+		if stage == 1 then
+			return ref(game:FindFirstChild(name))
+		elseif stage == 2 then
+			return ref(Instance.new(name))
+		end
+		return ref(game:GetService(name))
+	end)
+	if ok and valid(value, name) then
+		return value
 	end
-
-	service = __lt.gfs(name)
-	if __lt.sv(service) then
-		__lt.svc.invalid[name] = nil
-		__lt.svc.cache[name] = service :: Instance
-		__lt.svc.fallback[name] = nil
-		return service
-	end
-
-	__lt.svc.invalid[name] = true
 	return nil
 end
 
-function __lt.cv(value: any): any
-	if __lt.cr and typeof(value) == "Instance" then
-		local ok, cloned = pcall(__lt.cr, value)
-		if ok and cloned ~= nil then
-			return cloned
-		end
+local function defaultRef()
+	return type(resolver.cr) == "function" and resolver.cr or direct
+end
+
+function resolver.fs(name)
+	return acquire(name, 1, defaultRef())
+end
+
+function resolver.ns(name)
+	return acquire(name, 2, defaultRef())
+end
+
+function resolver.gfs(name)
+	return acquire(name, 3, defaultRef())
+end
+
+function resolver.cs(name, ref)
+	if type(name) ~= "string" or name == "" then
+		return nil
+	end
+	ref = type(ref) == "function" and ref or defaultRef()
+	local cache = caches[ref]
+	if not cache then
+		cache = { values = {}, fallback = {} }
+		caches[ref] = cache
+	end
+	local cached = cache.values[name]
+	if valid(cached, name) and not cache.fallback[name] then
+		return cached
 	end
 
+	local value = acquire(name, 1, ref)
+	local stage = 1
+	if not value and valid(cached, name) and cache.fallback[name] then
+		return cached
+	end
+	if not value then
+		stage = 2
+		value = acquire(name, 2, ref)
+	end
+	if not value then
+		stage = 3
+		value = acquire(name, 3, ref)
+	end
+	cache.values[name] = value
+	cache.fallback[name] = value ~= nil and stage == 2 or nil
+	if ref == defaultRef() then
+		resolver.svc.cache[name] = value
+		resolver.svc.fallback[name] = cache.fallback[name]
+		resolver.svc.invalid[name] = value == nil or nil
+	end
 	return value
 end
 
-function __lt.cs(name: string, refFn: any): Instance?
-	if type(refFn) ~= "function" then
-		return __lt.gs(name)
-	end
-
-	local service = __lt.fs(name)
-	if __lt.sv(service) then
-		local ok, ref = pcall(function()
-			return refFn(service)
-		end)
-
-		if ok and __lt.sv(ref) then
-			return ref
-		end
-
-		return service
-	end
-
-	if __lt.svc.invalid[name] then
-		return nil
-	end
-
-	local fallbackOk, fallbackRef = pcall(function()
-		return refFn(Instance.new(name))
-	end)
-
-	if fallbackOk and __lt.sv(fallbackRef) then
-		return fallbackRef
-	end
-
-	service = __lt.ns(name)
-	if __lt.sv(service) then
-		return service
-	end
-
-	service = __lt.gfs(name)
-	if __lt.sv(service) then
-		local ok, ref = pcall(function()
-			return refFn(service)
-		end)
-
-		if ok and __lt.sv(ref) then
-			return ref
-		end
-
-		return service
-	end
-
-	__lt.svc.invalid[name] = true
-	return nil
+function resolver.gs(name)
+	return resolver.cs(name)
 end
 
-function __lt.ig(method: string): boolean
+function resolver.cv(value)
+	if resolver.sv(value) and type(resolver.cr) == "function" then
+		local ok, cloned = pcall(resolver.cr, value)
+		if ok and resolver.sv(cloned) then
+			return cloned
+		end
+	end
+	return value
+end
+
+function resolver.ig(method)
 	return method == "FindFirstChild"
 		or method == "WaitForChild"
 		or method == "FindFirstChildOfClass"
@@ -246,22 +185,72 @@ function __lt.ig(method: string): boolean
 		or method == "QueryDescendants"
 end
 
-function __lt.cm(name: string, method: string, ...: any): any
-	local service = __lt.cs(name, __lt.cr)
-	if not __lt.sv(service) then
-		error(string.format("Service %s could not be resolved", tostring(name)))
-	end
-
-	local fn = (service :: any)[method]
-	if type(fn) ~= "function" then
-		error(string.format("Service method %s.%s is not callable", tostring(name), tostring(method)))
-	end
-
-	return fn(service, ...)
+local function invoke(service, method, args)
+	return table.pack(pcall(function()
+		local fn = service[method]
+		if type(fn) ~= "function" then
+			error(string.format("Service method %s is not callable", tostring(method)), 0)
+		end
+		return fn(service, table.unpack(args, 1, args.n))
+	end))
 end
 
-if cacheHost then
-	cacheHost.__lt_service_resolver = __lt
+local function hasResult(result)
+	if not result[1] then
+		return false
+	end
+	if result.n == 1 then
+		return true
+	end
+	for i = 2, result.n do
+		if result[i] ~= nil then
+			return true
+		end
+	end
+	return false
 end
 
-return __lt
+function resolver.cm(name, method, ...)
+	if type(method) ~= "string" then
+		error("Service method name must be a string", 2)
+	end
+	local args = table.pack(...)
+	local service = resolver.cs(name)
+	local result
+	local tried = {}
+	if resolver.sv(service) then
+		tried[service] = true
+		result = invoke(service, method, args)
+		if hasResult(result) then
+			return table.unpack(result, 2, result.n)
+		end
+	end
+
+	for stage = 1, 3 do
+		local raw = acquire(name, stage, direct)
+		if raw and not tried[raw] then
+			tried[raw] = true
+			local attempt = invoke(raw, method, args)
+			if hasResult(attempt) then
+				return table.unpack(attempt, 2, attempt.n)
+			end
+			if not result or not result[1] or attempt[1] then
+				result = attempt
+			end
+		end
+	end
+	if result then
+		if result[1] then
+			return table.unpack(result, 2, result.n)
+		end
+		error(result[2], 2)
+	end
+	error(string.format("Service %s could not be resolved", tostring(name)), 2)
+end
+
+resolver.ready = true
+for i = 1, #hosts do
+	pcall(rawset, hosts[i], key, resolver)
+end
+
+return resolver
