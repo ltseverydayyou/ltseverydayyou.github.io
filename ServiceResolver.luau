@@ -63,13 +63,10 @@ end
 local globalEnv = safeGetGlobalEnv()
 local sharedEnv = safeSharedEnv()
 local cacheHost = type(sharedEnv) == "table" and sharedEnv or (type(globalEnv) == "table" and globalEnv or nil)
-local badBuild = { service_resolver_v3 = true, service_resolver_v4 = true }
 
 if cacheHost then
 	local cached = rawget(cacheHost, "__lt_service_resolver")
-	if type(cached) == "table" and not badBuild[rawget(cached, "build")]
-		and type(rawget(cached, "gs")) == "function" and type(rawget(cached, "cs")) == "function"
-		and type(rawget(cached, "cm")) == "function" then
+	if type(cached) == "table" then
 		return cached
 	end
 end
@@ -263,21 +260,8 @@ function __lt.cm(name: string, method: string, ...: any): any
 	return fn(service, ...)
 end
 
-__lt.build = "service_resolver_compat_v1"
-
 if cacheHost then
-	pcall(rawset, cacheHost, "__lt_service_resolver", __lt)
-end
-
-local hosts = { globalEnv, _G }
-for i = 1, 2 do
-	local env = hosts[i]
-	if type(env) == "table" then
-		local old = rawget(env, "__lt_service_resolver")
-		if type(old) == "table" and badBuild[rawget(old, "build")] then
-			pcall(rawset, env, "__lt_service_resolver", __lt)
-		end
-	end
+	cacheHost.__lt_service_resolver = __lt
 end
 
 return __lt
