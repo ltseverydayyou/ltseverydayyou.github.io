@@ -757,17 +757,49 @@ safeCall(function()
 					h:SetStateEnabled(Enum.HumanoidStateType.Jumping, true)
 				end
 
-				local pg = localPlayer and localPlayer:FindFirstChildWhichIsA("PlayerGui")
-				local touch = pg and pg:FindFirstChild("TouchGui")
-				local jb = touch and touch:FindFirstChild("JumpButton", true)
-				if jb and jb:IsA("GuiButton") then
-					jb.Size = UDim2.new(0, 85, 0, 85)
-					jb.Position = UDim2.new(1, -135, 1, -105)
-					jb.Visible = true
-				end
 			end)
 		end)
 	end
+end)
+safeCall(function()
+	task.spawn(function()
+		local size = UDim2.new(0, 85, 0, 85)
+		local pos = UDim2.new(1, -135, 1, -105)
+		local pg
+		local touch
+		local jb
+		while localPlayer and localPlayer.Parent do
+			if not pg or pg.Parent ~= localPlayer then
+				pg = localPlayer:FindFirstChildWhichIsA("PlayerGui")
+				touch = nil
+				jb = nil
+			end
+			if pg then
+				if not touch or touch.Parent ~= pg then
+					touch = pg:FindFirstChild("TouchGui")
+					jb = nil
+				end
+				if touch then
+					if not jb or not jb:IsDescendantOf(touch) then
+						local btn = touch:FindFirstChild("JumpButton", true)
+						jb = btn and btn:IsA("GuiButton") and btn or nil
+					end
+					if jb then
+						if jb.Size ~= size then
+							jb.Size = size
+						end
+						if jb.Position ~= pos then
+							jb.Position = pos
+						end
+						if not jb.Visible then
+							jb.Visible = true
+						end
+					end
+				end
+			end
+			task.wait(0.25)
+		end
+	end)
 end)
 safeCall(function()
 	if (identifyexecutor()):lower() == "codex" then
