@@ -767,41 +767,32 @@ safeCall(function()
 		local pos = UDim2.new(1, -135, 1, -105)
 		local pg
 		local touch
-		local frame
 		local jb
 		while localPlayer and localPlayer.Parent do
 			if not pg or pg.Parent ~= localPlayer then
 				pg = localPlayer:FindFirstChild("PlayerGui")
 				touch = nil
-				frame = nil
 				jb = nil
 			end
 			if pg then
 				if not touch or touch.Parent ~= pg then
 					touch = pg:FindFirstChild("TouchGui")
-					frame = nil
 					jb = nil
 				end
 				if touch then
-					if not frame or frame.Parent ~= touch then
-						frame = touch:FindFirstChild("TouchControlFrame")
-						jb = nil
+					if not jb or not jb:IsDescendantOf(touch) then
+						local btn = touch:FindFirstChild("JumpButton", true)
+						jb = btn and btn:IsA("GuiButton") and btn or nil
 					end
-					if frame then
-						if not jb or jb.Parent ~= frame then
-							local btn = frame:FindFirstChild("JumpButton")
-							jb = btn and btn:IsA("GuiButton") and btn or nil
+					if jb then
+						if jb.Size ~= size then
+							jb.Size = size
 						end
-						if jb then
-							if jb.Size ~= size then
-								jb.Size = size
-							end
-							if jb.Position ~= pos then
-								jb.Position = pos
-							end
-							if not jb.Visible then
-								jb.Visible = true
-							end
+						if jb.Position ~= pos then
+							jb.Position = pos
+						end
+						if not jb.Visible then
+							jb.Visible = true
 						end
 					end
 				end
