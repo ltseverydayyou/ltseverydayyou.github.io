@@ -1,7 +1,7 @@
 --!nonstrict
 
 local build = "shared_hui_singleton_v5"
-local patch = "managed_roots_reentry_safe_v2"
+local patch = "managed_roots_nil_safe_services_v3"
 
 type AnyTable = { [any]: any }
 type PropertyMap = { [string]: any }
@@ -319,7 +319,7 @@ local function getService(name)
 	end
 	for i = 1, #cacheHosts do
 		local resolver = rawget(cacheHosts[i], "__lt_service_resolver")
-		if type(resolver) == "table" and resolver.ready == true and type(resolver.cs) == "function" then
+		if type(resolver) == "table" and resolver.ready == true and resolver.build ~= "service_resolver_v3" and type(resolver.cs) == "function" then
 			local value = tryCall(resolver.cs, name)
 			if isInstance(value) then
 				state.services[name] = value
@@ -331,11 +331,11 @@ local function getService(name)
 	for stage = 1, 3 do
 		local ok, value = pcall(function()
 			if stage == 1 then
-				return ref(game:FindFirstChild(name))
+				return ref(game:FindFirstChild(name) or error("Service lookup returned nil", 0))
 			elseif stage == 2 then
-				return ref(Instance.new(name))
+				return ref(Instance.new(name) or error("Service lookup returned nil", 0))
 			end
-			return ref(game:GetService(name))
+			return ref(game:GetService(name) or error("Service lookup returned nil", 0))
 		end)
 		if ok and isInstance(value) then
 			local valid, matches = pcall(function() return value.ClassName == name or value:IsA(name) end)

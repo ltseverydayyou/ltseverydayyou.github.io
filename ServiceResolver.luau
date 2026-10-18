@@ -20,7 +20,7 @@ export type Resolver = {
 	build: string,
 }
 
-local build = "service_resolver_v3"
+local build = "service_resolver_v4"
 local key = "__lt_service_resolver"
 local hosts = {}
 
@@ -92,11 +92,11 @@ local function acquire(name, stage, ref)
 	end
 	local ok, value = pcall(function()
 		if stage == 1 then
-			return ref(game:FindFirstChild(name))
+			return ref(game:FindFirstChild(name) or error("Service lookup returned nil", 0))
 		elseif stage == 2 then
-			return ref(Instance.new(name))
+			return ref(Instance.new(name) or error("Service lookup returned nil", 0))
 		end
-		return ref(game:GetService(name))
+		return ref(game:GetService(name) or error("Service lookup returned nil", 0))
 	end)
 	if ok and valid(value, name) then
 		return value

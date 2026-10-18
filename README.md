@@ -62,7 +62,7 @@ local RunService = SR.gs("RunService")
 local CoreGui = SR.gs("CoreGui")
 ```
 
-`SR.gs("ServiceName")` and `SR.cs("ServiceName")` use `cloneref` automatically when available. `SR.cs("ServiceName", refFn)` selects a custom reference function with its own cache. Acquisition runs directly inside that function in this order: `refFn(game:FindFirstChild(name))`, `refFn(Instance.new(name))`, then `refFn(game:GetService(name))`. An error, nil, or wrong instance class advances to the next stage. Constructors run once per acquisition attempt; unsupported service classes fall through to `GetService`. Missing services can be retried on later calls.
+`SR.gs("ServiceName")` and `SR.cs("ServiceName")` use `cloneref` automatically when available. `SR.cs("ServiceName", refFn)` selects a custom reference function with its own cache. Acquisition evaluates `FindFirstChild`, `Instance.new`, then `GetService` directly inside that function. Nil results raise a catchable Lua error before the native reference function is invoked, so a missing service never reaches `cloneref(nil)`. An error, nil, or wrong instance class advances to the next stage. Constructors run once per acquisition attempt; unsupported service classes fall through to `GetService`. Missing services can be retried on later calls.
 
 Use `SR.cm("ServiceName", "MethodName", ...)` for receiver compatibility. It tries the cloned receiver first and retries the actual method on a raw service if the call errors or returns only nil values. Successful zero-return calls and results containing false are preserved without retry. Arguments and return values retain their nil positions. This applies to all callable service methods, including methods outside `ig()`.
 
@@ -77,7 +77,7 @@ local player = SR.cm("Players", "GetPlayerFromCharacter", character)
 | Method | Use |
 | --- | --- |
 | `sv(value)` | Checks if `value` is an `Instance`. |
-| `fs(name)` | Safe `cloneref(game:FindFirstChild(name))` when available. |
+| `fs(name)` | Clones an existing service child, or returns nil without calling `cloneref` on nil. |
 | `gfs(name)` | Safe `cloneref(game:GetService(name))` when available. |
 | `ns(name)` | Safe `cloneref(Instance.new(name))` when available. |
 | `gs(name)` | Cached getter using the default reference function and ordered fallbacks. |
