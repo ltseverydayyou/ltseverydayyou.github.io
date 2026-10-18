@@ -757,13 +757,13 @@ safeCall(function()
 					h:SetStateEnabled(Enum.HumanoidStateType.Jumping, true)
 				end
 
-				if localPlayer and localPlayer:FindFirstChildWhichIsA("PlayerGui") then
-					local jb = localPlayer:FindFirstChildWhichIsA("PlayerGui"):FindFirstChild("JumpButton", true)
-					if jb then
-						jb.Size = UDim2.new(0, 85, 0, 85)
-						jb.Position = UDim2.new(1, -135, 1, -105)
-						jb.Visible = true
-					end
+				local pg = localPlayer and localPlayer:FindFirstChildWhichIsA("PlayerGui")
+				local touch = pg and pg:FindFirstChild("TouchGui")
+				local jb = touch and touch:FindFirstChild("JumpButton", true)
+				if jb and jb:IsA("GuiButton") then
+					jb.Size = UDim2.new(0, 85, 0, 85)
+					jb.Position = UDim2.new(1, -135, 1, -105)
+					jb.Visible = true
 				end
 			end)
 		end)
