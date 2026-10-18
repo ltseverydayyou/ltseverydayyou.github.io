@@ -54,19 +54,24 @@ UIP.protectUI(button, {
 
 ## ServiceResolver Usage
 
+The recent resolver rework has been rolled back while a native executor crash is isolated. The service acquisition and method-call behavior below matches the implementation before that rework. Shared caches from the reverted builds are replaced when this helper is loaded.
+
+`gs` returns raw services. `cs(name, cloneref)` selects cloning and retains the previous raw fallback if the reference function fails. Acquisition uses `FindService`, then `Instance.new`, then `GetService`. `cm` makes one method call; automatic raw-receiver retries from the rework are withdrawn.
+
+
 ```luau
 local SR = loadstring(game:HttpGet("https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/raw/main/ServiceResolver.luau"))()
 
 local Players = SR.cs("Players", cloneref)
 local RunService = SR.gs("RunService")
-local CoreGui = SR.gs("CoreGui")
+local CoreGui = SR.cs("CoreGui", cloneref)
 ```
 
-`SR.gs("ServiceName")` and `SR.cs("ServiceName")` use `cloneref` automatically when available. `SR.cs("ServiceName", refFn)` selects a custom reference function with its own cache. Acquisition evaluates `FindFirstChild`, `Instance.new`, then `GetService` directly inside that function. Nil results raise a catchable Lua error before the native reference function is invoked, so a missing service never reaches `cloneref(nil)`. An error, nil, or wrong instance class advances to the next stage. Constructors run once per acquisition attempt; unsupported service classes fall through to `GetService`. Missing services can be retried on later calls.
+Use `SR.gs("ServiceName")` for normal service grabbing.
 
-Use `SR.cm("ServiceName", "MethodName", ...)` for receiver compatibility. It tries the cloned receiver first and retries the actual method on a raw service if the call errors or returns only nil values. Successful zero-return calls and results containing false are preserved without retry. Arguments and return values retain their nil positions. This applies to all callable service methods, including methods outside `ig()`.
+Use `SR.cs("ServiceName", cloneref)` when you want a cloned/ref-safe service.
 
-A direct call such as `SR.gs("Players"):GetPlayerByUserId(id)` uses the executor's normal cloned-reference behavior. Use `SR.cm("Players", "GetPlayerByUserId", id)` for automatic fallback. A method that legitimately returns explicit nil may run again during that fallback; use direct calls where that retry would be inappropriate.
+Use `SR.cm("ServiceName", "MethodName", ...)` to call a method on a resolved service.
 
 ```luau
 local player = SR.cm("Players", "GetPlayerFromCharacter", character)
@@ -77,14 +82,14 @@ local player = SR.cm("Players", "GetPlayerFromCharacter", character)
 | Method | Use |
 | --- | --- |
 | `sv(value)` | Checks if `value` is an `Instance`. |
-| `fs(name)` | Clones an existing service child, or returns nil without calling `cloneref` on nil. |
-| `gfs(name)` | Safe `cloneref(game:GetService(name))` when available. |
-| `ns(name)` | Safe `cloneref(Instance.new(name))` when available. |
-| `gs(name)` | Cached getter using the default reference function and ordered fallbacks. |
+| `fs(name)` | Safe `game:FindService(name)`. |
+| `gfs(name)` | Safe `game:GetService(name)`. |
+| `ns(name)` | Safe `Instance.new(name)`. |
+| `gs(name)` | Main service getter. Returns service/fallback or `nil`. |
 | `cv(value)` | Runs `cloneref(value)` if possible. |
-| `cs(name, refFn)` | Acquires directly inside `refFn`; defaults to `cloneref` when omitted. |
+| `cs(name, refFn)` | Gets service and passes it through `refFn`. |
 | `ig(method)` | Checks if a method name is an allowed child/descendant lookup. |
-| `cm(name, method, ...)` | Calls a cloned service method, with raw-receiver fallback on error or nil. |
+| `cm(name, method, ...)` | Gets a service and calls `service[method](service, ...)`. |
 
 Allowed `ig()` method names:
 
