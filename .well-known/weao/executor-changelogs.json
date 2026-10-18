@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-17T17:18:11.079Z",
+  "fetchedAt": "2026-10-18T12:09:39.531Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -31106,8 +31106,8 @@
         "title": "Opiumware",
         "trackerId": "WEAO442fb725",
         "_id": "69a4acadfa8a3af13c8930a9",
-        "version": "v2.5.5",
-        "updatedDate": "10/10/2026 at 5:09 AM UTC",
+        "version": "v2.5.6",
+        "updatedDate": "10/18/2026 at 5:36 AM UTC",
         "changelogs": {
           "trackerId": "WEAO442fb725",
           "name": "opiumware",
