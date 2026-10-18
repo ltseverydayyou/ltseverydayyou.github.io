@@ -1,7 +1,7 @@
 --!nonstrict
 
 local build = "shared_hui_singleton_v5"
-local patch = "single_manager_handoff_v6"
+local patch = "executor_host_singleton_v7"
 
 type AnyTable = { [any]: any }
 type PropertyMap = { [string]: any }
@@ -30,6 +30,7 @@ end
 
 local cacheKey = "__lt_ui_protector"
 local cacheHosts: { AnyTable } = {}
+local hostEnv
 
 local function addCacheHost(t)
 	if type(t) ~= "table" then
@@ -61,16 +62,54 @@ pcall(function()
 	addCacheHost(gShared)
 end)
 
-local cacheHost = cacheHosts[1] or globalEnv
+local function addHost(env, primary)
+	if type(env) ~= "table" then return end
+	if primary or not hostEnv then hostEnv = env end
+	addCacheHost(env)
+	pcall(function()
+		addCacheHost(env.shared)
+		addCacheHost(env._G)
+	end)
+end
+
+local hostIndex = 1
+while hostIndex <= #cacheHosts and hostIndex <= 24 do
+	local env = cacheHosts[hostIndex]
+	pcall(function()
+		local boot = env._na_boot
+		if type(boot) == "table" then addHost(boot.hostEnv, true) end
+		local getter = env.getgenv
+		local owner = type(getter) == "function" and getfenv(getter)
+		if type(owner) == "table" and owner ~= env and (type(rawget(owner, "getgenv")) == "function"
+			or type(rawget(owner, "gethui")) == "function" or type(rawget(owner, cacheKey)) == "table") then
+			addHost(owner)
+		end
+		local meta = getmetatable(env)
+		local parent = type(meta) == "table" and rawget(meta, "__index")
+		if type(parent) == "table" and (type(rawget(parent, "getgenv")) == "function"
+			or type(rawget(parent, "gethui")) == "function" or type(rawget(parent, cacheKey)) == "table") then
+			addHost(parent)
+		end
+	end)
+	hostIndex += 1
+end
+
+local cacheHost = hostEnv or cacheHosts[1] or globalEnv
+
+local function cachedAt(env)
+	if type(env) ~= "table" then return nil end
+	local ret = rawget(env, cacheKey)
+	if type(ret) == "table" and rawget(ret, "ready") == true
+		and (type(ret.isAlive) ~= "function" or ret.isAlive()) then return ret end
+	return nil
+end
 
 local function getCachedProtector()
+	local common = cachedAt(hostEnv)
+	if common then return common end
 	for i = 1, #cacheHosts do
-		local env = cacheHosts[i]
-		local ok, ret = pcall(rawget, env, cacheKey)
-		if ok and type(ret) == "table" and rawget(ret, "ready") == true
-			and (type(ret.isAlive) ~= "function" or ret.isAlive()) then
-			return ret
-		end
+		local ret = cachedAt(cacheHosts[i])
+		if ret then return ret end
 	end
 
 	return nil

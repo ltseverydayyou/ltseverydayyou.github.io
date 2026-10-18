@@ -5,7 +5,7 @@ Executor-only Luau helpers.
 - `ServiceResolver.luau`: gets Roblox services safely.
 - `UIprotector.luau`: manages a native `BasePlayerGui` or a fallback `Folder`, repairs moved containers, and protects your UI.
 
-Repeated loads return the same initialized helper in shared executor environments. Loading the UI helper from another script also installs the aliases in that script's environment. `destroy()` clears its cache so the next load starts fresh.
+Repeated loads return the same initialized helper in shared executor environments. UIprotector follows Nameless Admin's `_na_boot.hostEnv`, private `getgenv` wrapper environments, and executor environment inheritance to register the helper in the common host as well as private script environments. This includes Dex++ wrappers defined inside NA's environment. Discovery is bounded and only follows executor environments; it does not scan garbage collection or the registry. The host's cached helper takes priority over a private cache, so separate scripts reuse its manager. Loading the UI helper from another script also installs the aliases in that script's environment. `destroy()` clears its cache so the next load starts fresh.
 
 ## Load
 
