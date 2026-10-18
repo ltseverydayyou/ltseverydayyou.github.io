@@ -1,7 +1,7 @@
 --!nonstrict
 
 local build = "shared_hui_singleton_v5"
-local patch = "managed_roots_private_identity_native_hooks_v1"
+local patch = "managed_roots_reentry_safe_v2"
 
 type AnyTable = { [any]: any }
 type PropertyMap = { [string]: any }
@@ -92,18 +92,13 @@ end
 local legacyRoot
 local legacyRaw
 if type(cached) == "table" then
+	pcall(function()
+		if type(cached.restore) == "function" then cached.restore() end
+	end)
 	pcall(function() legacyRaw = cached.rawHuiGrabber() end)
 	pcall(function() legacyRoot = cached.huiGrabber() end)
 	pcall(function()
-		if type(cached.cleanup) == "function" then
-			cached.cleanup()
-		end
-	end)
-
-	pcall(function()
-		if type(cached.restore) == "function" then
-			cached.restore()
-		end
+		if type(cached.cleanup) == "function" then cached.cleanup() end
 	end)
 end
 
@@ -132,6 +127,9 @@ local state: AnyTable = {
 	metadataModes = {},
 	screenGui = nil,
 	rawHui = nil,
+	rawChecked = false,
+	huiBusy = false,
+	nextRoot = nil,
 	heartbeat = nil,
 	installed = false,
 	last = 0,
@@ -902,6 +900,11 @@ local function nativeFunction(fn)
 end
 
 local function rawHui()
+	if state.rawChecked then
+		if isInstance(state.rawHui) and not state.retired[state.rawHui] then return state.rawHui end
+		return nil
+	end
+	state.rawChecked = true
 	for i = 1, #names do
 		local fn = nativeFunction(state.nativeHuiFns[names[i]])
 		local ret = tryCall(fn)
@@ -1520,7 +1523,9 @@ end
 
 repairRoot = function(force)
 	local old = state.customHui
-	if state.closed or state.repairing or not isInstance(old) then return old end
+	if state.closed then return nil end
+	if state.repairing then return state.nextRoot or old end
+	if not isInstance(old) then return nil end
 	local hostMoved = not rootLineageMatches()
 		or (isInstance(state.rootHost) and (state.retired[state.rootHost]
 			or not sameInstance(getProperty(state.rootHost, "Parent"), state.rootHostParent)))
@@ -1545,11 +1550,13 @@ repairRoot = function(force)
 	if not isInstance(parent) then state.repairing = false return nil end
 	local ok, folder = pcall(Instance.new, "Folder")
 	if not ok or not isInstance(folder) then state.repairing = false return nil end
+	state.nextRoot = folder
 	protectFolder(folder, parent)
 	if not sameInstance(getProperty(folder, "Parent"), parent) then
 		protector.cleanup(folder)
 		pcall(function() folder:Destroy() end)
 		state.records[folder] = nil
+		state.nextRoot = nil
 		state.repairing = false
 		return nil
 	end
@@ -1557,12 +1564,14 @@ repairRoot = function(force)
 	moveRootChildren(old, folder)
 	retireRoot(old)
 	state.recoveries = state.recoveries + 1
+	state.nextRoot = nil
 	state.repairing = false
 	return folder
 end
 
 function protector.getCustomHui(parent: any): Instance?
 	if state.closed then return nil end
+	if isInstance(state.nextRoot) then return state.nextRoot end
 	if isInstance(state.customHui) then return repairRoot() end
 	local host = isA(parent, "Folder") and not state.retired[parent] and parent or nil
 	parent = getFolderParent(parent)
@@ -1570,14 +1579,17 @@ function protector.getCustomHui(parent: any): Instance?
 	if not isInstance(parent) then return nil end
 	local ok, folder = pcall(Instance.new, "Folder")
 	if not ok or not isInstance(folder) then return nil end
+	state.nextRoot = folder
 	protectFolder(folder, parent)
 	if not sameInstance(getProperty(folder, "Parent"), parent) then
 		protector.cleanup(folder)
 		pcall(function() folder:Destroy() end)
 		state.records[folder] = nil
+		state.nextRoot = nil
 		return nil
 	end
 	watchRoot(folder, parent, true, host)
+	state.nextRoot = nil
 	finishLegacy(folder)
 	return folder
 end
@@ -1675,7 +1687,7 @@ local function absorbScreenHui(screen)
 	return folder
 end
 
-function protector.huiGrabber(): Instance?
+local function resolveHui()
 	if state.closed then return nil end
 	if isInstance(state.customHui) then return repairRoot() end
 	local hidden = protector.rawHuiGrabber()
@@ -1693,6 +1705,16 @@ function protector.huiGrabber(): Instance?
 		return protector.getCustomHui(hidden)
 	end
 	return protector.getCustomHui()
+end
+
+function protector.huiGrabber(): Instance?
+	if state.closed then return nil end
+	if state.huiBusy then return state.nextRoot or state.customHui or rawHui() end
+	state.huiBusy = true
+	local ok, value = pcall(resolveHui)
+	state.huiBusy = false
+	if ok then return value end
+	return nil
 end
 
 function protector.getScreenGui(name: any): Instance?
@@ -2088,6 +2110,7 @@ protector.ready = true
 protector.build = build
 protector.patch = patch
 
+rawHui()
 pcall(function()
 	protector.installGetHuiOverride()
 end)
