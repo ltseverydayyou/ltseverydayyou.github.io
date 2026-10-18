@@ -1,7 +1,7 @@
 --!nonstrict
 
 local build = "shared_hui_singleton_v5"
-local patch = "managed_roots_nil_safe_services_v3"
+local patch = "managed_roots_safe_native_boundary_v4"
 
 type AnyTable = { [any]: any }
 type PropertyMap = { [string]: any }
@@ -95,8 +95,14 @@ if type(cached) == "table" then
 	pcall(function()
 		if type(cached.restore) == "function" then cached.restore() end
 	end)
-	pcall(function() legacyRaw = cached.rawHuiGrabber() end)
-	pcall(function() legacyRoot = cached.huiGrabber() end)
+	if type(cached.peekRoot) == "function" then
+		pcall(function() legacyRoot = cached.peekRoot() end)
+	elseif rawget(cached, "build") ~= "shared_hui_singleton_v5" then
+		pcall(function() legacyRoot = cached.huiGrabber() end)
+	end
+	if rawget(cached, "build") ~= "shared_hui_singleton_v5" then
+		pcall(function() legacyRaw = cached.rawHuiGrabber() end)
+	end
 	pcall(function()
 		if type(cached.cleanup) == "function" then cached.cleanup() end
 	end)
@@ -129,6 +135,9 @@ local state: AnyTable = {
 	rawHui = nil,
 	rawChecked = false,
 	huiBusy = false,
+	useHooks = false,
+	useCrypt = false,
+	dying = setmetatable({}, { __mode = "k" }),
 	nextRoot = nil,
 	heartbeat = nil,
 	installed = false,
@@ -160,6 +169,7 @@ local startWatchdog
 local repairRoot
 local watchRoot
 local queueRootRepair
+local finishRootRepair
 local names = { "gethui", "gethiddenui", "gethiddengui", "get_hidden_ui", "get_hidden_gui" }
 
 pcall(function()
@@ -1048,7 +1058,7 @@ if type(cryptLib) ~= "table" then
 end
 
 local function nonce()
-	if type(cryptLib) == "table" and type(cryptLib.generatebytes) == "function" then
+	if state.useCrypt and type(cryptLib) == "table" and type(cryptLib.generatebytes) == "function" then
 		local value = tryCall(cryptLib.generatebytes, 24)
 		if type(value) == "string" and #value >= 24 then return value end
 	end
@@ -1065,13 +1075,13 @@ end
 local session = nonce()
 local roleAttr = "s" .. session:gsub("[^%w]", ""):sub(1, 60)
 local secret
-if type(cryptLib) == "table" and type(cryptLib.generatekey) == "function" then
-	secret = tryCall(cryptLib.generatekey) or tryCall(cryptLib.generatekey, 32)
-end
 
 local function encodeMarker(role)
 	local payload = role .. ":" .. session .. ":" .. nonce()
-	if type(secret) == "string" and type(cryptLib.encrypt) == "function" and type(cryptLib.decrypt) == "function" then
+	if state.useCrypt and not secret and type(cryptLib) == "table" and type(cryptLib.generatekey) == "function" then
+		secret = tryCall(cryptLib.generatekey) or tryCall(cryptLib.generatekey, 32)
+	end
+	if state.useCrypt and type(secret) == "string" and type(cryptLib.encrypt) == "function" and type(cryptLib.decrypt) == "function" then
 		local ok, data, iv = pcall(cryptLib.encrypt, payload, secret, nil, "CBC")
 		if ok and type(data) == "string" and type(iv) == "string" and data ~= payload
 			and tryCall(cryptLib.decrypt, data, secret, iv, "CBC") == payload then
@@ -1088,6 +1098,7 @@ end
 local function markSharedContainer(obj, role)
 	if not isInstance(obj) or state.retired[obj] then return obj end
 	local record = state.records[obj]
+	if record and record.native then return obj end
 	if not record then
 		record = { role = role, value = encodeMarker(role), name = getProperty(obj, "Name"), archivable = getProperty(obj, "Archivable") }
 		state.records[obj] = record
@@ -1148,8 +1159,12 @@ startWatchdog = function()
 			processDescQueue()
 		end
 
-		if isInstance(state.customHui) and repairRoot then repairRoot() end
-		if state.installed then protector.installGetHuiOverride() end
+		if state.repairPending and finishRootRepair then finishRootRepair() end
+		if state.installed then
+			protector.installGetHuiOverride()
+		elseif isInstance(state.customHui) and repairRoot then
+			repairRoot()
+		end
 
 		local active = state.installed or isInstance(state.customHui) or state.descHead <= state.descTail
 		local full = now - state.lastFull >= state.fullRate
@@ -1210,7 +1225,10 @@ function protector.lockInstance(obj: any, props: PropertyMap): any
 		end)
 		pcall(function()
 			addConnection(obj, obj.Destroying:Connect(function()
-				if sameInstance(state.customHui, obj) and not state.closed and repairRoot then repairRoot(true) end
+				if sameInstance(state.customHui, obj) and not state.closed then
+					state.dying[obj] = true
+					queueRootRepair()
+				end
 				if state.tracked[obj] then state.tracked[obj].dead = true end
 				protector.cleanup(obj)
 				state.records[obj] = nil
@@ -1435,8 +1453,8 @@ local function retireRoot(root)
 	local record = state.records[root]
 	protector.cleanup(root)
 	state.records[root] = nil
-	pcall(function() root:SetAttribute(roleAttr, nil) end)
-	if record then
+	if record and not record.native then
+		pcall(function() root:SetAttribute(roleAttr, nil) end)
 		setProperty(root, "Archivable", record.archivable)
 		setProperty(root, "Name", record.name)
 	end
@@ -1462,6 +1480,11 @@ local function finishLegacy(root)
 	local old = state.legacyRoot
 	if not isInstance(old) then return end
 	moveRootChildren(old, root)
+	local record = state.records[root]
+	if record and record.native and sameInstance(old, root) then
+		state.legacyRoot = nil
+		return
+	end
 	pcall(function()
 		old:SetAttribute("__lt_ui_protector_role", nil)
 		old:SetAttribute("__lt_ui_protector_key", nil)
@@ -1469,14 +1492,19 @@ local function finishLegacy(root)
 	state.legacyRoot = nil
 end
 
+finishRootRepair = function()
+	state.repairPending = false
+	if state.closed then return end
+	if isInstance(state.customHui) then state.dying[state.customHui] = nil end
+	if isInstance(state.rootHost) then state.dying[state.rootHost] = nil end
+	repairRoot()
+end
+
 queueRootRepair = function()
 	if state.closed or state.repairPending or state.repairing then return end
 	state.repairPending = true
 	if type(task) == "table" and type(task.defer) == "function" then
-		task.defer(function()
-			state.repairPending = false
-			if not state.closed then repairRoot() end
-		end)
+		task.defer(finishRootRepair)
 	end
 end
 
@@ -1507,13 +1535,25 @@ watchRoot = function(root, parent, owned, host)
 		if sameInstance(state.customHui, root) then queueRootRepair() end
 	end
 	pcall(function() addConnection(root, root.AncestryChanged:Connect(changed)) end)
+	if not owned then
+		pcall(function()
+			addConnection(root, root.Destroying:Connect(function()
+				if sameInstance(state.customHui, root) and not state.closed then
+					state.dying[root] = true
+					state.retired[root] = true
+					queueRootRepair()
+				end
+			end))
+		end)
+	end
 	if isInstance(host) then
 		pcall(function() addConnection(root, host.AncestryChanged:Connect(changed)) end)
 		pcall(function()
 			addConnection(root, host.Destroying:Connect(function()
 				if sameInstance(state.customHui, root) and not state.closed then
 					state.retired[host] = true
-					repairRoot(true)
+					state.dying[host] = true
+					queueRootRepair()
 				end
 			end))
 		end)
@@ -1526,6 +1566,7 @@ repairRoot = function(force)
 	if state.closed then return nil end
 	if state.repairing then return state.nextRoot or old end
 	if not isInstance(old) then return nil end
+	if state.dying[old] or (isInstance(state.rootHost) and state.dying[state.rootHost]) then return nil end
 	local hostMoved = not rootLineageMatches()
 		or (isInstance(state.rootHost) and (state.retired[state.rootHost]
 			or not sameInstance(getProperty(state.rootHost, "Parent"), state.rootHostParent)))
@@ -1534,7 +1575,9 @@ repairRoot = function(force)
 		markSharedContainer(old, roleHui)
 		if not sameInstance(state.rootWatch, old) then
 			local record = state.records[old]
-			protector.lockInstance(old, { Name = record.protectedName or getProperty(old, "Name"), Archivable = false })
+			if not record.native then
+				protector.lockInstance(old, { Name = record.protectedName or getProperty(old, "Name"), Archivable = false })
+			end
 			watchRoot(old, state.rootParent, state.rootOwned, state.rootHost)
 		end
 		return old
@@ -1693,9 +1736,7 @@ local function resolveHui()
 	local hidden = protector.rawHuiGrabber()
 	local kind = huiKind(hidden)
 	if kind == "root" and not state.retired[hidden] then
-		markSharedContainer(hidden, roleHui)
-		state.records[hidden].protectedName = getProperty(hidden, "Name")
-		protector.lockInstance(hidden, { Name = getProperty(hidden, "Name"), Archivable = false })
+		state.records[hidden] = { role = roleHui, native = true }
 		watchRoot(hidden, getProperty(hidden, "Parent"), false, nil)
 		finishLegacy(hidden)
 		return hidden
@@ -1859,6 +1900,10 @@ function protector.isAlive(): boolean
 	return not state.closed
 end
 
+function protector.peekRoot(): Instance?
+	return not state.closed and state.customHui or nil
+end
+
 function protector.bindEnvironment(env: any): ()
 	if state.closed then return end
 	if type(env) ~= "table" then return end
@@ -1873,11 +1918,15 @@ function protector.bindEnvironment(env: any): ()
 	pcall(rawset, env, hookKey, hooks)
 end
 
-function protector.installGetHuiOverride(): boolean
+function protector.installGetHuiOverride(opts: any): boolean
 	if state.closed then return false end
+	if type(opts) == "table" then
+		if opts.nativeHooks ~= nil then state.useHooks = opts.nativeHooks == true end
+		if opts.nativeCrypt ~= nil then state.useCrypt = opts.nativeCrypt == true end
+	end
 	hooks.owner = protector
-	hooks.dispatch = customGetHui
-	local hook = getFunc("hookfunction")
+	hooks.dispatch = state.useHooks and customGetHui or nil
+	local hook = state.useHooks and getFunc("hookfunction") or nil
 	if type(hook) == "function" then
 		for fn in pairs(state.huiTargets) do
 			if not hooks.slots[fn] and not state.hookAttempted[fn] and fn ~= customGetHui then
@@ -1916,8 +1965,8 @@ function protector.installGetHuiOverride(): boolean
 	return installed
 end
 
-function protector.install(): boolean
-	return protector.installGetHuiOverride()
+function protector.install(opts: any): boolean
+	return protector.installGetHuiOverride(opts)
 end
 
 function protector.restore(): ()
@@ -2089,9 +2138,12 @@ function protector.status(): AnyTable
 		screenPath = getPath(screen),
 		installed = state.installed,
 		metadataMode = state.metadataMode,
+		nativeHooksEnabled = state.useHooks,
+		nativeCryptEnabled = state.useCrypt,
 		recoveries = state.recoveries,
 		rootOwned = state.rootOwned,
 		nativeHooks = (function()
+			if not state.useHooks or hooks.owner ~= protector then return 0 end
 			local count = 0
 			for _ in pairs(hooks.slots) do count = count + 1 end
 			return count
