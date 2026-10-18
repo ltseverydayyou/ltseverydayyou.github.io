@@ -1,7 +1,7 @@
 --!nonstrict
 
 local build = "shared_hui_singleton_v5"
-local patch = "managed_roots_safe_native_boundary_v4"
+local patch = "managed_native_roots_v5"
 
 type AnyTable = { [any]: any }
 type PropertyMap = { [string]: any }
@@ -97,10 +97,9 @@ if type(cached) == "table" then
 	end)
 	if type(cached.peekRoot) == "function" then
 		pcall(function() legacyRoot = cached.peekRoot() end)
+		pcall(function() legacyRaw = cached.rawHuiGrabber() end)
 	elseif rawget(cached, "build") ~= "shared_hui_singleton_v5" then
 		pcall(function() legacyRoot = cached.huiGrabber() end)
-	end
-	if rawget(cached, "build") ~= "shared_hui_singleton_v5" then
 		pcall(function() legacyRaw = cached.rawHuiGrabber() end)
 	end
 	pcall(function()
@@ -961,7 +960,7 @@ local function isAliasRoot(obj, coreGui)
 		return false
 	end
 
-	if isRobloxGuiName(obj) then
+	if isRobloxGuiName(obj) and obj.ClassName ~= "BasePlayerGui" and obj.ClassName ~= "Folder" then
 		return true
 	end
 
@@ -1735,14 +1734,14 @@ local function resolveHui()
 	if isInstance(state.customHui) then return repairRoot() end
 	local hidden = protector.rawHuiGrabber()
 	local kind = huiKind(hidden)
-	if kind == "root" and not state.retired[hidden] then
+	if (kind == "root" or kind == "folder") and not state.retired[hidden] then
 		state.records[hidden] = { role = roleHui, native = true }
 		watchRoot(hidden, getProperty(hidden, "Parent"), false, nil)
 		finishLegacy(hidden)
 		return hidden
 	elseif kind == "screen" then
 		return absorbScreenHui(hidden)
-	elseif kind == "folder" or kind == "alias" then
+	elseif kind == "alias" then
 		return protector.getCustomHui(hidden)
 	end
 	return protector.getCustomHui()
