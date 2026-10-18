@@ -1,7 +1,7 @@
 --!nonstrict
 
-local build = "shared_hui_singleton_v5"
-local patch = "executor_host_singleton_v7"
+local build = "shared_hui_singleton_v4"
+local patch = "luau_module_global_gethui_override_coregui_folder_v8"
 
 type AnyTable = { [any]: any }
 type PropertyMap = { [string]: any }
@@ -30,7 +30,6 @@ end
 
 local cacheKey = "__lt_ui_protector"
 local cacheHosts: { AnyTable } = {}
-local hostEnv
 
 local function addCacheHost(t)
 	if type(t) ~= "table" then
@@ -49,12 +48,6 @@ end
 addCacheHost(sharedEnv)
 addCacheHost(globalEnv)
 
-local moduleEnv
-pcall(function()
-	moduleEnv = getfenv()
-	addCacheHost(moduleEnv)
-end)
-
 pcall(function()
 	addCacheHost(_G)
 
@@ -62,54 +55,15 @@ pcall(function()
 	addCacheHost(gShared)
 end)
 
-local function addHost(env, primary)
-	if type(env) ~= "table" then return end
-	if primary or not hostEnv then hostEnv = env end
-	addCacheHost(env)
-	pcall(function()
-		addCacheHost(env.shared)
-		addCacheHost(env._G)
-	end)
-end
-
-local hostIndex = 1
-while hostIndex <= #cacheHosts and hostIndex <= 24 do
-	local env = cacheHosts[hostIndex]
-	pcall(function()
-		local boot = env._na_boot
-		if type(boot) == "table" then addHost(boot.hostEnv, true) end
-		local getter = env.getgenv
-		local owner = type(getter) == "function" and getfenv(getter)
-		if type(owner) == "table" and owner ~= env and (type(rawget(owner, "getgenv")) == "function"
-			or type(rawget(owner, "gethui")) == "function" or type(rawget(owner, cacheKey)) == "table") then
-			addHost(owner)
-		end
-		local meta = getmetatable(env)
-		local parent = type(meta) == "table" and rawget(meta, "__index")
-		if type(parent) == "table" and (type(rawget(parent, "getgenv")) == "function"
-			or type(rawget(parent, "gethui")) == "function" or type(rawget(parent, cacheKey)) == "table") then
-			addHost(parent)
-		end
-	end)
-	hostIndex += 1
-end
-
-local cacheHost = hostEnv or cacheHosts[1] or globalEnv
-
-local function cachedAt(env)
-	if type(env) ~= "table" then return nil end
-	local ret = rawget(env, cacheKey)
-	if type(ret) == "table" and rawget(ret, "ready") == true
-		and (type(ret.isAlive) ~= "function" or ret.isAlive()) then return ret end
-	return nil
-end
+local cacheHost = cacheHosts[1] or globalEnv
 
 local function getCachedProtector()
-	local common = cachedAt(hostEnv)
-	if common then return common end
 	for i = 1, #cacheHosts do
-		local ret = cachedAt(cacheHosts[i])
-		if ret then return ret end
+		local env = cacheHosts[i]
+		local ok, ret = pcall(rawget, env, cacheKey)
+		if ok and type(ret) == "table" and rawget(ret, "ready") == true then
+			return ret
+		end
 	end
 
 	return nil
@@ -118,31 +72,23 @@ end
 local cached = getCachedProtector()
 
 if type(cached) == "table" and rawget(cached, "build") == build and rawget(cached, "patch") == patch then
-	for i = 1, #cacheHosts do
-		if type(cached.bindEnvironment) == "function" then pcall(cached.bindEnvironment, cacheHosts[i]) end
-		pcall(rawset, cacheHosts[i], cacheKey, cached)
-	end
 	if type(cached.installGetHuiOverride) == "function" then
 		pcall(cached.installGetHuiOverride)
 	end
 	return cached
 end
 
-local legacyRoot
-local legacyRaw
 if type(cached) == "table" then
 	pcall(function()
-		if type(cached.restore) == "function" then cached.restore() end
+		if type(cached.cleanup) == "function" then
+			cached.cleanup()
+		end
 	end)
-	if type(cached.peekRoot) == "function" then
-		pcall(function() legacyRoot = cached.peekRoot() end)
-		pcall(function() legacyRaw = cached.rawHuiGrabber() end)
-	elseif rawget(cached, "build") ~= "shared_hui_singleton_v5" then
-		pcall(function() legacyRoot = cached.huiGrabber() end)
-		pcall(function() legacyRaw = cached.rawHuiGrabber() end)
-	end
+
 	pcall(function()
-		if type(cached.cleanup) == "function" then cached.cleanup() end
+		if type(cached.restore) == "function" then
+			cached.restore()
+		end
 	end)
 end
 
@@ -150,40 +96,15 @@ local protector: AnyTable = {}
 
 local state: AnyTable = {
 	customHui = nil,
-	rootParent = nil,
-	rootOwned = false,
-	rootHost = nil,
-	rootHostParent = nil,
-	rootChain = {},
-	rootWatch = nil,
-	legacyRoot = legacyRoot,
-	closed = false,
-	loading = true,
-	repairing = false,
-	repairPending = false,
-	recoveries = 0,
-	retired = setmetatable({}, { __mode = "k" }),
-	records = setmetatable({}, { __mode = "k" }),
-	services = {},
-	aliasOriginals = {},
-	hookAttempted = {},
-	huiTargets = {},
-	metadataMode = "opaque",
-	metadataModes = {},
 	screenGui = nil,
 	rawHui = nil,
-	rawChecked = false,
-	huiBusy = false,
-	useHooks = false,
-	useCrypt = false,
-	dying = setmetatable({}, { __mode = "k" }),
-	nextRoot = nil,
 	heartbeat = nil,
 	installed = false,
 	last = 0,
 	lastFull = 0,
 	rate = 0.8,
 	fullRate = 3,
+	checkBudget = 8,
 	connections = setmetatable({}, { __mode = "k" }),
 	tracked = setmetatable({}, { __mode = "k" }),
 	locked = setmetatable({}, { __mode = "k" }),
@@ -205,11 +126,6 @@ local state: AnyTable = {
 
 local NIL_PARENT = {}
 local startWatchdog
-local repairRoot
-local watchRoot
-local queueRootRepair
-local finishRootRepair
-local names = { "gethui", "gethiddenui", "gethiddengui", "get_hidden_ui", "get_hidden_gui" }
 
 pcall(function()
 	state.localFuncs.gethui = gethui
@@ -226,8 +142,6 @@ pcall(function()
 	state.localFuncs.protect_ui = protect_ui
 	state.localFuncs.protectui = protectui
 	state.localFuncs.getrenv = getrenv
-	state.localFuncs.hookfunction = hookfunction
-	state.localFuncs.newcclosure = newcclosure
 end)
 
 local function isInstance(v)
@@ -279,16 +193,6 @@ state.nativeHuiFns.gethiddenui = captureFunc("gethiddenui")
 state.nativeHuiFns.gethiddengui = captureFunc("gethiddengui")
 state.nativeHuiFns.get_hidden_ui = captureFunc("get_hidden_ui")
 state.nativeHuiFns.get_hidden_gui = captureFunc("get_hidden_gui")
-for i = 1, #names do
-	local fn = state.nativeHuiFns[names[i]]
-	if type(fn) == "function" then state.huiTargets[fn] = true end
-end
-for i = 1, #cacheHosts do
-	for j = 1, #names do
-		local fn = rawget(cacheHosts[i], names[j])
-		if type(fn) == "function" then state.huiTargets[fn] = true end
-	end
-end
 
 local function getFunc(name)
 	local v = state.localFuncs[name]
@@ -362,38 +266,19 @@ local function cloneRef(v)
 end
 
 local function getService(name)
-	local cachedService = state.services[name]
-	if isInstance(cachedService) then
-		return cachedService
-	end
-	for i = 1, #cacheHosts do
-		local resolver = rawget(cacheHosts[i], "__lt_service_resolver")
-		if type(resolver) == "table" and resolver.ready == true and resolver.build ~= "service_resolver_v3" and type(resolver.cs) == "function" then
-			local value = tryCall(resolver.cs, name)
-			if isInstance(value) then
-				state.services[name] = value
-				return value
-			end
+	local ok, ret = pcall(function()
+		local fn = getFunc("cloneref")
+		if type(fn) == "function" then
+			return fn(game:GetService(name))
 		end
+
+		return game:GetService(name)
+	end)
+
+	if ok and isInstance(ret) then
+		return ret
 	end
-	local ref = getFunc("cloneref") or function(value) return value end
-	for stage = 1, 3 do
-		local ok, value = pcall(function()
-			if stage == 1 then
-				return ref(game:FindFirstChild(name) or error("Service lookup returned nil", 0))
-			elseif stage == 2 then
-				return ref(Instance.new(name) or error("Service lookup returned nil", 0))
-			end
-			return ref(game:GetService(name) or error("Service lookup returned nil", 0))
-		end)
-		if ok and isInstance(value) then
-			local valid, matches = pcall(function() return value.ClassName == name or value:IsA(name) end)
-			if valid and matches then
-				state.services[name] = value
-				return value
-			end
-		end
-	end
+
 	return nil
 end
 
@@ -439,11 +324,9 @@ local function getProperty(obj, prop)
 end
 
 local function setProperty(obj, prop, val)
-	local cur = getProperty(obj, prop)
-	if cur == val or (prop == "Parent" and isInstance(cur) and sameInstance(cur, val)) then
-		return true
-	end
-	return pcall(function() obj[prop] = val end)
+	pcall(function()
+		obj[prop] = val
+	end)
 end
 
 local function samePropertyValue(prop, cur, val)
@@ -497,9 +380,7 @@ local function enforceTrackedProperty(obj, prop, val)
 	end
 
 	setApplying(obj, prop, true)
-	local wanted = val
-	if wanted == NIL_PARENT then wanted = nil end
-	setProperty(obj, prop, wanted)
+	setProperty(obj, prop, val == NIL_PARENT and nil or val)
 	setApplying(obj, prop, false)
 end
 
@@ -517,10 +398,6 @@ end
 
 local function scheduleTrackedProperty(obj, prop)
 	if isApplying(obj, prop) then
-		return
-	end
-	local cfg = state.tracked[obj]
-	if not cfg or cfg.properties[prop] == nil then
 		return
 	end
 
@@ -657,7 +534,6 @@ local function applyHardenDescendant(d, rename)
 	if not isInstance(d) then
 		return
 	end
-	setProperty(d, "Archivable", false)
 
 	if rename then
 		pcall(function()
@@ -929,49 +805,24 @@ function protector.setTableReadonly(tbl: any, value: any): any
 	return tbl
 end
 
-local hookKey = "__lt_ui_hooks"
-local hooks
-for i = 1, #cacheHosts do
-	local value = rawget(cacheHosts[i], hookKey)
-	if type(value) == "table" and value.version == 1 and type(value.slots) == "table" then
-		hooks = value
-		break
-	end
-end
-if not hooks then hooks = { version = 1, slots = {} } end
-for i = 1, #cacheHosts do
-	pcall(rawset, cacheHosts[i], hookKey, hooks)
-end
-
-local function nativeFunction(fn)
-	local slot = hooks.slots[fn]
-	return slot and slot.original or fn
-end
-
 local function rawHui()
-	if state.rawChecked then
-		if isInstance(state.rawHui) and not state.retired[state.rawHui] then return state.rawHui end
-		return nil
-	end
-	state.rawChecked = true
-	if isInstance(legacyRaw) and not state.retired[legacyRaw] then
-		state.rawHui = legacyRaw
-		return legacyRaw
-	end
-	for i = 1, #names do
-		local fn = nativeFunction(state.nativeHuiFns[names[i]])
-		local ret = tryCall(fn)
-		if isInstance(ret) and not state.retired[ret]
-			and (not sameInstance(ret, legacyRoot) or sameInstance(ret, legacyRaw))
-			and not sameInstance(ret, state.screenGui) then
+	local fns = {
+		state.nativeHuiFns.gethui,
+		state.nativeHuiFns.gethiddenui,
+		state.nativeHuiFns.gethiddengui,
+		state.nativeHuiFns.get_hidden_ui,
+		state.nativeHuiFns.get_hidden_gui,
+	}
+
+	for i = 1, #fns do
+		local ret = cloneRef(tryCall(fns[i]))
+		if isInstance(ret) and not sameInstance(ret, state.customHui) and not sameInstance(ret, state.screenGui) then
 			state.rawHui = ret
 			return ret
 		end
 	end
-	if isInstance(state.rawHui) and not state.retired[state.rawHui] then
-		return state.rawHui
-	end
-	return nil
+
+	return state.rawHui
 end
 
 function protector.rawHuiGrabber(): Instance?
@@ -1004,7 +855,7 @@ local function isAliasRoot(obj, coreGui)
 		return false
 	end
 
-	if isRobloxGuiName(obj) and obj.ClassName ~= "BasePlayerGui" and obj.ClassName ~= "Folder" then
+	if isRobloxGuiName(obj) then
 		return true
 	end
 
@@ -1081,7 +932,7 @@ local function getFolderParent(parent)
 			return parent
 		end
 
-		if isA(parent, "Folder") or isA(parent, "BasePlayerGui") then
+		if isA(parent, "BasePlayerGui") then
 			return parent
 		end
 	end
@@ -1089,95 +940,73 @@ local function getFolderParent(parent)
 	return protector.getBaseParent()
 end
 
+local sharedRootKey = "lt-ui-protector-shared-root-v2"
+local roleAttr = "__lt_ui_protector_role"
+local keyAttr = "__lt_ui_protector_key"
 local roleHui = "hui"
 local roleScreen = "screen"
-local cryptLib
-pcall(function() cryptLib = crypt end)
-if type(cryptLib) ~= "table" then
-	for i = 1, #cacheHosts do
-		local value = rawget(cacheHosts[i], "crypt")
-		if type(value) == "table" then cryptLib = value break end
-	end
-end
-
-local function nonce()
-	if state.useCrypt and type(cryptLib) == "table" and type(cryptLib.generatebytes) == "function" then
-		local value = tryCall(cryptLib.generatebytes, 24)
-		if type(value) == "string" and #value >= 24 then return value end
-	end
-	local http = getService("HttpService")
-	if http then
-		local value = tryCall(function() return http:GenerateGUID(false) end)
-		if type(value) == "string" then return value end
-	end
-	local out = {}
-	for i = 1, 40 do out[i] = string.char(math.random(65, 90)) end
-	return table.concat(out) .. tostring(os.clock())
-end
-
-local session = nonce()
-local roleAttr = "s" .. session:gsub("[^%w]", ""):sub(1, 60)
-local secret
-
-local function encodeMarker(role)
-	local payload = role .. ":" .. session .. ":" .. nonce()
-	if state.useCrypt and not secret and type(cryptLib) == "table" and type(cryptLib.generatekey) == "function" then
-		secret = tryCall(cryptLib.generatekey) or tryCall(cryptLib.generatekey, 32)
-	end
-	if state.useCrypt and type(secret) == "string" and type(cryptLib.encrypt) == "function" and type(cryptLib.decrypt) == "function" then
-		local ok, data, iv = pcall(cryptLib.encrypt, payload, secret, nil, "CBC")
-		if ok and type(data) == "string" and type(iv) == "string" and data ~= payload
-			and tryCall(cryptLib.decrypt, data, secret, iv, "CBC") == payload then
-			state.metadataModes.encrypted = true
-			state.metadataMode = state.metadataModes.opaque and "mixed" or "encrypted"
-			return tostring(#iv) .. ":" .. iv .. data
-		end
-	end
-	state.metadataModes.opaque = true
-	state.metadataMode = state.metadataModes.encrypted and "mixed" or "opaque"
-	return nonce()
-end
 
 local function markSharedContainer(obj, role)
-	if not isInstance(obj) or state.retired[obj] then return obj end
-	local record = state.records[obj]
-	if record and record.native then return obj end
-	if not record then
-		record = { role = role, value = encodeMarker(role), name = getProperty(obj, "Name"), archivable = getProperty(obj, "Archivable") }
-		state.records[obj] = record
+	if not isInstance(obj) then
+		return obj
 	end
-	if not record.watching then
-		pcall(function()
-			addConnection(obj, obj:GetAttributeChangedSignal(roleAttr):Connect(function()
-				if state.records[obj] == record and not state.closed then
-					local value = obj:GetAttribute(roleAttr)
-					if value ~= record.value then obj:SetAttribute(roleAttr, record.value) end
-				end
-			end))
-			record.watching = true
-		end)
-	end
+
 	pcall(function()
-		if obj:GetAttribute(roleAttr) ~= record.value then obj:SetAttribute(roleAttr, record.value) end
+		obj:SetAttribute(roleAttr, role)
 	end)
+
+	pcall(function()
+		obj:SetAttribute(keyAttr, sharedRootKey)
+	end)
+
 	return obj
 end
 
 local function isSharedContainer(obj, role)
-	if not isInstance(obj) then return false end
-	local record = state.records[obj]
-	return record ~= nil and record.role == role and not state.retired[obj]
+	if not isInstance(obj) then
+		return false
+	end
+
+	local okRole, gotRole = pcall(function()
+		return obj:GetAttribute(roleAttr)
+	end)
+
+	local okKey, gotKey = pcall(function()
+		return obj:GetAttribute(keyAttr)
+	end)
+
+	return okRole and okKey and gotRole == role and gotKey == sharedRootKey
 end
 
 local function findSharedContainer(parent, role, className)
-	for obj, record in pairs(state.records) do
-		if record.role == role and not state.retired[obj] and isA(obj, className)
-			and sameInstance(getProperty(obj, "Parent"), parent) then
-			markSharedContainer(obj, role)
-			return obj
+	if not isInstance(parent) then
+		return nil
+	end
+
+	local kids = tryCall(function()
+		return parent:GetChildren()
+	end)
+
+	if type(kids) ~= "table" then
+		return nil
+	end
+
+	local found
+
+	for i = 1, #kids do
+		local child = kids[i]
+		if isInstance(child) and isA(child, className) and isSharedContainer(child, role) then
+			if not found then
+				found = child
+			else
+				pcall(function()
+					child:Destroy()
+				end)
+			end
 		end
 	end
-	return nil
+
+	return found
 end
 
 startWatchdog = function()
@@ -1202,15 +1031,9 @@ startWatchdog = function()
 			processDescQueue()
 		end
 
-		if state.repairPending and finishRootRepair then finishRootRepair() end
-		if state.installed then
-			protector.installGetHuiOverride()
-		elseif isInstance(state.customHui) and repairRoot then
-			repairRoot()
-		end
-
-		local active = state.installed or isInstance(state.customHui) or state.descHead <= state.descTail
+		local active = state.descHead <= state.descTail
 		local full = now - state.lastFull >= state.fullRate
+		local checked = 0
 
 		if full then
 			state.lastFull = now
@@ -1232,7 +1055,9 @@ startWatchdog = function()
 						enforceTrackedProperty(obj, prop, cfg.properties[prop])
 						clearPending(obj, prop)
 					end
-				elseif full then
+				elseif full and checked < state.checkBudget then
+					checked += 1
+
 					for prop, val in cfg.properties do
 						enforceTrackedProperty(obj, prop, val)
 					end
@@ -1251,46 +1076,68 @@ startWatchdog = function()
 end
 
 function protector.lockInstance(obj: any, props: PropertyMap): any
-	if state.closed or not isInstance(obj) or type(props) ~= "table" then return obj end
-	local cfg = state.tracked[obj]
-	if not cfg then
-		cfg = { properties = {}, dead = false }
-		state.tracked[obj] = cfg
+	if not isInstance(obj) or type(props) ~= "table" then
+		return obj
 	end
-	local locked = state.locked[obj]
-	if not locked then
-		locked = {}
-		state.locked[obj] = locked
-		pcall(function()
-			addConnection(obj, obj.AncestryChanged:Connect(function()
-				if state.tracked[obj] then scheduleTrackedProperty(obj, "Parent") end
-			end))
-		end)
-		pcall(function()
-			addConnection(obj, obj.Destroying:Connect(function()
-				if sameInstance(state.customHui, obj) and not state.closed then
-					state.dying[obj] = true
-					queueRootRepair()
-				end
-				if state.tracked[obj] then state.tracked[obj].dead = true end
-				protector.cleanup(obj)
-				state.records[obj] = nil
-				state.retired[obj] = true
-				if sameInstance(state.screenGui, obj) then state.screenGui = nil end
-			end))
-		end)
+
+	state.tracked[obj] = {
+		properties = props,
+		dead = false,
+	}
+
+	for prop, val in props do
+		setApplying(obj, prop, true)
+		setProperty(obj, prop, val == NIL_PARENT and nil or val)
+		setApplying(obj, prop, false)
 	end
-	for prop, val in pairs(props) do
-		cfg.properties[prop] = val
-		if not locked[prop] then
-			local ok, signal = pcall(function() return obj:GetPropertyChangedSignal(prop) end)
-			if ok and signal then
-				locked[prop] = true
-				addConnection(obj, signal:Connect(function() scheduleTrackedProperty(obj, prop) end))
+
+	if not state.locked[obj] then
+		state.locked[obj] = true
+
+		for prop in props do
+			local ok, sig = pcall(function()
+				return obj:GetPropertyChangedSignal(prop)
+			end)
+
+			if ok and sig then
+				addConnection(obj, sig:Connect(function()
+					local cfg = state.tracked[obj]
+					if not cfg or cfg.dead then
+						return
+					end
+
+					scheduleTrackedProperty(obj, prop)
+				end))
 			end
 		end
-		enforceTrackedProperty(obj, prop, val)
+
+		pcall(function()
+			addConnection(obj, obj.AncestryChanged:Connect(function()
+				local cfg = state.tracked[obj]
+				if not cfg or cfg.dead then
+					return
+				end
+
+				scheduleTrackedProperty(obj, "Parent")
+			end))
+		end)
+
+		pcall(function()
+			addConnection(obj, obj.Destroying:Connect(function()
+				local cfg = state.tracked[obj]
+				if cfg then
+					cfg.dead = true
+				end
+
+				state.tracked[obj] = nil
+				state.locked[obj] = nil
+				state.descWatching[obj] = nil
+				state.applying[obj] = nil
+				state.pending[obj] = nil
+			end))
+		end)
 	end
+
 	startWatchdog()
 	return obj
 end
@@ -1301,7 +1148,6 @@ function protector.harden(obj: any, opts: any): any
 	end
 
 	opts = type(opts) == "table" and opts or {}
-	setProperty(obj, "Archivable", false)
 
 	if opts.rename then
 		pcall(function()
@@ -1448,31 +1294,23 @@ end
 
 local function protectFolder(folder, parent, name)
 	markSharedContainer(folder, roleHui)
-	protector.lockInstance(folder, {
+	protector.nativeProtect(folder)
+
+	return protector.lockInstance(folder, {
 		Name = type(name) == "string" and name ~= "" and name or protector.randomString("hui"),
-		Archivable = false,
+		Parent = parent,
 	})
-	setProperty(folder, "Parent", parent)
-	state.records[folder].protectedName = getProperty(folder, "Name")
-	return folder
 end
 
 local function protectScreen(gui, parent, name)
 	markSharedContainer(gui, roleScreen)
-	local record = state.records[gui]
-	if not record.protected then
-		applyScreenDefaults(gui)
-		protector.nativeProtect(gui)
-		record.protected = true
-	end
+	applyScreenDefaults(gui)
+	protector.nativeProtect(gui)
 
-	protector.lockInstance(gui, {
-		Name = record.protectedName or (type(name) == "string" and name ~= "" and name or protector.randomString("screen")),
+	return protector.lockInstance(gui, {
+		Name = type(name) == "string" and name ~= "" and name or protector.randomString("screen"),
 		Parent = parent,
-		Archivable = false,
 	})
-	record.protectedName = getProperty(gui, "Name")
-	return gui
 end
 
 local function protectNativeScreen(gui)
@@ -1490,218 +1328,29 @@ local function protectNativeScreen(gui)
 	return gui
 end
 
-local function retireRoot(root)
-	if not isInstance(root) then return end
-	state.retired[root] = true
-	local record = state.records[root]
-	protector.cleanup(root)
-	state.records[root] = nil
-	if record and not record.native then
-		pcall(function() root:SetAttribute(roleAttr, nil) end)
-		setProperty(root, "Archivable", record.archivable)
-		setProperty(root, "Name", record.name)
-	end
-end
-
-local function moveRootChildren(old, root)
-	if not isInstance(old) or sameInstance(old, root) then return end
-	for obj, cfg in pairs(state.tracked) do
-		if sameInstance(cfg.properties.Parent, old) then
-			cfg.properties.Parent = root
-		end
-	end
-	local children = tryCall(function() return old:GetChildren() end)
-	if type(children) == "table" then
-		for i = 1, #children do
-			local child = children[i]
-			if not sameInstance(child, root) then setProperty(child, "Parent", root) end
-		end
-	end
-end
-
-local function finishLegacy(root)
-	local old = state.legacyRoot
-	if not isInstance(old) then return end
-	moveRootChildren(old, root)
-	local record = state.records[root]
-	if record and record.native and sameInstance(old, root) then
-		state.legacyRoot = nil
-		return
-	end
-	pcall(function()
-		old:SetAttribute("__lt_ui_protector_role", nil)
-		old:SetAttribute("__lt_ui_protector_key", nil)
-	end)
-	if not sameInstance(old, root) and not sameInstance(old, legacyRaw) and isA(old, "Folder") then
-		local parent = getProperty(old, "Parent")
-		local children = tryCall(function() return old:GetChildren() end)
-		if type(children) == "table" and #children == 0
-			and (sameInstance(parent, root) or sameInstance(parent, getProperty(root, "Parent"))) then
-			pcall(function() old:Destroy() end)
-		end
-	end
-	state.legacyRoot = nil
-end
-
-finishRootRepair = function()
-	state.repairPending = false
-	if state.closed then return end
-	if isInstance(state.customHui) then state.dying[state.customHui] = nil end
-	if isInstance(state.rootHost) then state.dying[state.rootHost] = nil end
-	repairRoot()
-end
-
-queueRootRepair = function()
-	if state.closed or state.repairPending or state.repairing then return end
-	state.repairPending = true
-	if type(task) == "table" and type(task.defer) == "function" then
-		task.defer(finishRootRepair)
-	end
-end
-
-local function rootLineageMatches()
-	local parent = state.rootParent
-	for i = 1, #state.rootChain do
-		if not sameInstance(parent, state.rootChain[i]) then return false end
-		parent = getProperty(parent, "Parent")
-	end
-	return parent == nil
-end
-
-watchRoot = function(root, parent, owned, host)
-	state.customHui = root
-	state.rootParent = parent
-	state.rootOwned = owned
-	state.rootHost = host
-	state.rootHostParent = isInstance(host) and getProperty(host, "Parent") or nil
-	state.rootWatch = root
-	state.rootChain = {}
-	local ancestor = parent
-	for _ = 1, 64 do
-		if not isInstance(ancestor) then break end
-		state.rootChain[#state.rootChain + 1] = ancestor
-		ancestor = getProperty(ancestor, "Parent")
-	end
-	local function changed()
-		if sameInstance(state.customHui, root) then queueRootRepair() end
-	end
-	pcall(function() addConnection(root, root.AncestryChanged:Connect(changed)) end)
-	if not owned then
-		pcall(function()
-			addConnection(root, root.Destroying:Connect(function()
-				if sameInstance(state.customHui, root) and not state.closed then
-					state.dying[root] = true
-					state.retired[root] = true
-					queueRootRepair()
-				end
-			end))
-		end)
-	end
-	if isInstance(host) then
-		pcall(function() addConnection(root, host.AncestryChanged:Connect(changed)) end)
-		pcall(function()
-			addConnection(root, host.Destroying:Connect(function()
-				if sameInstance(state.customHui, root) and not state.closed then
-					state.retired[host] = true
-					state.dying[host] = true
-					queueRootRepair()
-				end
-			end))
-		end)
-	end
-	startWatchdog()
-end
-
-repairRoot = function(force)
-	local old = state.customHui
-	if state.closed then return nil end
-	if state.repairing then return state.nextRoot or old end
-	if not isInstance(old) then return nil end
-	if state.dying[old] or (isInstance(state.rootHost) and state.dying[state.rootHost]) then return nil end
-	local hostMoved = not rootLineageMatches()
-		or (isInstance(state.rootHost) and (state.retired[state.rootHost]
-			or not sameInstance(getProperty(state.rootHost, "Parent"), state.rootHostParent)))
-	local moved = not sameInstance(getProperty(old, "Parent"), state.rootParent)
-	if not force and not hostMoved and not moved and isSharedContainer(old, roleHui) then
-		markSharedContainer(old, roleHui)
-		if not sameInstance(state.rootWatch, old) then
-			local record = state.records[old]
-			if not record.native then
-				protector.lockInstance(old, { Name = record.protectedName or getProperty(old, "Name"), Archivable = false })
-			end
-			watchRoot(old, state.rootParent, state.rootOwned, state.rootHost)
-		end
-		return old
-	end
-	state.repairing = true
-	state.repairPending = false
-	local parent = state.rootParent
-	if hostMoved then
-		if isInstance(state.rootHost) then state.retired[state.rootHost] = true end
-		parent = nil
-	end
-	if not isInstance(parent) or state.retired[parent] then parent = protector.getBaseParent() end
-	if not isInstance(parent) then state.repairing = false return nil end
-	local ok, folder = pcall(Instance.new, "Folder")
-	if not ok or not isInstance(folder) then state.repairing = false return nil end
-	state.nextRoot = folder
-	protectFolder(folder, parent)
-	if not sameInstance(getProperty(folder, "Parent"), parent) then
-		protector.cleanup(folder)
-		pcall(function() folder:Destroy() end)
-		state.records[folder] = nil
-		state.nextRoot = nil
-		state.repairing = false
-		return nil
-	end
-	watchRoot(folder, parent, true, not hostMoved and state.rootHost or nil)
-	moveRootChildren(old, folder)
-	retireRoot(old)
-	state.recoveries = state.recoveries + 1
-	state.nextRoot = nil
-	state.repairing = false
-	return folder
-end
-
-local function useNative(root)
-	state.records[root] = { role = roleHui, native = true }
-	watchRoot(root, getProperty(root, "Parent"), false, nil)
-	finishLegacy(root)
-	return root
-end
-
 function protector.getCustomHui(parent: any): Instance?
-	if state.closed or state.loading then return nil end
-	if isInstance(state.nextRoot) then return state.nextRoot end
-	if isInstance(state.customHui) then return repairRoot() end
-	local hidden = rawHui()
-	local kind = huiKind(hidden)
-	if (kind == "root" or kind == "folder") and not state.retired[hidden] then return useNative(hidden) end
-	local host = isA(parent, "Folder") and not state.retired[parent] and parent or nil
 	parent = getFolderParent(parent)
-	if not isInstance(parent) or state.retired[parent] then parent = protector.getBaseParent() end
-	if not isInstance(parent) then return nil end
-	local folder = state.legacyRoot
-	local reuse = isA(folder, "Folder") and not sameInstance(folder, legacyRaw)
-		and sameInstance(getProperty(folder, "Parent"), parent)
-	if not reuse then
-		local ok, value = pcall(Instance.new, "Folder")
-		if not ok or not isInstance(value) then return nil end
-		folder = value
-	end
-	state.nextRoot = folder
-	protectFolder(folder, parent, reuse and getProperty(folder, "Name") or nil)
-	if not sameInstance(getProperty(folder, "Parent"), parent) then
-		protector.cleanup(folder)
-		if not reuse then pcall(function() folder:Destroy() end) end
-		state.records[folder] = nil
-		state.nextRoot = nil
+
+	if not isInstance(parent) then
 		return nil
 	end
-	watchRoot(folder, parent, true, host)
-	state.nextRoot = nil
-	finishLegacy(folder)
-	return folder
+
+	if isInstance(state.customHui) and sameInstance(state.customHui.Parent, parent) then
+		markSharedContainer(state.customHui, roleHui)
+		return state.customHui
+	end
+
+	local existing = findSharedContainer(parent, roleHui, "Folder")
+	if isInstance(existing) then
+		state.customHui = existing
+		return protectFolder(existing, parent, existing.Name)
+	end
+
+	local folder = Instance.new("Folder")
+	markSharedContainer(folder, roleHui)
+	state.customHui = folder
+
+	return protectFolder(folder, parent)
 end
 
 local function hasLayerCollectorAncestor(obj)
@@ -1725,8 +1374,9 @@ local function getManagedScreenInHui(folder)
 		return nil
 	end
 
-	if isSharedContainer(state.screenGui, roleScreen) then
-		return protectScreen(state.screenGui, folder)
+	if isInstance(state.screenGui) and sameInstance(state.screenGui.Parent, folder) then
+		markSharedContainer(state.screenGui, roleScreen)
+		return state.screenGui
 	end
 
 	local existing = findSharedContainer(folder, roleScreen, "ScreenGui")
@@ -1797,29 +1447,31 @@ local function absorbScreenHui(screen)
 	return folder
 end
 
-local function resolveHui()
-	if state.closed then return nil end
-	if isInstance(state.customHui) then return repairRoot() end
+function protector.huiGrabber(): Instance?
 	local hidden = protector.rawHuiGrabber()
 	local kind = huiKind(hidden)
-	if (kind == "root" or kind == "folder") and not state.retired[hidden] then
-		return useNative(hidden)
-	elseif kind == "screen" then
-		return absorbScreenHui(hidden)
-	elseif kind == "alias" then
-		return protector.getCustomHui(hidden)
-	end
-	return protector.getCustomHui()
-end
 
-function protector.huiGrabber(): Instance?
-	if state.closed or state.loading then return nil end
-	if state.huiBusy then return state.nextRoot or state.customHui or rawHui() end
-	state.huiBusy = true
-	local ok, value = pcall(resolveHui)
-	state.huiBusy = false
-	if ok then return value end
-	return nil
+	if isInstance(hidden) then
+		if kind == "screen" then
+			return absorbScreenHui(hidden)
+		end
+
+		if kind == "folder" then
+			return hidden
+		end
+
+		if kind == "root" then
+			return hidden
+		end
+
+		if kind == "alias" then
+			return protector.getCustomHui(hidden)
+		end
+
+		return hidden
+	end
+
+	return protector.getCustomHui()
 end
 
 function protector.getScreenGui(name: any): Instance?
@@ -1834,8 +1486,9 @@ function protector.getScreenGui(name: any): Instance?
 		return nil
 	end
 
-	if isSharedContainer(state.screenGui, roleScreen) then
-		return protectScreen(state.screenGui, hidden)
+	if isInstance(state.screenGui) and sameInstance(state.screenGui.Parent, hidden) then
+		markSharedContainer(state.screenGui, roleScreen)
+		return state.screenGui
 	end
 
 	local existing = findSharedContainer(hidden, roleScreen, "ScreenGui")
@@ -1955,94 +1608,112 @@ function protector.protectName(obj: any, prop: any): any
 	return obj
 end
 
-local function customGetHui()
-	if state.closed then return rawHui() end
-	return protector.huiGrabber()
-end
-
-function protector.isAlive(): boolean
-	return not state.closed
-end
-
-function protector.peekRoot(): Instance?
-	return not state.closed and state.customHui or nil
-end
-
-function protector.bindEnvironment(env: any): ()
-	if state.closed then return end
-	if type(env) ~= "table" then return end
-	if not state.aliasOriginals[env] then
-		for i = 1, #names do
-			local fn = rawget(env, names[i])
-			if type(fn) == "function" and fn ~= customGetHui then state.huiTargets[fn] = true end
-		end
+function protector.installGetHuiOverride(): boolean
+	local function customGetHui()
+		return protector.huiGrabber()
 	end
-	addCacheHost(env)
-	pcall(rawset, env, cacheKey, protector)
-	pcall(rawset, env, hookKey, hooks)
-end
 
-function protector.installGetHuiOverride(opts: any): boolean
-	if state.closed or state.loading then return false end
-	if type(opts) == "table" then
-		if opts.nativeHooks ~= nil then state.useHooks = opts.nativeHooks == true end
-		if opts.nativeCrypt ~= nil then state.useCrypt = opts.nativeCrypt == true end
-	end
-	hooks.owner = protector
-	hooks.dispatch = state.useHooks and customGetHui or nil
-	local hook = state.useHooks and getFunc("hookfunction") or nil
-	if type(hook) == "function" then
-		for fn in pairs(state.huiTargets) do
-			if not hooks.slots[fn] and not state.hookAttempted[fn] and fn ~= customGetHui then
-				state.hookAttempted[fn] = true
-				local slot = {}
-				local function redirect(...)
-					if hooks.dispatch then return hooks.dispatch() end
-					if slot.original then return slot.original(...) end
-				end
-				local wrapped = tryCall(getFunc("newcclosure"), redirect) or redirect
-				local ok, original = pcall(hook, fn, wrapped)
-				if ok and type(original) == "function" and original ~= fn then
-					slot.original = original
-					hooks.slots[fn] = slot
-				end
-			end
-		end
-	end
 	local installed = false
-	for i = 1, #cacheHosts do
-		local env = cacheHosts[i]
-		local originals = state.aliasOriginals[env]
-		if not originals then originals = {} state.aliasOriginals[env] = originals end
-		for j = 1, #names do
-			local name = names[j]
-			if not originals[name] then originals[name] = { value = rawget(env, name) } end
-			local ok = pcall(function()
-				if rawget(env, name) ~= customGetHui then rawset(env, name, customGetHui) end
-			end)
-			if ok then installed = true end
+	local names = {
+		"gethui",
+		"gethiddenui",
+		"gethiddengui",
+		"get_hidden_ui",
+		"get_hidden_gui",
+	}
+
+	pcall(function()
+		gethui = customGetHui
+		gethiddenui = customGetHui
+		gethiddengui = customGetHui
+		get_hidden_ui = customGetHui
+		get_hidden_gui = customGetHui
+		installed = true
+	end)
+
+	local function apply(env)
+		if type(env) ~= "table" then
+			return false
 		end
+
+		for i = 1, #names do
+			rawset(env, names[i], customGetHui)
+		end
+
+		return true
 	end
-	state.installed = installed
-	if isInstance(state.customHui) then repairRoot() end
-	startWatchdog()
-	return installed
+
+	local okGenv = false
+	local okG = false
+
+	pcall(function()
+		if type(getgenv) == "function" then
+			okGenv = apply(getgenv()) == true
+		end
+	end)
+
+	if not okGenv then
+		local okApply, applied = pcall(apply, _G)
+		okG = okApply and applied == true
+	else
+		pcall(apply, _G)
+	end
+
+	state.installed = installed or okGenv or okG
+
+	pcall(function()
+		protector.getHuiOverrideInstalled = state.installed
+	end)
+
+	return state.installed
 end
 
-function protector.install(opts: any): boolean
-	return protector.installGetHuiOverride(opts)
+function protector.install(): boolean
+	return protector.installGetHuiOverride()
 end
 
 function protector.restore(): ()
-	state.installed = false
-	if hooks.owner == protector then hooks.owner = nil hooks.dispatch = nil end
-	for env, originals in pairs(state.aliasOriginals) do
-		for name, original in pairs(originals) do
-			pcall(function()
-				if rawget(env, name) == customGetHui then rawset(env, name, original.value) end
-			end)
+	local native = state.nativeHuiFns
+	local names = {
+		gethui = native.gethui,
+		gethiddenui = native.gethiddenui,
+		gethiddengui = native.gethiddengui,
+		get_hidden_ui = native.get_hidden_ui,
+		get_hidden_gui = native.get_hidden_gui,
+	}
+
+	pcall(function()
+		gethui = native.gethui
+		gethiddenui = native.gethiddenui
+		gethiddengui = native.gethiddengui
+		get_hidden_ui = native.get_hidden_ui
+		get_hidden_gui = native.get_hidden_gui
+	end)
+
+	local function apply(env)
+		if type(env) ~= "table" then
+			return
+		end
+
+		for name, fn in names do
+			rawset(env, name, fn)
 		end
 	end
+
+	pcall(function()
+		if type(getgenv) == "function" then
+			apply(getgenv())
+		else
+			apply(_G)
+		end
+	end)
+	pcall(apply, _G)
+
+	state.installed = false
+
+	pcall(function()
+		protector.getHuiOverrideInstalled = false
+	end)
 end
 
 function protector.cleanup(obj: any?): ()
@@ -2060,16 +1731,14 @@ function protector.cleanup(obj: any?): ()
 		end
 
 		state.connections[obj] = nil
-		if state.records[obj] then state.records[obj].watching = false end
 		state.tracked[obj] = nil
 		state.locked[obj] = nil
 		state.descWatching[obj] = nil
 		state.descQueued[obj] = nil
 		state.applying[obj] = nil
 		state.pending[obj] = nil
-		if sameInstance(state.rootWatch, obj) then state.rootWatch = nil end
 
-		if trackedCount() <= 0 and not state.installed and not isInstance(state.customHui) and state.heartbeat then
+		if trackedCount() <= 0 and state.heartbeat then
 			pcall(function()
 				state.heartbeat:Disconnect()
 			end)
@@ -2090,7 +1759,6 @@ function protector.cleanup(obj: any?): ()
 		end
 
 		state.connections[object] = nil
-		if state.records[object] then state.records[object].watching = false end
 	end
 
 	for object in state.tracked do
@@ -2118,7 +1786,6 @@ function protector.cleanup(obj: any?): ()
 	state.descTail = 0
 	state.descQueued = setmetatable({}, { __mode = "k" })
 	state.descPump = false
-	state.rootWatch = nil
 
 	if state.heartbeat then
 		pcall(function()
@@ -2130,27 +1797,26 @@ function protector.cleanup(obj: any?): ()
 end
 
 function protector.destroy(): ()
-	if state.closed then return end
-	state.closed = true
-	protector.restore()
 	protector.cleanup()
-	for i = 1, #cacheHosts do
-		pcall(function()
-			if rawget(cacheHosts[i], cacheKey) == protector then rawset(cacheHosts[i], cacheKey, nil) end
-		end)
-	end
+	protector.restore()
+
 	pcall(function()
-		if isInstance(state.screenGui) then state.screenGui:Destroy() end
+		if isInstance(state.screenGui) then
+			local raw = rawHui()
+			if not sameInstance(state.screenGui, raw) then
+				state.screenGui:Destroy()
+			end
+		end
 	end)
-	if state.rootOwned then
-		pcall(function() state.customHui:Destroy() end)
-	else
-		retireRoot(state.customHui)
-	end
+
+	pcall(function()
+		if isInstance(state.customHui) then
+			state.customHui:Destroy()
+		end
+	end)
+
 	state.screenGui = nil
 	state.customHui = nil
-	state.records = setmetatable({}, { __mode = "k" })
-	state.legacyRoot = nil
 end
 
 function protector.support(): AnyTable
@@ -2162,8 +1828,6 @@ function protector.support(): AnyTable
 		"get_hidden_gui",
 		"cloneref",
 		"compareinstances",
-		"hookfunction",
-		"newcclosure",
 		"setreadonly",
 		"isreadonly",
 		"protect_gui",
@@ -2201,40 +1865,22 @@ function protector.status(): AnyTable
 		screenClass = isInstance(screen) and screen.ClassName or nil,
 		screenPath = getPath(screen),
 		installed = state.installed,
-		metadataMode = state.metadataMode,
-		nativeHooksEnabled = state.useHooks,
-		nativeCryptEnabled = state.useCrypt,
-		recoveries = state.recoveries,
-		rootOwned = state.rootOwned,
-		nativeHooks = (function()
-			if not state.useHooks or hooks.owner ~= protector then return 0 end
-			local count = 0
-			for _ in pairs(hooks.slots) do count = count + 1 end
-			return count
-		end)(),
 		tracked = trackedCount(),
 		support = protector.support(),
 	}
 end
 
-setmetatable(protector, {
-	__index = function(_, key)
-		if key == "getHuiOverrideInstalled" then return state.installed end
-	end,
-})
 protector.ready = true
 protector.build = build
 protector.patch = patch
 
-for i = 1, #cacheHosts do
-	pcall(rawset, cacheHosts[i], cacheKey, protector)
-end
-
-rawHui()
-state.loading = false
 pcall(function()
 	protector.installGetHuiOverride()
 end)
+
+for i = 1, #cacheHosts do
+	pcall(rawset, cacheHosts[i], cacheKey, protector)
+end
 
 protector.setTableReadonly(protector, true)
 
