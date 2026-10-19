@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-18T16:08:28.804Z",
+  "fetchedAt": "2026-10-19T22:08:45.421Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -29279,8 +29279,8 @@
         "title": "Volcano",
         "trackerId": "WEAO57c866d0",
         "_id": "681baa53ab565e11d3feba0e",
-        "version": "v3.2.6.1",
-        "updatedDate": "10/16/2026 at 10:27 PM UTC",
+        "version": "v3.2.7",
+        "updatedDate": "10/19/2026 at 1:46 PM UTC",
         "changelogs": {
           "trackerId": "WEAO57c866d0",
           "name": "volcano",
@@ -29813,9 +29813,17 @@
               "date": "2026-10-16T14:33:15.236Z",
               "supportedRobloxVersion": "version-11f155f3450f4c8e",
               "updated": true
+            },
+            {
+              "version": "v3.2.7",
+              "changelog": "Core Changes\n[>] Fixed `getconnections` returning invalid data in Foreign Signal.\n\nUI Changes\n[>] The window is now resizable.\n[>] Improved the layout of the Script Hub section.\n[>] Improved filtering in Script Hub.\n[>] Added a saved scripts list to Script Hub.",
+              "timestamp": 1792417578036,
+              "date": "2026-10-19T13:46:18.036Z",
+              "supportedRobloxVersion": "version-11f155f3450f4c8e",
+              "updated": true
             }
           ],
-          "count": 66
+          "count": 67
         }
       },
       "WEAO622afd8b": {
