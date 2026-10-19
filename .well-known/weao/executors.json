@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-19T14:08:01.350Z",
+  "fetchedAt": "2026-10-19T20:07:31.743Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -1131,7 +1131,7 @@
       "_id": "6a5095abbb457d55d62f8061",
       "title": "Real",
       "version": "2.7.9",
-      "updatedDate": "10/16/2026 at 10:38 AM UTC",
+      "updatedDate": "10/19/2026 at 7:36 PM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
