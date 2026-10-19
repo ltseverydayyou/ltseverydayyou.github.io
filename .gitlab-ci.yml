@@ -71,8 +71,14 @@ refresh-buildericons:
     - git checkout -B "$CI_DEFAULT_BRANCH" "origin/$CI_DEFAULT_BRANCH"
     - python scripts/buildericons-cache.py
     - sh scripts/gitlab-push-generated.sh .well-known/buildericons/icons.json
+    - mkdir -p public
+    - cp index.html site.css site-motion.js .nojekyll ServiceResolver.luau UIprotector.luau game_checker.luau stuffs.luau public/
+    - cp -R .well-known images SFX scripts tools public/
+    - test -s public/index.html
+  pages: true
   artifacts:
     paths:
+      - public/
       - .well-known/buildericons/icons.json
     expire_in: 1 day
 
@@ -96,8 +102,14 @@ refresh-weao:
     - node scripts/apply-weao-changelog-ui.js
     - node scripts/weao-cache.js
     - sh scripts/gitlab-push-generated.sh index.html .well-known/weao/versions.json .well-known/weao/executors.json .well-known/weao/executor-changelogs.json
+    - mkdir -p public
+    - cp index.html site.css site-motion.js .nojekyll ServiceResolver.luau UIprotector.luau game_checker.luau stuffs.luau public/
+    - cp -R .well-known images SFX scripts tools public/
+    - test -s public/index.html
+  pages: true
   artifacts:
     paths:
+      - public/
       - index.html
       - .well-known/weao/
     expire_in: 1 day
@@ -141,4 +153,5 @@ deploy-pages:
     - test -s public/index.html
   pages: true
   rules:
-    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "web" && $CACHE_TASK == "deploy"'
