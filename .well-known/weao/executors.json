@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-19T20:07:31.743Z",
+  "fetchedAt": "2026-10-19T23:07:46.859Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -1258,13 +1258,13 @@
     {
       "_id": "6aa12a9285a6e208beacc14b",
       "title": "Madius",
-      "version": "1.11.5-beta",
-      "updatedDate": "10/14/2026 at 5:48 PM UTC",
+      "version": "1.11.6-beta",
+      "updatedDate": "10/19/2026 at 10:59 PM UTC",
       "uncStatus": false,
       "free": true,
       "detected": false,
-      "rbxversion": "version-7a0c6d10fcb34a2c",
-      "updateStatus": false,
+      "rbxversion": "version-11f155f3450f4c8e",
+      "updateStatus": true,
       "websitelink": "https://madius.dev/",
       "discordlink": "https://discord.com/invite/olemad",
       "beta": false,

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-19T22:08:45.421Z",
+  "fetchedAt": "2026-10-19T23:07:46.859Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -32016,7 +32016,7 @@
         "trackerId": "WEAO4a1f93j6",
         "_id": "6a5095abbb457d55d62f8061",
         "version": "2.7.9",
-        "updatedDate": "10/16/2026 at 10:38 AM UTC",
+        "updatedDate": "10/19/2026 at 7:36 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1f93j6",
           "name": "real",
@@ -32549,9 +32549,25 @@
               "date": "2026-10-16T10:38:43.273Z",
               "supportedRobloxVersion": "version-11f155f3450f4c8e",
               "updated": true
+            },
+            {
+              "version": "2.7.9",
+              "changelog": "fixed \"version not supported\" because the injector was not injectoring yes",
+              "timestamp": 1792437978720,
+              "date": "2026-10-19T19:26:18.720Z",
+              "supportedRobloxVersion": "version-11f155f3450f4c8e",
+              "updated": true
+            },
+            {
+              "version": "2.7.9",
+              "changelog": "fixed \"version not supported\" because the injector was not injectoring yes",
+              "timestamp": 1792438587140,
+              "date": "2026-10-19T19:36:27.140Z",
+              "supportedRobloxVersion": "version-11f155f3450f4c8e",
+              "updated": true
             }
           ],
-          "count": 66
+          "count": 68
         }
       },
       "WEAO4ef9k768": {
@@ -33012,8 +33028,8 @@
         "title": "Madius",
         "trackerId": "WEAO957nhh9s",
         "_id": "6aa12a9285a6e208beacc14b",
-        "version": "1.11.5-beta",
-        "updatedDate": "10/14/2026 at 5:48 PM UTC",
+        "version": "1.11.6-beta",
+        "updatedDate": "10/19/2026 at 10:59 PM UTC",
         "changelogs": {
           "trackerId": "WEAO957nhh9s",
           "name": "rbxcli",
@@ -33938,9 +33954,17 @@
               "date": "2026-10-14T17:48:54.646Z",
               "supportedRobloxVersion": "version-7a0c6d10fcb34a2c",
               "updated": true
+            },
+            {
+              "version": "1.11.6-beta",
+              "changelog": "if it's unstable, mb, I forgot.\n\n+ Updated to latest roblox patch",
+              "timestamp": 1792450776525,
+              "date": "2026-10-19T22:59:36.525Z",
+              "supportedRobloxVersion": "version-11f155f3450f4c8e",
+              "updated": true
             }
           ],
-          "count": 115
+          "count": 116
         }
       }
     }
