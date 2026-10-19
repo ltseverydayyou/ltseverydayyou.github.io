@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-15T21:08:24.276Z",
+  "fetchedAt": "2026-10-19T17:07:33.401Z",
   "data": {
     "current": {
       "Windows": "version-11f155f3450f4c8e",
@@ -20,11 +20,11 @@
         "timestamp": 1792094198,
         "type": "new"
       },
-      "Android": "2.742.1059",
-      "AndroidDate": "10/9/2026, 10:57:00 PM UTC",
+      "Android": "2.743.1136",
+      "AndroidDate": "10/19/2026, 4:59:33 PM UTC",
       "AndroidResponse": {
-        "version": "2.742.1059",
-        "timestamp": 1791586620
+        "version": "2.743.1136",
+        "timestamp": 1792429173
       },
       "iOS": "2.743.1134",
       "iOSDate": "10/15/2026, 8:22:30 PM UTC",
