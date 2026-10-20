@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-20T21:07:45.983Z",
+  "fetchedAt": "2026-10-20T22:08:16.060Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -2906,8 +2906,8 @@
         "title": "DX9WARE V2",
         "trackerId": "WEAO1181f437",
         "_id": "66837bf003fe5828bec91bc5",
-        "version": "1.1.224",
-        "updatedDate": "10/15/2026 at 8:58 PM UTC",
+        "version": "1.1.225",
+        "updatedDate": "10/20/2026 at 9:09 PM UTC",
         "changelogs": {
           "trackerId": "WEAO1181f437",
           "name": "dx9ware",
@@ -29970,7 +29970,7 @@
         "trackerId": "WEAO30580ddb",
         "_id": "688c1b3ccc42af0ea95977e3",
         "version": "v2",
-        "updatedDate": "10/15/2026 at 7:56 PM UTC",
+        "updatedDate": "10/20/2026 at 8:16 PM UTC",
         "changelogs": {
           "trackerId": "WEAO30580ddb",
           "name": "serotonin",
@@ -30342,7 +30342,7 @@
         "trackerId": "WEAO76ngr5y7",
         "_id": "6a0ea99cfd26ad90bea624eb",
         "version": "1.0.9",
-        "updatedDate": "10/15/2026 at 11:17 PM UTC",
+        "updatedDate": "10/20/2026 at 8:43 PM UTC",
         "changelogs": {
           "trackerId": "WEAO76ngr5y7",
           "name": "lumen",
@@ -30356,7 +30356,7 @@
         "trackerId": "WEAO7650fcf2",
         "_id": "67e0d0d87d091e8f8b6d2a35",
         "version": "v2",
-        "updatedDate": "10/15/2026 at 8:28 PM UTC",
+        "updatedDate": "10/20/2026 at 8:40 PM UTC",
         "changelogs": {
           "trackerId": "WEAO7650fcf2",
           "name": "matcha",
