@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-19T23:07:46.859Z",
+  "fetchedAt": "2026-10-20T01:08:33.437Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -32749,8 +32749,8 @@
         "title": "Isaeva",
         "trackerId": "WEAO28fj47ht",
         "_id": "6a97a0b604f7721eb84803fd",
-        "version": "2.4.7",
-        "updatedDate": "10/16/2026 at 4:53 PM UTC",
+        "version": "2.4.8",
+        "updatedDate": "10/20/2026 at 12:35 AM UTC",
         "changelogs": {
           "trackerId": "WEAO28fj47ht",
           "name": "isaeva",
@@ -33019,9 +33019,17 @@
               "date": "2026-10-16T16:53:20.730Z",
               "supportedRobloxVersion": "version-11f155f3450f4c8e",
               "updated": true
+            },
+            {
+              "version": "2.4.8",
+              "changelog": "\u001b[2;32m[+]\u001b[0m Added Launch, Inject, and Execute actions for account groups\n\u001b[2;34m[*]\u001b[0m Improved drawing performance\n\u001b[2;34m[*]\u001b[0m Improved authentication retries when launching multiple clients\n\u001b[2;34m[*]\u001b[0m Improved console stability during long sessions with heavy script output\n\u001b[2;33m[!]\u001b[0m Fixed ready clients being blocked by clients still authenticating\n\u001b[2;33m[!]\u001b[0m Fixed Monitor restarting running clients before their join was confirmed\n\u001b[2;33m[!]\u001b[0m Fixed Hardware ID in Fingerprint\n\u001b[2;33m[!]\u001b[0m Fixed regular script output incorrectly triggering Monitor recovery\n\u001b[2;33m[!]\u001b[0m Fixed conflicting menu animations causing the navigation arrow to become unresponsive\n\u001b[2;33m[!]\u001b[0m Fixed :Wait Offset\n\u001b[2;33m[!]\u001b[0m Fixed and significantly improved the Decompiler\n\u001b[2;33m[!]\u001b[0m Fixed various authentication issues\n\u001b[2;33m[!]\u001b[0m Fixed a minor issue with the injector",
+              "timestamp": 1792456542572,
+              "date": "2026-10-20T00:35:42.572Z",
+              "supportedRobloxVersion": "version-11f155f3450f4c8e",
+              "updated": true
             }
           ],
-          "count": 33
+          "count": 34
         }
       },
       "WEAO957nhh9s": {
