@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-20T22:08:16.060Z",
+  "fetchedAt": "2026-10-21T01:08:08.653Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -1060,12 +1060,12 @@
       "_id": "6907cafc4b9bde193883d902",
       "title": "Severe",
       "version": "v2",
-      "updatedDate": "10/15/2026 at 8:05 PM UTC",
+      "updatedDate": "10/21/2026 at 12:59 AM UTC",
       "uncStatus": false,
       "free": false,
       "detected": false,
-      "rbxversion": "version-11f155f3450f4c8e",
-      "updateStatus": false,
+      "rbxversion": "version-9ac8595712b447a7",
+      "updateStatus": true,
       "websitelink": "https://discord.gg/QaheZpKzsX",
       "discordlink": "https://discord.gg/QaheZpKzsX",
       "purchaselink": "https://bloxproducts.com/r/weao#Severe",
@@ -1208,8 +1208,8 @@
     {
       "_id": "6a97a0b604f7721eb84803fd",
       "title": "Isaeva",
-      "version": "2.4.9",
-      "updatedDate": "10/20/2026 at 8:24 PM UTC",
+      "version": "2.5.0",
+      "updatedDate": "10/21/2026 at 12:18 AM UTC",
       "uncStatus": true,
       "free": false,
       "detected": true,

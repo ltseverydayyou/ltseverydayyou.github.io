@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-20T23:07:57.406Z",
+  "fetchedAt": "2026-10-21T01:08:08.653Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -31689,7 +31689,7 @@
         "trackerId": "WEAO4ef92j18",
         "_id": "6907cafc4b9bde193883d902",
         "version": "v2",
-        "updatedDate": "10/15/2026 at 8:05 PM UTC",
+        "updatedDate": "10/21/2026 at 12:59 AM UTC",
         "changelogs": {
           "trackerId": "WEAO4ef92j18",
           "name": "severe",
@@ -32773,8 +32773,8 @@
         "title": "Isaeva",
         "trackerId": "WEAO28fj47ht",
         "_id": "6a97a0b604f7721eb84803fd",
-        "version": "2.4.9",
-        "updatedDate": "10/20/2026 at 8:24 PM UTC",
+        "version": "2.5.0",
+        "updatedDate": "10/21/2026 at 12:18 AM UTC",
         "changelogs": {
           "trackerId": "WEAO28fj47ht",
           "name": "isaeva",
@@ -33059,9 +33059,17 @@
               "date": "2026-10-20T20:24:08.133Z",
               "supportedRobloxVersion": "version-9ac8595712b447a7",
               "updated": true
+            },
+            {
+              "version": "2.5.0",
+              "changelog": "Hotfix Update\n\n\u001b[2;32m[+]\u001b[0m Added Cherry Blossom, Aurum Flow, Prismatic Rift, Crimson Resonance, Jade Haze to Animated Chams\n\u001b[2;34m[*]\u001b[0m Improved Chams layout\n\u001b[2;33m[!]\u001b[0m Fixed Chams offset\n\u001b[2;33m[!]\u001b[0m Fixed delayed Chams activation and style switching\n\u001b[2;33m[!]\u001b[0m Fixed RakNet",
+              "timestamp": 1792541890183,
+              "date": "2026-10-21T00:18:10.183Z",
+              "supportedRobloxVersion": "version-9ac8595712b447a7",
+              "updated": true
             }
           ],
-          "count": 35
+          "count": 36
         }
       },
       "WEAO957nhh9s": {
