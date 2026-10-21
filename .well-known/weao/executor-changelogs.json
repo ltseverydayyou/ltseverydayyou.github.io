@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-21T12:08:38.084Z",
+  "fetchedAt": "2026-10-21T20:07:29.859Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -3521,8 +3521,8 @@
         "title": "Volt",
         "trackerId": "WEAO0fc0936f",
         "_id": "67576d22d9181811c292bb79",
-        "version": "1.3.18.6",
-        "updatedDate": "10/17/2026 at 4:22 PM UTC",
+        "version": "1.3.19.2",
+        "updatedDate": "10/21/2026 at 6:04 PM UTC",
         "changelogs": {
           "trackerId": "WEAO0fc0936f",
           "name": "awpgg",
