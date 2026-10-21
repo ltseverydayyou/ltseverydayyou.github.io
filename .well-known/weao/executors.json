@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-21T18:09:09.681Z",
+  "fetchedAt": "2026-10-21T21:07:40.674Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -328,13 +328,13 @@
     {
       "_id": "6a5095abbb457d55d62f8061",
       "title": "Real",
-      "version": "2.7.9",
-      "updatedDate": "10/19/2026 at 7:36 PM UTC",
+      "version": "2.7.10",
+      "updatedDate": "10/21/2026 at 8:43 PM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
-      "rbxversion": "version-11f155f3450f4c8e",
-      "updateStatus": false,
+      "rbxversion": "version-9ac8595712b447a7",
+      "updateStatus": true,
       "discordlink": "https://discord.gg/projectreal",
       "beta": false,
       "platform": "Windows",
