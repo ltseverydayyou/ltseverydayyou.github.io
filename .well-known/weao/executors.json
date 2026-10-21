@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-21T04:09:16.621Z",
+  "fetchedAt": "2026-10-21T05:08:03.625Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -424,13 +424,13 @@
     {
       "_id": "662ae7576238b7f2082f253b",
       "title": "Wave",
-      "version": "NEW-1.5.8",
-      "updatedDate": "10/15/2026 at 11:32 PM UTC",
+      "version": "NEW-1.5.9",
+      "updatedDate": "10/21/2026 at 4:44 AM UTC",
       "uncStatus": true,
       "free": false,
       "detected": true,
-      "rbxversion": "version-11f155f3450f4c8e",
-      "updateStatus": false,
+      "rbxversion": "version-9ac8595712b447a7",
+      "updateStatus": true,
       "websitelink": "https://getwave.gg",
       "discordlink": "https://discord.gg/rARhPpN7fY",
       "beta": false,
