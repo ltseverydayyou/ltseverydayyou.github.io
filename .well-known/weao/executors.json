@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-21T08:09:10.330Z",
+  "fetchedAt": "2026-10-21T12:08:38.084Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -1129,13 +1129,13 @@
     {
       "_id": "69f25c438d1db84cb50c8cfe",
       "title": "Madium",
-      "version": "2.6.2",
-      "updatedDate": "10/20/2026 at 2:10 AM UTC",
+      "version": "2.6.3",
+      "updatedDate": "10/21/2026 at 11:23 AM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
-      "rbxversion": "version-11f155f3450f4c8e",
-      "updateStatus": false,
+      "rbxversion": "version-9ac8595712b447a7",
+      "updateStatus": true,
       "discordlink": "https://discord.com/invite/olemad",
       "beta": false,
       "platform": "Windows",

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-21T08:09:10.330Z",
+  "fetchedAt": "2026-10-21T12:08:38.084Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -32077,8 +32077,8 @@
         "title": "Madium",
         "trackerId": "WEAO4a1j38nv",
         "_id": "69f25c438d1db84cb50c8cfe",
-        "version": "2.6.2",
-        "updatedDate": "10/20/2026 at 2:10 AM UTC",
+        "version": "2.6.3",
+        "updatedDate": "10/21/2026 at 11:23 AM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1j38nv",
           "name": "madium",
@@ -32581,9 +32581,17 @@
               "date": "2026-10-20T02:10:42.146Z",
               "supportedRobloxVersion": "version-11f155f3450f4c8e",
               "updated": true
+            },
+            {
+              "version": "2.6.3",
+              "changelog": "- Updated to version-9ac8595712b447a7\n- So when I was updating I passed out and lowkey forgot that I updated to the most recent version, so i updated my previous build again so i actually updated twice, but does this mean im impostor",
+              "timestamp": 1792581800830,
+              "date": "2026-10-21T11:23:20.830Z",
+              "supportedRobloxVersion": "version-9ac8595712b447a7",
+              "updated": true
             }
           ],
-          "count": 62
+          "count": 63
         }
       },
       "WEAO4ef9k768": {
