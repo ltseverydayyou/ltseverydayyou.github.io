@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-21T05:08:03.625Z",
+  "fetchedAt": "2026-10-21T08:09:10.330Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -1944,7 +1944,7 @@
         "trackerId": "WEAO1af938a2",
         "_id": "66633ac4b29bacaa7a568fdc",
         "version": "0.1.7c",
-        "updatedDate": "10/16/2026 at 12:56 AM UTC",
+        "updatedDate": "10/21/2026 at 7:31 AM UTC",
         "changelogs": {
           "trackerId": "WEAO1af938a2",
           "name": "solara",
@@ -32590,8 +32590,8 @@
         "title": "Axis",
         "trackerId": "WEAO4ef9k768",
         "_id": "6a8fee3adb361db6523cd934",
-        "version": "0.4.9-a93fdfbc23d71f6a",
-        "updatedDate": "10/20/2026 at 8:17 PM UTC",
+        "version": "0.5.0-b7894bb823d71f6a",
+        "updatedDate": "10/21/2026 at 7:56 AM UTC",
         "changelogs": {
           "trackerId": "WEAO4ef9k768",
           "name": "axis",
@@ -32764,9 +32764,17 @@
               "date": "2026-10-20T20:17:32.871Z",
               "supportedRobloxVersion": "version-9ac8595712b447a7",
               "updated": true
+            },
+            {
+              "version": "0.5.0-b7894bb823d71f6a",
+              "changelog": "- fixed, fuck you for ruining my precious 12 hours of sleep.\n",
+              "timestamp": 1792569370771,
+              "date": "2026-10-21T07:56:10.771Z",
+              "supportedRobloxVersion": "version-9ac8595712b447a7",
+              "updated": true
             }
           ],
-          "count": 21
+          "count": 22
         }
       },
       "WEAO28fj47ht": {

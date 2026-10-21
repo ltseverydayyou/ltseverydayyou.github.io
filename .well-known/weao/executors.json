@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-21T05:08:03.625Z",
+  "fetchedAt": "2026-10-21T08:09:10.330Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -378,12 +378,12 @@
       "_id": "66633ac4b29bacaa7a568fdc",
       "title": "Solara",
       "version": "0.1.7c",
-      "updatedDate": "10/16/2026 at 12:56 AM UTC",
+      "updatedDate": "10/21/2026 at 7:31 AM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
-      "rbxversion": "version-11f155f3450f4c8e",
-      "updateStatus": false,
+      "rbxversion": "version-9ac8595712b447a7",
+      "updateStatus": true,
       "websitelink": "https://getsolara.dev",
       "discordlink": "https://getsolara.dev/discord",
       "beta": false,
@@ -731,7 +731,8 @@
         "owner": "(Co)",
         "screenshots": [
           "https://cdn.weao.gg/slug/volcano/screenshot1.png",
-          "https://cdn.weao.gg/slug/volcano/screenshot2.png"
+          "https://cdn.weao.gg/slug/volcano/screenshot2.png",
+          "https://cdn.weao.gg/slug/volcano/screenshot3.png"
         ]
       },
       "hidden": false,
@@ -1179,8 +1180,8 @@
     {
       "_id": "6a8fee3adb361db6523cd934",
       "title": "Axis",
-      "version": "0.4.9-a93fdfbc23d71f6a",
-      "updatedDate": "10/20/2026 at 8:17 PM UTC",
+      "version": "0.5.0-b7894bb823d71f6a",
+      "updatedDate": "10/21/2026 at 7:56 AM UTC",
       "uncStatus": false,
       "free": false,
       "detected": false,
@@ -1251,7 +1252,9 @@
           "https://cdn.weao.gg/slug/isaeva/screenshot1.png",
           "https://cdn.weao.gg/slug/isaeva/screenshot2.png",
           "https://cdn.weao.gg/slug/isaeva/screenshot3.png",
-          "https://cdn.weao.gg/slug/isaeva/screenshot4.png"
+          "https://cdn.weao.gg/slug/isaeva/screenshot4.png",
+          "https://cdn.weao.gg/slug/isaeva/screenshot5.png",
+          "https://cdn.weao.gg/slug/isaeva/screenshot6.png"
         ]
       }
     },
