@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-21T01:08:08.653Z",
+  "fetchedAt": "2026-10-21T04:09:16.621Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -746,7 +746,7 @@
       "free": true,
       "detected": true,
       "rbxversion": "2.729.838",
-      "updateStatus": true,
+      "updateStatus": false,
       "websitelink": "https://deltaexploits.gg/",
       "discordlink": "https://discord.gg/deltax",
       "beta": false,
