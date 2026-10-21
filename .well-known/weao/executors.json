@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-21T22:07:50.064Z",
+  "fetchedAt": "2026-10-21T23:08:04.828Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -490,7 +490,7 @@
       "extype": "aexecutor",
       "roleId": "1247918434419871826",
       "index": 4,
-      "unlinked": false,
+      "unlinked": true,
       "purchaselink": "https://rcheatz.com/affiliate/weao",
       "uncPercentage": 98,
       "decompiler": true,
@@ -663,7 +663,7 @@
       "extype": "aexecutor",
       "roleId": "1233149769677930546",
       "index": 1,
-      "unlinked": false,
+      "unlinked": true,
       "decompiler": true,
       "suncPercentage": 100,
       "uncPercentage": 99,
@@ -755,7 +755,7 @@
       "extype": "iexecutor",
       "roleId": "1399967143814107177",
       "index": 1,
-      "unlinked": false,
+      "unlinked": true,
       "decompiler": true,
       "suncPercentage": 98,
       "uncPercentage": 99,
@@ -886,7 +886,7 @@
       "extype": "aexecutor",
       "roleId": "1452841448084082930",
       "index": 3,
-      "unlinked": false,
+      "unlinked": true,
       "purchaselink": "https://www.vegax.gg/sellix.html",
       "uncPercentage": 98,
       "decompiler": true,
