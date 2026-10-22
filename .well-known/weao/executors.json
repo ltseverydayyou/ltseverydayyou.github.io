@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-22T00:08:43.655Z",
+  "fetchedAt": "2026-10-22T04:11:25.313Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -695,13 +695,13 @@
     {
       "_id": "681baa53ab565e11d3feba0e",
       "title": "Volcano",
-      "version": "v3.2.7",
-      "updatedDate": "10/19/2026 at 1:46 PM UTC",
+      "version": "v3.2.7.1",
+      "updatedDate": "10/22/2026 at 3:19 AM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
-      "rbxversion": "version-11f155f3450f4c8e",
-      "updateStatus": false,
+      "rbxversion": "version-9ac8595712b447a7",
+      "updateStatus": true,
       "websitelink": "https://volcano.wtf",
       "discordlink": "https://volcano.wtf/discord.html",
       "beta": false,
