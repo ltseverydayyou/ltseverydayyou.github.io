@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-21T23:08:04.828Z",
+  "fetchedAt": "2026-10-22T00:08:43.655Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -594,7 +594,7 @@
         ]
       },
       "clientmods": true,
-      "hasIssues": false,
+      "hasIssues": true,
       "detectionReason": "Last banwave: March 6-18th",
       "raknet": true,
       "unknownDetection": false
