@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-21T22:07:50.064Z",
+  "fetchedAt": "2026-10-24T15:10:02.690Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -9,8 +9,8 @@
         "title": "Potassium",
         "trackerId": "WEAO00393718",
         "_id": "67d6005efa8c791236079278",
-        "version": "2.5.4",
-        "updatedDate": "10/16/2026 at 2:46 PM UTC",
+        "version": "2.5.5",
+        "updatedDate": "10/22/2026 at 3:57 PM UTC",
         "changelogs": {
           "trackerId": "WEAO00393718",
           "name": "potassium",
@@ -471,8 +471,8 @@
         "title": "SirHurt",
         "trackerId": "WEAO5caeb4a7",
         "_id": "67c8a2cb376f9e598b466705",
-        "version": "V5.475",
-        "updatedDate": "10/20/2026 at 8:16 PM UTC",
+        "version": "V5.477",
+        "updatedDate": "10/23/2026 at 2:11 AM UTC",
         "changelogs": {
           "trackerId": "WEAO5caeb4a7",
           "name": "sirhurt",

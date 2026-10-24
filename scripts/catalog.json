@@ -142,7 +142,7 @@
       "status": "supported"
     },
     {
-      "id": "Delta-rune",
+      "id": "delta-rune",
       "name": "Autoplayer",
       "scriptUrl": "https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/DeltaRhythm.luau",
       "placeIds": [
@@ -346,7 +346,7 @@
       "status": "supported"
     },
     {
-      "id": "Ro-Beats",
+      "id": "ro-beats",
       "name": "RoBeats Autoplayer",
       "scriptUrl": "https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/RoBeatsAutoplayer.luau",
       "placeIds": [
