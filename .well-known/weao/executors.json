@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-25T06:40:40.628Z",
+  "fetchedAt": "2026-10-25T14:16:36.858Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -234,8 +234,8 @@
     {
       "_id": "69a4acadfa8a3af13c8930a9",
       "title": "Opiumware",
-      "version": "v2.5.7",
-      "updatedDate": "10/21/2026 at 9:40 PM UTC",
+      "version": "v2.5.8",
+      "updatedDate": "10/25/2026 at 7:41 AM UTC",
       "uncStatus": true,
       "free": true,
       "detected": false,
