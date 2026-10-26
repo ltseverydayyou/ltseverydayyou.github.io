@@ -10,8 +10,8 @@ Repeated loads return the same initialized helper in shared executor environment
 ## Load
 
 ```luau
-local SR = loadstring(game:HttpGet("https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/raw/main/ServiceResolver.luau"))()
-local UIP = loadstring(game:HttpGet("https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/raw/main/UIprotector.luau"))()
+local SR = loadstring(game:HttpGet("https://ltseverydayyou.gitlab.io/ServiceResolver.luau"))()
+local UIP = loadstring(game:HttpGet("https://ltseverydayyou.gitlab.io/UIprotector.luau"))()
 ```
 
 ## Proper UI Usage
@@ -19,7 +19,7 @@ local UIP = loadstring(game:HttpGet("https://gitlab.com/ltseverydayyou/ltseveryd
 Create your UI first, then protect it:
 
 ```luau
-local UIP = loadstring(game:HttpGet("https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/raw/main/UIprotector.luau"))()
+local UIP = loadstring(game:HttpGet("https://ltseverydayyou.gitlab.io/UIprotector.luau"))()
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "MyUI"
@@ -55,7 +55,7 @@ UIP.protectUI(button, {
 ## ServiceResolver Usage
 
 ```luau
-local SR = loadstring(game:HttpGet("https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/raw/main/ServiceResolver.luau"))()
+local SR = loadstring(game:HttpGet("https://ltseverydayyou.gitlab.io/ServiceResolver.luau"))()
 
 local Players = SR.cs("Players", cloneref)
 local RunService = SR.gs("RunService")
@@ -266,7 +266,7 @@ local files = {
 }
 
 local pages = "https://ltseverydayyou.gitlab.io/"
-local raw = "https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/raw/main/"
+local raw = "https://ltseverydayyou.gitlab.io/"
 local req = request or http_request or (type(syn) == "table" and syn.request)
 
 local function fetch(url)

@@ -177,6 +177,12 @@ repo.urls = function(url)
 		end
 	end
 	local query = table.concat(args, "&")
+	local name = base:match("^https://gitlab%.com/ltseverydayyou/(.+)$")
+	local ref, file = path:match("^([^/]+)/(.+)$")
+	if name and (ref == "main" or ref == "master") then
+		local root = "https://ltseverydayyou.gitlab.io/" .. (name == "ltseverydayyou.gitlab.io" and "" or name .. "/")
+		return nil, root .. file .. (query ~= "" and "?" .. query or "")
+	end
 	return base.."/-/blob/"..path.."?format=json&viewer=simple"..(query ~= "" and "&"..query or ""),
 		base.."/-/raw/"..path..(query ~= "" and "?"..query or "")
 end
@@ -301,7 +307,7 @@ local __lt = (function()
 	if typeof(loader) ~= "function" then
 		error("Service resolver loader unavailable")
 	end
-	local resolverSource, resolverFetchErr = httpGetText("https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/raw/main/ServiceResolver.luau")
+	local resolverSource, resolverFetchErr = httpGetText("https://ltseverydayyou.gitlab.io/ServiceResolver.luau")
 	if not resolverSource then
 		error("Service resolver failed to fetch: " .. tostring(resolverFetchErr))
 	end
@@ -575,61 +581,61 @@ local function getPlrHum(p)
 end
 local mods = {
 	{
-		u = "https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/the%20rake"
+		u = "https://ltseverydayyou.gitlab.io/uuuuuuu/the%20rake"
 	},
 	{
-		u = "https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/Delulu%20Office.lua"
+		u = "https://ltseverydayyou.gitlab.io/uuuuuuu/Delulu%20Office.lua"
 	},
 	{
-		u = "https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/The%20Maze.lua"
+		u = "https://ltseverydayyou.gitlab.io/uuuuuuu/The%20Maze.lua"
 	},
 	{
-		u = "https://gitlab.com/ltseverydayyou/endless-doors/-/raw/main/endless%20madness%20buster",
+		u = "https://ltseverydayyou.gitlab.io/endless-doors/endless%20madness%20buster",
 		nc = true
 	},
 	{
 		id = 5120885191,
-		u = "https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/anime%20ball"
+		u = "https://ltseverydayyou.gitlab.io/uuuuuuu/anime%20ball"
 	},
 	{
 		id = 3168615253,
-		u = "https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/AbilityWarsAura.luau"
+		u = "https://ltseverydayyou.gitlab.io/uuuuuuu/AbilityWarsAura.luau"
 	},
 	{
 		id = 3498637623,
-		u = "https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/ZSS%20Autofarm.lua"
+		u = "https://ltseverydayyou.gitlab.io/uuuuuuu/ZSS%20Autofarm.lua"
 	},
 	{
 		id = 3267012194,
-		u = "https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/LOCOfficial%20autoplay.luau"
+		u = "https://ltseverydayyou.gitlab.io/uuuuuuu/LOCOfficial%20autoplay.luau"
 	},
 	{
 		id = 2380077519,
-		u = "https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/SlapAuraSB.luau"
+		u = "https://ltseverydayyou.gitlab.io/uuuuuuu/SlapAuraSB.luau"
 	},
 	{
 		id = 9671373627,
-		u = "https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/SexCraft.lua"
+		u = "https://ltseverydayyou.gitlab.io/uuuuuuu/SexCraft.lua"
 	},
 	{
 		id = 10258128048,
-		u = "https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/FNP%20Autoplayer.luau"
+		u = "https://ltseverydayyou.gitlab.io/uuuuuuu/FNP%20Autoplayer.luau"
 	},
 	{
 		id = 16680835,
-		u = "https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/Notoriety.luau"
+		u = "https://ltseverydayyou.gitlab.io/uuuuuuu/Notoriety.luau"
 	},
 	{
 		id = 10475794799,
-		u = "https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/DigCleanHub.luau"
+		u = "https://ltseverydayyou.gitlab.io/uuuuuuu/DigCleanHub.luau"
 	},
 	{
 		id = 9051406594,
-		u = "https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/DuelingGrounds.luau"
+		u = "https://ltseverydayyou.gitlab.io/uuuuuuu/DuelingGrounds.luau"
 	},
 	{
 		id = 1058298434,
-		u = "https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/BuildingSimulator.luau"
+		u = "https://ltseverydayyou.gitlab.io/uuuuuuu/BuildingSimulator.luau"
 	},
 }
 for _, m in mods do
@@ -1042,7 +1048,7 @@ caller(function()
 				end)
 			end
 
-			runRemote("https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/AutoParry.lua")
+			runRemote("https://ltseverydayyou.gitlab.io/uuuuuuu/AutoParry.lua")
 		end)
 		local fld = replicatedStorage and replicatedStorage:WaitForChild("Music", 30)
 		if not fld then

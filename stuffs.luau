@@ -222,7 +222,7 @@ local __lt = (function()
 	if typeof(loader) ~= "function" then
 		error("Service resolver loader unavailable")
 	end
-	local resolverSource, resolverFetchErr = httpGetText("https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/raw/main/ServiceResolver.luau")
+	local resolverSource, resolverFetchErr = httpGetText("https://ltseverydayyou.gitlab.io/ServiceResolver.luau")
 	if not resolverSource then
 		error("Service resolver failed to fetch: " .. tostring(resolverFetchErr))
 	end
@@ -699,15 +699,15 @@ end);]]
 	end;
 end);]]
 safeCall(function()
-	runRemote("https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/DeltaCustomizationModule.luau")
+	runRemote("https://ltseverydayyou.gitlab.io/uuuuuuu/DeltaCustomizationModule.luau")
 	--(loadstring(game:HttpGet("https://pastebin.com/raw/62ZF2Thh")))();
 end)
 safeCall(function()
 	--getgenv().ActivateAprilMode = true;
-	--(loadstring(game:HttpGet("https://gitlab.com/ltseverydayyou/Nameless-Admin/-/raw/main/Source.lua")))();
-	runRemote("https://gitlab.com/ltseverydayyou/Nameless-Admin/-/raw/main/NA%20testing.lua")
+	--(loadstring(game:HttpGet("https://ltseverydayyou.gitlab.io/Nameless-Admin/Source.lua")))();
+	runRemote("https://ltseverydayyou.gitlab.io/Nameless-Admin/NA%20testing.lua")
 	--(loadstring(game:HttpGet("https://raw.githubusercontent.com/FilteringEnabled/FE/refs/heads/main/executor")))();
-	--(loadstring(game:HttpGet("https://gitlab.com/ltseverydayyou/Nameless-Admin/-/raw/main/NAVerPicker.luau")))();
+	--(loadstring(game:HttpGet("https://ltseverydayyou.gitlab.io/Nameless-Admin/NAVerPicker.luau")))();
 end)
 safeCall(function()
 	local function setupCharacter(c)
@@ -894,6 +894,6 @@ safeCall(function()
 			IconsOff = Color3.fromRGB(100, 100, 100),
 			Fade = false,
 		}
-		runRemote("https://gitlab.com/ltseverydayyou/uuuuuuu/-/raw/main/CodexClickbait.lua")
+		runRemote("https://ltseverydayyou.gitlab.io/uuuuuuu/CodexClickbait.lua")
 	end
 end)
