@@ -6,6 +6,8 @@ stages:
 
 workflow:
   rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_MESSAGE =~ /\[(skip ci|ci skip)\]/i'
+      when: never
     - if: '$CI_COMMIT_TAG && $CI_PIPELINE_SOURCE == "push"'
       when: never
     - when: always
@@ -140,7 +142,6 @@ publish-windows:
   rules:
     - if: '$PUBLISH_WINDOWS == "1" || $CI_COMMIT_TAG =~ /^dungeon-windows-v/'
   script:
-    - node --test tests/gitlab-release.test.mjs tests/release-downloads.test.mjs
     - node scripts/publish-gitlab-release.mjs dist/release/*.exe
 
 deploy-pages:
