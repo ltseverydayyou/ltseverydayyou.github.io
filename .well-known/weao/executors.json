@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-25T14:16:36.858Z",
+  "fetchedAt": "2026-10-26T09:44:48.144Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -234,8 +234,8 @@
     {
       "_id": "69a4acadfa8a3af13c8930a9",
       "title": "Opiumware",
-      "version": "v2.5.8",
-      "updatedDate": "10/25/2026 at 7:41 AM UTC",
+      "version": "v2.5.8-hotfix1",
+      "updatedDate": "10/25/2026 at 7:53 PM UTC",
       "uncStatus": true,
       "free": true,
       "detected": false,
@@ -1090,8 +1090,8 @@
     {
       "_id": "692794d789eb1e034ad699c3",
       "title": "MacSploit",
-      "version": "744.1",
-      "updatedDate": "10/24/2026 at 5:38 AM UTC",
+      "version": "744.2",
+      "updatedDate": "10/26/2026 at 4:31 AM UTC",
       "uncStatus": true,
       "free": false,
       "detected": false,
