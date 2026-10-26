@@ -132,7 +132,7 @@ do
 	end
 end
 
-if getgenv().sexyStuff69 then
+if rawget(getgenv(), "sexyStuff69") then
 	return
 end
 pcall(function()
