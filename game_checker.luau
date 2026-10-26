@@ -158,35 +158,115 @@ local function getHttpRetryDelay(attempt: number, err: any): number
 	return retryDelay + (math.random() * HTTP_RETRY_JITTER)
 end
 
+local repo = {}
+repo.urls = function(url)
+	if type(url) ~= "string" then return nil end
+	local base, tail = url:match("^(https://gitlab%.com/.-)/%-/raw/(.+)$")
+	if not base then
+		base, tail = url:match("^(https://gitlab%.com/.-)/%-/blob/(.+)$")
+	end
+	if not base then return nil end
+	tail = tail:match("^[^#]+")
+	local path = tail:match("^([^?#]+)")
+	if not path or not path:find("/", 1, true) then return nil end
+	local args = {}
+	for arg in tail:gmatch("[?&]([^&#]+)") do
+		local key = arg:match("^([^=]+)")
+		if key ~= "format" and key ~= "viewer" then
+			args[#args + 1] = arg
+		end
+	end
+	local query = table.concat(args, "&")
+	return base.."/-/blob/"..path.."?format=json&viewer=simple"..(query ~= "" and "&"..query or ""),
+		base.."/-/raw/"..path..(query ~= "" and "?"..query or "")
+end
+repo.source = function(body, svc)
+	if not svc then return nil, "JSON decoder unavailable" end
+	local ok, data = pcall(svc.JSONDecode, svc, body)
+	if not ok or type(data) ~= "table" then return nil, "invalid GitLab file page" end
+	if data.binary == true or data.render_error then return nil, "GitLab file page cannot display this file" end
+	local markup = type(data.html) == "string" and data.html:match("<pre[^>]*>%s*<code[^>]*>(.-)</code>%s*</pre>")
+	if not markup then return nil, "GitLab file page has no source" end
+	local src = markup:gsub("<[^>]*>", "")
+	local names = { amp = "&", lt = "<", gt = ">", quot = '"', apos = "'", nbsp = utf8.char(160) }
+	src = src:gsub("&([#%w]+);", function(entity)
+		local num = entity:match("^#[xX](%x+)$")
+		local cp = num and tonumber(num, 16) or tonumber(entity:match("^#(%d+)$"))
+		if cp and cp <= 1114111 and (cp < 55296 or cp > 57343) then return utf8.char(cp) end
+		return names[entity] or "&"..entity..";"
+	end)
+	local size = tonumber(data.size)
+	if not size then return nil, "GitLab file page is missing its source size" end
+	if #src ~= size then
+		local _, lines = src:gsub("\n", "")
+		if #src + 1 == size then
+			src = src.."\n"
+		elseif #src + lines == size then
+			src = src:gsub("\n", "\r\n")
+		elseif #src + lines + 2 == size then
+			src = src:gsub("\n", "\r\n").."\r\n"
+		else
+			return nil, "GitLab file page source is incomplete"
+		end
+	end
+	return src
+end
+repo.json = function()
+	if repo.svc then return repo.svc end
+	local ok, svc = pcall(function()
+		if typeof(cloneref) == "function" then return cloneref(game:GetService("HttpService")) end
+		return game:GetService("HttpService")
+	end)
+	if ok then repo.svc = svc end
+	return repo.svc
+end
+repo.get = function(url, noCache)
+	local rq = request or http_request or httprequest or (typeof(syn) == "table" and syn.request)
+	local reason
+	if typeof(rq) == "function" then
+		local ok, res = pcall(rq, { Url = url, Method = "GET", Timeout = 10 })
+		if ok and typeof(res) == "string" and res ~= "" then return res end
+		if ok and typeof(res) == "table" then
+			local status = tonumber(res.StatusCode or res.statusCode or res.Status)
+			local body = res.Body or res.body
+			if (not status or status >= 200 and status < 300) and typeof(body) == "string" and body ~= "" then return body end
+			reason = status and "HTTP "..tostring(status) or "empty HTTP response"
+		elseif not ok and tostring(res):find("%S") then
+			reason = tostring(res)
+		end
+	end
+	local ok, body = pcall(game.HttpGet, game, url, noCache)
+	if ok and typeof(body) == "string" and body ~= "" then return body end
+	if not ok and body ~= nil and tostring(body):find("%S") then
+		reason = (reason and reason.."; HttpGet: " or "")..tostring(body)
+	end
+	return nil, reason or (ok and "empty HTTP response" or "HTTP request failed")
+end
+
 local function httpGetText(url: string, noCache: boolean?): (string?, HttpRetryError)
 	if typeof(url) ~= "string" or url == "" then
 		return nil, "invalid url"
 	end
-
-	local attempt: number = 0
+	local page, raw = repo.urls(url)
 	local lastErr: HttpRetryError = nil
-
-	while attempt < HTTP_RETRY_MAX_ATTEMPTS do
-		attempt += 1
-		local target: string = if noCache then cacheBustUrl(url) else url
-		local ok: boolean, srcOrErr: any = pcall(game.HttpGet, game, target)
-
-		if ok and typeof(srcOrErr) == "string" and #srcOrErr > 0 then
-			return srcOrErr, nil
+	for attempt = 1, HTTP_RETRY_MAX_ATTEMPTS do
+		if page then
+			local body, err = repo.get(page, noCache)
+			if body then
+				body, err = repo.source(body, repo.json())
+				if body and body ~= "" then return body, nil end
+			end
+			lastErr = "GitLab page: "..tostring(err or "empty HTTP response")
 		end
-
-		if ok then
-			lastErr = "HttpGet returned " .. typeof(srcOrErr)
-		else
-			lastErr = tostring(srcOrErr)
-		end
-
+		local target = raw or (noCache and cacheBustUrl(url) or url)
+		local body, err = repo.get(target, noCache)
+		if body then return body, nil end
+		lastErr = (page and lastErr.."; raw: " or "")..tostring(err or "HTTP request failed")
 		if attempt < HTTP_RETRY_MAX_ATTEMPTS then
 			task.wait(getHttpRetryDelay(attempt, lastErr))
 		end
 	end
-
-	return nil, lastErr or "HttpGet failed"
+	return nil, lastErr or "HTTP request failed"
 end
 local function runRemote(url, chunkName, noCache)
 	local src, fetchErr = httpGetText(url, noCache)
@@ -238,6 +318,7 @@ local __lt = (function()
 	end
 	return loaded
 end)()
+repo.svc = __lt.cs("HttpService", typeof(cloneref) == "function" and cloneref or nil)
 local pack = table.pack
 local unpack = table.unpack
 local function caller(fn, ...)
