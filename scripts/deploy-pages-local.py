@@ -45,7 +45,8 @@ def tracked(repo):
 
 def prepare(root, work, names):
     staging = work / "staging"
-    report = {}
+    report_file = work / "exports.json"
+    report = json.loads(report_file.read_text(encoding="utf-8")) if report_file.exists() else {}
     for name in names:
         repo = root / name
         dest = staging / name
@@ -85,7 +86,7 @@ def prepare(root, work, names):
 
 def deploy(root, work, staging, names, runner):
     tag = "pages-local-" + uuid.uuid4().hex[:12]
-    state = {"runner": None, "pipelines": [], "restore": {}}
+    state = {"runner": None, "pipelines": [], "restore": {}, "assigned": []}
     proc = None
     config = work / "runner.toml"
     logpath = work / "runner.log"
@@ -118,6 +119,8 @@ def deploy(root, work, staging, names, runner):
             pid = PROJECTS[name][0]
             if pid != PROJECTS["ltseverydayyou.gitlab.io"][0]:
                 api("projects/" + str(pid) + "/runners", "POST", {"runner_id": record["id"]})
+                state["assigned"].append(pid)
+                checkpoint()
         with logpath.open("wb") as log:
             proc = subprocess.Popen([str(runner), "run", "--config", str(config), "--working-directory", str(work)], stdout=log, stderr=subprocess.STDOUT)
         print("Started temporary local runner " + str(record["id"]), flush=True)
@@ -199,6 +202,13 @@ def deploy(root, work, staging, names, runner):
             except Exception as err:
                 print("Restore required for " + name + ": " + str(err), flush=True)
         if state["runner"]:
+            for pid in list(state["assigned"]):
+                try:
+                    api("projects/" + str(pid) + "/runners/" + str(state["runner"]), "DELETE")
+                    state["assigned"].remove(pid)
+                    checkpoint()
+                except Exception as err:
+                    print("Runner association cleanup: " + str(err), flush=True)
             try:
                 api("runners/" + str(state["runner"]), "DELETE")
                 state["runner"] = None
