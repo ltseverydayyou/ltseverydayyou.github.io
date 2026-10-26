@@ -332,9 +332,9 @@ if queueOnTeleport then
 			queuedUrls[i] = string.format("%q", url)
 		end
 
-		queue(([[ 
+		local queued = ([[
 local urls = {
-	%s
+	__LT_URLS__
 }
 
 local loaded: { [string]: boolean } = {}
@@ -391,7 +391,10 @@ task.spawn(function()
 		task.wait(0.25)
 	end
 end)
-]]):format("\t" .. table.concat(queuedUrls, ",\n\t")))
+]]):gsub("__LT_URLS__", function()
+			return "\t" .. table.concat(queuedUrls, ",\n\t")
+		end)
+		queue(queued)
 	end
 end
 ```
