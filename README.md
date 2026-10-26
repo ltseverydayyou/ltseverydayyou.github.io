@@ -254,148 +254,156 @@ local publicFields = {
 
 ## Autoexec
 
-Put this in autoexec if you want `stuffs.luau` and `game_checker.luau` to load automatically:
+The loader uses GitLab Pages first to avoid GitLab raw-file rate limits, with GitLab raw as a fallback. It retries empty or invalid responses, reports useful errors, and queues the same loader for future teleports without duplicating the fetch implementation.
+
+Put this in autoexec:
 
 ```luau
-local queueOnTeleport = true
-
-local urls = {
-	"https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/raw/main/stuffs.luau",
-	"https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/raw/main/game_checker.luau",
+local body = [==[
+local files = {
+    "stuffs.luau",
+    "game_checker.luau",
 }
 
-local loaded: { [string]: boolean } = {}
+local pages = "https://ltseverydayyou.gitlab.io/"
+local raw = "https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/raw/main/"
+local req = request or http_request or (type(syn) == "table" and syn.request)
 
-local function run(url: string)
-	if loaded[url] then
-		return
-	end
+local function fetch(url)
+    local ok, res = pcall(game.HttpGet, game, url, true)
 
-	loaded[url] = true
-	local lastErr
+    if ok and type(res) == "string" and #res > 0 and not res:match("^%s*<") then
+        return res
+    end
 
-	for i = 1, 6 do
-		local ok, src = pcall(game.HttpGet, game, url)
+    local err
+    if not ok then
+        err = tostring(res)
+    elseif type(res) ~= "string" then
+        err = "unexpected response type: " .. type(res)
+    elseif #res == 0 then
+        err = "empty response"
+    else
+        err = "HTML response"
+    end
 
-		if ok and type(src) == "string" and #src > 0 then
-			local fn, err = loadstring(src)
+    if type(req) == "function" then
+        local success, reply = pcall(req, { Url = url, Method = "GET" })
 
-			if type(fn) ~= "function" then
-				warn("[Loader] compile error:", url, err)
-				loaded[url] = nil
-				return
-			end
+        if success and type(reply) == "table" then
+            local status = tonumber(reply.StatusCode or reply.Status)
+            local body = reply.Body or reply.body
 
-			task.spawn(function()
-				local good, res = xpcall(fn, function(e)
-					return debug.traceback(tostring(e), 2)
-				end)
+            if (not status or (status >= 200 and status < 300))
+                and type(body) == "string"
+                and #body > 0
+                and not body:match("^%s*<")
+            then
+                return body
+            end
 
-				if not good then
-					warn("[Loader] runtime error:", url, res)
-					loaded[url] = nil
-				end
-			end)
+            err = "HTTP " .. tostring(status or "?")
+            if type(body) == "string" and #body == 0 then
+                err = err .. " (empty body)"
+            end
+        elseif not success then
+            err = tostring(reply)
+        end
+    end
 
-			return
-		end
-
-		lastErr = ok and ("invalid response: " .. type(src)) or tostring(src)
-		warn(("[Loader] fetch attempt %d/6 failed: %s | %s"):format(i, url, lastErr))
-
-		if i < 6 then
-			task.wait(math.min(0.75 * 2 ^ (i - 1), 8))
-		end
-	end
-
-	warn("[Loader] exhausted retries:", url, lastErr)
-	loaded[url] = nil
+    return nil, tostring(err):sub(1, 180)
 end
 
-task.spawn(function()
-	for _, url in urls do
-		run(url)
-		task.wait(0.25)
-	end
-end)
+local function run(name)
+    local urls = { pages .. name, raw .. name }
+    local last
 
-if queueOnTeleport then
-	local queue =
-		queue_on_teleport
-		or queueonteleport
-		or (syn and syn.queue_on_teleport)
+    for attempt = 1, 3 do
+        for _, url in urls do
+            local src, err = fetch(url)
 
-	if type(queue) == "function" then
-		local queuedUrls = {}
+            if src then
+                local fn, issue = loadstring(src)
 
-		for i, url in urls do
-			queuedUrls[i] = string.format("%q", url)
-		end
+                if type(fn) == "function" then
+                    local good, why = xpcall(fn, function(msg)
+                        if type(debug) == "table" and type(debug.traceback) == "function" then
+                            return debug.traceback(tostring(msg), 2)
+                        end
+                        return tostring(msg)
+                    end)
 
-		local queued = ([[
-local urls = {
-	__LT_URLS__
-}
+                    if not good then
+                        warn("[Loader] " .. name .. " runtime error:", why)
+                    end
 
-local loaded: { [string]: boolean } = {}
+                    return
+                end
 
-local function run(url: string)
-	if loaded[url] then
-		return
-	end
+                err = "compile error: " .. tostring(issue)
+            end
 
-	loaded[url] = true
-	local lastErr
+            last = url .. " | " .. tostring(err):sub(1, 180)
+        end
 
-	for i = 1, 6 do
-		local ok, src = pcall(game.HttpGet, game, url)
+        if attempt < 3 then
+            task.wait(1.5 * attempt)
+        end
+    end
 
-		if ok and type(src) == "string" and #src > 0 then
-			local fn, err = loadstring(src)
-
-			if type(fn) ~= "function" then
-				warn("[Loader] compile error:", url, err)
-				loaded[url] = nil
-				return
-			end
-
-			task.spawn(function()
-				local good, res = xpcall(fn, function(e)
-					return debug.traceback(tostring(e), 2)
-				end)
-
-				if not good then
-					warn("[Loader] runtime error:", url, res)
-					loaded[url] = nil
-				end
-			end)
-
-			return
-		end
-
-		lastErr = ok and ("invalid response: " .. type(src)) or tostring(src)
-		warn(("[Loader] fetch attempt %d/6 failed: %s | %s"):format(i, url, lastErr))
-
-		if i < 6 then
-			task.wait(math.min(0.75 * 2 ^ (i - 1), 8))
-		end
-	end
-
-	warn("[Loader] exhausted retries:", url, lastErr)
-	loaded[url] = nil
+    warn("[Loader] " .. name .. " could not load after 3 rounds: " .. tostring(last))
 end
 
-task.spawn(function()
-	for _, url in urls do
-		run(url)
-		task.wait(0.25)
-	end
+if type(loadstring) ~= "function" then
+    warn("[Loader] loadstring is not available")
+    return
+end
+
+for _, name in files do
+    task.spawn(run, name)
+end
+]==]
+
+local fmt = [==[
+local body = %q
+local fmt = %q
+
+local ok, host = pcall(function()
+    if type(getgenv) == "function" then
+        return getgenv()
+    end
+    return shared
 end)
-]]):gsub("__LT_URLS__", function()
-			return "\t" .. table.concat(queuedUrls, ",\n\t")
-		end)
-		queue(queued)
-	end
+
+if ok and type(host) == "table" then
+    if host.__lt_site_autoexec == game then
+        return
+    end
+    host.__lt_site_autoexec = game
+end
+
+local fn, err = loadstring(body)
+if fn then
+    task.spawn(fn)
+else
+    warn("[Loader] bootstrap compile error:", err)
+end
+
+local queue = queue_on_teleport or queueonteleport or (type(syn) == "table" and syn.queue_on_teleport)
+
+if type(queue) == "function" then
+    local success, reason = pcall(queue, string.format(fmt, body, fmt))
+    if not success then
+        warn("[Loader] teleport queue failed:", reason)
+    end
+end
+]==]
+
+local src = string.format(fmt, body, fmt)
+local fn, err = loadstring(src)
+if fn then
+    fn()
+else
+    warn("[Loader] bootstrap compile error:", err)
 end
 ```
-
