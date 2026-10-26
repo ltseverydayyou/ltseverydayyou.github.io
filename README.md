@@ -257,7 +257,6 @@ local publicFields = {
 Put this in autoexec if you want `stuffs.luau` and `game_checker.luau` to load automatically:
 
 ```luau
--- ltseverydayyou's autoexec shit lol
 local queueOnTeleport = true
 
 local urls = {
@@ -273,42 +272,52 @@ local function run(url: string)
 	end
 
 	loaded[url] = true
+	local lastErr
 
-	task.spawn(function()
-		local okSrc, src = pcall(game.HttpGet, game, url)
+	for i = 1, 6 do
+		local ok, src = pcall(game.HttpGet, game, url)
 
-		if not okSrc or type(src) ~= "string" or #src == 0 then
-			warn("[Loader] failed:", url)
-			loaded[url] = nil
+		if ok and type(src) == "string" and #src > 0 then
+			local fn, err = loadstring(src)
+
+			if type(fn) ~= "function" then
+				warn("[Loader] compile error:", url, err)
+				loaded[url] = nil
+				return
+			end
+
+			task.spawn(function()
+				local good, res = xpcall(fn, function(e)
+					return debug.traceback(tostring(e), 2)
+				end)
+
+				if not good then
+					warn("[Loader] runtime error:", url, res)
+					loaded[url] = nil
+				end
+			end)
+
 			return
 		end
 
-		local fn, err = loadstring(src)
+		lastErr = ok and ("invalid response: " .. type(src)) or tostring(src)
+		warn(("[Loader] fetch attempt %d/6 failed: %s | %s"):format(i, url, lastErr))
 
-		if type(fn) ~= "function" then
-			warn("[Loader] compile error:", url, err)
-			loaded[url] = nil
-			return
+		if i < 6 then
+			task.wait(math.min(0.75 * 2 ^ (i - 1), 8))
 		end
+	end
 
-		local ok, res = xpcall(fn, function(e)
-			return debug.traceback(tostring(e), 2)
-		end)
-
-		if not ok then
-			warn("[Loader] runtime error:", url, res)
-			loaded[url] = nil
-		end
-	end)
+	warn("[Loader] exhausted retries:", url, lastErr)
+	loaded[url] = nil
 end
 
-if not game:IsLoaded() then
-	game.Loaded:Wait()
-end
-
-for _, url in urls do
-	run(url)
-end
+task.spawn(function()
+	for _, url in urls do
+		run(url)
+		task.wait(0.25)
+	end
+end)
 
 if queueOnTeleport then
 	local queue =
@@ -323,30 +332,65 @@ if queueOnTeleport then
 			queuedUrls[i] = string.format("%q", url)
 		end
 
-		queue(([[
+		queue(([[ 
 local urls = {
 	%s
 }
 
-if not game:IsLoaded() then
-	game.Loaded:Wait()
-end
+local loaded: { [string]: boolean } = {}
 
-for _, url in urls do
-	task.spawn(function()
-		local okSrc, src = pcall(game.HttpGet, game, url)
+local function run(url: string)
+	if loaded[url] then
+		return
+	end
 
-		if not okSrc or type(src) ~= "string" or #src == 0 then
+	loaded[url] = true
+	local lastErr
+
+	for i = 1, 6 do
+		local ok, src = pcall(game.HttpGet, game, url)
+
+		if ok and type(src) == "string" and #src > 0 then
+			local fn, err = loadstring(src)
+
+			if type(fn) ~= "function" then
+				warn("[Loader] compile error:", url, err)
+				loaded[url] = nil
+				return
+			end
+
+			task.spawn(function()
+				local good, res = xpcall(fn, function(e)
+					return debug.traceback(tostring(e), 2)
+				end)
+
+				if not good then
+					warn("[Loader] runtime error:", url, res)
+					loaded[url] = nil
+				end
+			end)
+
 			return
 		end
 
-		local fn = loadstring(src)
+		lastErr = ok and ("invalid response: " .. type(src)) or tostring(src)
+		warn(("[Loader] fetch attempt %d/6 failed: %s | %s"):format(i, url, lastErr))
 
-		if type(fn) == "function" then
-			pcall(fn)
+		if i < 6 then
+			task.wait(math.min(0.75 * 2 ^ (i - 1), 8))
 		end
-	end)
+	end
+
+	warn("[Loader] exhausted retries:", url, lastErr)
+	loaded[url] = nil
 end
+
+task.spawn(function()
+	for _, url in urls do
+		run(url)
+		task.wait(0.25)
+	end
+end)
 ]]):format("\t" .. table.concat(queuedUrls, ",\n\t")))
 	end
 end
