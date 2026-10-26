@@ -34,6 +34,7 @@ public final class MainActivity extends Activity {
     private static final String DARK_ALIAS = "ltseverydayyou.dungeon.DarkIcon";
     private static final String LIGHT_ALIAS = "ltseverydayyou.dungeon.LightIcon";
     private WebView webView;
+    private android.window.OnBackInvokedCallback backCallback;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
@@ -85,6 +86,11 @@ public final class MainActivity extends Activity {
             webView.restoreState(savedInstanceState);
         }
 
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            backCallback = this::handleBack;
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, backCallback);
+        }
         checkForAppUpdate();
     }
 
@@ -294,14 +300,22 @@ public final class MainActivity extends Activity {
         super.onSaveInstanceState(outState);
     }
 
+    private void handleBack() {
+        if (webView != null && webView.canGoBack()) webView.goBack();
+        else finish();
+    }
+
+    @SuppressLint("GestureBackNavigation")
     @Override
     public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) webView.goBack();
-        else super.onBackPressed();
+        handleBack();
     }
 
     @Override
     protected void onDestroy() {
+        if (android.os.Build.VERSION.SDK_INT >= 33 && backCallback != null) {
+            getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(backCallback);
+        }
         if (webView != null) {
             webView.stopLoading();
             webView.removeJavascriptInterface("HubApp");
