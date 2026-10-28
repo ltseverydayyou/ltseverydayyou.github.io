@@ -9,6 +9,8 @@ import time
 import uuid
 
 PROJECTS = {
+    "ltseverydayyou": (87649413, ["public/"]),
+    "rdd": (87649403, ["src/", "api/"]),
     "ltseverydayyou.gitlab.io": (87649078, ["index.html", "site.css", "site-motion.js", ".nojekyll", "ServiceResolver.luau", "UIprotector.luau", "game_checker.luau", "stuffs.luau", ".well-known/", "images/", "SFX/", "scripts/", "tools/"]),
     "NA-docs": (87649400, ["index.html", ".nojekyll"]),
     "Nameless-Admin": (87648986, None),
@@ -23,6 +25,8 @@ PROJECTS = {
     "blockads-android": (87649496, ["fastlane/metadata/android/en-US/images/"]),
     "Vyperia-Engine": (87649444, ["gitVersion.txt"]),
 }
+
+PUBLISH_PREFIXES = {"ltseverydayyou": "public/", "rdd": "src/"}
 
 
 def api(endpoint, method="GET", body=None):
@@ -70,10 +74,11 @@ def prepare(root, work, names):
             src = repo / rel
             if src.is_symlink() or not src.is_file():
                 continue
-            target = dest / rel
+            publish_rel = rel.removeprefix(PUBLISH_PREFIXES.get(name, ""))
+            target = dest / publish_rel
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(src, target)
-            paths.append({"path": rel, "bytes": src.stat().st_size, "sha256": hashlib.sha256(src.read_bytes()).hexdigest()})
+            paths.append({"path": publish_rel, "bytes": src.stat().st_size, "sha256": hashlib.sha256(src.read_bytes()).hexdigest()})
         if not paths:
             raise RuntimeError("No Pages files selected for " + name)
         if not (dest / "index.html").exists():
