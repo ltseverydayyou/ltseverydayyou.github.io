@@ -14,6 +14,18 @@ const projects = {
         tags: /^(?:dungeon-windows-v|dungeon-)(\d+\.\d+(?:\.\d+)?)$/,
         files: { windows: /^ltseverydayyou-Hub-Windows\.exe$/, android: /^ltseverydayyou-Hub\.apk$/ },
     },
+    phone: {
+        id: 87851186,
+        project: "https://gitlab.com/ltseverydayyou/phone-cloner",
+        tags: /^v(\d+\.\d+\.\d+)$/i,
+        files: { android: /^VyperiaPhoneCloner-v\d+\.\d+\.\d+\.apk$/ },
+    },
+    app: {
+        id: 88041049,
+        project: "https://gitlab.com/ltseverydayyou/app-cloner",
+        tags: /^v(\d+\.\d+\.\d+)$/i,
+        files: { android: /^VyperiaAppCloner-v\d+\.\d+\.\d+\.apk$/ },
+    },
 };
 
 function compare(left, right) {
