@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-29T19:08:32.998Z",
+  "fetchedAt": "2026-10-29T22:50:07.676Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -33864,6 +33864,20 @@
             }
           ],
           "count": 118
+        }
+      },
+      "WEAO97bjy744": {
+        "title": "Lucid",
+        "trackerId": "WEAO97bjy744",
+        "_id": "6ae3b3eb42f3bd8b198f1484",
+        "version": "1.0.3",
+        "updatedDate": "10/25/2026 at 11:46 PM UTC",
+        "changelogs": {
+          "trackerId": "WEAO97bjy744",
+          "name": "lucid",
+          "displayName": "Lucid",
+          "changelogs": [],
+          "count": 0
         }
       }
     }

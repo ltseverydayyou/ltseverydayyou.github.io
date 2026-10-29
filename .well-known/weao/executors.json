@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-29T19:08:32.998Z",
+  "fetchedAt": "2026-10-29T22:50:07.676Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -913,7 +913,7 @@
     },
     {
       "_id": "69cace8670a25244103ea819",
-      "title": "Cosmic",
+      "title": "Lynx",
       "version": "1.733",
       "updatedDate": "08/08/2026 at 9:41 PM UTC",
       "uncStatus": true,
@@ -921,7 +921,7 @@
       "detected": true,
       "rbxversion": "version-d584fb6c717a43d9",
       "updateStatus": false,
-      "discordlink": "",
+      "discordlink": "https://discord.gg/getlynx",
       "beta": false,
       "platform": "Windows",
       "extype": "wexecutor",
@@ -960,7 +960,7 @@
       },
       "hasIssues": false,
       "raknet": false,
-      "websitelink": "https://cosmic.best"
+      "websitelink": "https://getlynx.gg"
     },
     {
       "_id": "69f25c438d1db84cb50c8cfe",
@@ -1206,6 +1206,43 @@
         ]
       },
       "purchaselink": "http://wyv.gg/product/madius/ref/weao/"
+    },
+    {
+      "_id": "6ae3b3eb42f3bd8b198f1484",
+      "title": "Lucid",
+      "version": "1.0.3",
+      "updatedDate": "10/25/2026 at 11:46 PM UTC",
+      "uncStatus": true,
+      "free": false,
+      "cost": "$5.99 Weekly",
+      "detected": true,
+      "rbxversion": "version-9ac8595712b447a7",
+      "updateStatus": false,
+      "websitelink": "https://getlucid.gg/",
+      "discordlink": "https://discord.gg/Jup2CS3nE8",
+      "purchaselink": "https://getlucid.gg/resellers",
+      "platform": "Windows",
+      "extype": "wexecutor",
+      "roleId": "1565152522140778506",
+      "index": 5,
+      "decompiler": true,
+      "multiInject": true,
+      "suncPercentage": 96,
+      "uncPercentage": 98,
+      "__v": 1,
+      "recommendedReason": {
+        "features": []
+      },
+      "beta": false,
+      "clientmods": true,
+      "trackerId": "WEAO97bjy744",
+      "hidden": false,
+      "sunc": {
+        "suncScrap": "oAtqUunWdFpMAjG3",
+        "suncKey": "2OI4rjOpKqi0HyO8bkuOxMdZcRNiBARJ"
+      },
+      "hasIssues": false,
+      "raknet": true
     }
   ]
 }
