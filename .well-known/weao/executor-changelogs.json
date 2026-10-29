@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-29T15:27:20.465Z",
+  "fetchedAt": "2026-10-29T19:08:32.998Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -9,8 +9,8 @@
         "title": "Potassium",
         "trackerId": "WEAO00393718",
         "_id": "67d6005efa8c791236079278",
-        "version": "2.5.6",
-        "updatedDate": "10/24/2026 at 11:00 PM UTC",
+        "version": "2.6.0",
+        "updatedDate": "10/29/2026 at 7:07 PM UTC",
         "changelogs": {
           "trackerId": "WEAO00393718",
           "name": "potassium",
@@ -31781,7 +31781,7 @@
         "trackerId": "WEAO76ngr5y7",
         "_id": "6a0ea99cfd26ad90bea624eb",
         "version": "1.0.9",
-        "updatedDate": "10/20/2026 at 8:43 PM UTC",
+        "updatedDate": "10/27/2026 at 9:12 PM UTC",
         "changelogs": {
           "trackerId": "WEAO76ngr5y7",
           "name": "lumen",
@@ -31795,7 +31795,7 @@
         "trackerId": "WEAO4a1f93j6",
         "_id": "6a5095abbb457d55d62f8061",
         "version": "2.7.10",
-        "updatedDate": "10/21/2026 at 8:43 PM UTC",
+        "updatedDate": "10/27/2026 at 6:30 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1f93j6",
           "name": "real",
@@ -32352,17 +32352,25 @@
               "date": "2026-10-21T20:43:39.598Z",
               "supportedRobloxVersion": "version-9ac8595712b447a7",
               "updated": true
+            },
+            {
+              "version": "2.7.10",
+              "changelog": "* Updated for version-9ac8595712b447a7\r\nbig things soon trust",
+              "timestamp": 1793125833979,
+              "date": "2026-10-27T18:30:33.979Z",
+              "supportedRobloxVersion": "version-9ac8595712b447a7",
+              "updated": false
             }
           ],
-          "count": 69
+          "count": 70
         }
       },
       "WEAO4ef9k768": {
         "title": "Axis",
         "trackerId": "WEAO4ef9k768",
         "_id": "6a8fee3adb361db6523cd934",
-        "version": "0.5.0-b7894bb823d71f6a",
-        "updatedDate": "10/21/2026 at 7:56 AM UTC",
+        "version": "0.5.2-a7f47393ba2ef272",
+        "updatedDate": "10/28/2026 at 9:32 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4ef9k768",
           "name": "axis",
@@ -32543,9 +32551,33 @@
               "date": "2026-10-21T07:56:10.771Z",
               "supportedRobloxVersion": "version-9ac8595712b447a7",
               "updated": true
+            },
+            {
+              "version": "0.5.0-b7894bb8ba2ef272",
+              "changelog": "Updated to version-5a21b87bbc2641cf",
+              "timestamp": 1793116896476,
+              "date": "2026-10-27T16:01:36.476Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
+            },
+            {
+              "version": "0.5.1-e411b4b2ba2ef272",
+              "changelog": "Axis Update\n\n- Fixed Issue\n- Introducing our new wallcheck and geometry system, Using Visible Only is no longer an issue anymore and it will be nice.\n\nThe upcoming friday will be a very dense update, if you want any custom game supported that axis does not already support, create a ticket in the server, Same goes for any feature request or any bugs that must be fixed.\n",
+              "timestamp": 1793136036533,
+              "date": "2026-10-27T21:20:36.533Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
+            },
+            {
+              "version": "0.5.2-a7f47393ba2ef272",
+              "changelog": "[ Hypershot ]\n * Added Full Support\n * Teamcheck support\n * Silentaim Support\n * Full NPC Support",
+              "timestamp": 1793223121757,
+              "date": "2026-10-28T21:32:01.757Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
             }
           ],
-          "count": 22
+          "count": 25
         }
       },
       "WEAO28fj47ht": {
