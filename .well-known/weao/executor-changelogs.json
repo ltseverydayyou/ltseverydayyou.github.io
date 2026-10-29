@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-28T13:31:22.091Z",
+  "fetchedAt": "2026-10-29T11:01:12.247Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -1756,8 +1756,8 @@
         "title": "SirHurt",
         "trackerId": "WEAO5caeb4a7",
         "_id": "67c8a2cb376f9e598b466705",
-        "version": "V5.477",
-        "updatedDate": "10/23/2026 at 2:11 AM UTC",
+        "version": "V5.478",
+        "updatedDate": "10/27/2026 at 4:01 PM UTC",
         "changelogs": {
           "trackerId": "WEAO5caeb4a7",
           "name": "sirhurt",
@@ -2433,8 +2433,8 @@
         "title": "Volt",
         "trackerId": "WEAO0fc0936f",
         "_id": "67576d22d9181811c292bb79",
-        "version": "1.3.19.2",
-        "updatedDate": "10/21/2026 at 6:04 PM UTC",
+        "version": "1.3.20.1",
+        "updatedDate": "10/28/2026 at 6:04 AM UTC",
         "changelogs": {
           "trackerId": "WEAO0fc0936f",
           "name": "awpgg",
@@ -32607,8 +32607,8 @@
         "title": "Madius",
         "trackerId": "WEAO957nhh9s",
         "_id": "6aa12a9285a6e208beacc14b",
-        "version": "1.11.6-beta",
-        "updatedDate": "10/19/2026 at 10:59 PM UTC",
+        "version": "1.11.8-beta",
+        "updatedDate": "10/29/2026 at 12:18 AM UTC",
         "changelogs": {
           "trackerId": "WEAO957nhh9s",
           "name": "rbxcli",
@@ -33541,9 +33541,25 @@
               "date": "2026-10-19T22:59:36.525Z",
               "supportedRobloxVersion": "version-11f155f3450f4c8e",
               "updated": true
+            },
+            {
+              "version": "1.11.7-beta",
+              "changelog": "Roblox broke a ton of shit, had to take some time fixing it...\n\n- Updated to latest version.\n- Fixed Tags and Attributes.\n- Fixed laggy visuals due to some changes the engine.\n- Improved decompilation times.",
+              "timestamp": 1792706321670,
+              "date": "2026-10-22T21:58:41.670Z",
+              "supportedRobloxVersion": "version-9ac8595712b447a7",
+              "updated": true
+            },
+            {
+              "version": "1.11.8-beta",
+              "changelog": "Roblox breaking things 2.0\n\n- Update to latest.\n- Fix crashes.",
+              "timestamp": 1793233102439,
+              "date": "2026-10-29T00:18:22.439Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
             }
           ],
-          "count": 116
+          "count": 118
         }
       }
     }
