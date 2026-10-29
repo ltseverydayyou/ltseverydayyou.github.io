@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-29T13:08:31.398Z",
+  "fetchedAt": "2026-10-29T15:27:20.465Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -30299,7 +30299,7 @@
         "trackerId": "WEAO4ef92j18",
         "_id": "6907cafc4b9bde193883d902",
         "version": "v2",
-        "updatedDate": "10/21/2026 at 12:59 AM UTC",
+        "updatedDate": "10/28/2026 at 1:05 AM UTC",
         "changelogs": {
           "trackerId": "WEAO4ef92j18",
           "name": "severe",
@@ -30312,8 +30312,8 @@
         "title": "MacSploit",
         "trackerId": "WEAO10179289",
         "_id": "692794d789eb1e034ad699c3",
-        "version": "742.2",
-        "updatedDate": "10/13/2026 at 12:26 AM UTC",
+        "version": "744.4",
+        "updatedDate": "10/28/2026 at 11:23 AM UTC",
         "changelogs": {
           "trackerId": "WEAO10179289",
           "name": "macsploit",
@@ -30678,9 +30678,41 @@
               "date": "2026-10-13T00:26:08.560Z",
               "supportedRobloxVersion": "version-f9247f9560044102",
               "updated": true
+            },
+            {
+              "version": "744.1",
+              "changelog": "- added setstackhidden\n- updated macsploit\n- new decompiler\n- http fixes\n- new features",
+              "timestamp": 1792820304980,
+              "date": "2026-10-24T05:38:24.980Z",
+              "supportedRobloxVersion": "version-546c6da637854de3",
+              "updated": true
+            },
+            {
+              "version": "744.2",
+              "changelog": "- decompiler updates\n- fixed cobalt spy\n- fixed saveinstance",
+              "timestamp": 1792989092981,
+              "date": "2026-10-26T04:31:32.981Z",
+              "supportedRobloxVersion": "version-546c6da637854de3",
+              "updated": true
+            },
+            {
+              "version": "744.3",
+              "changelog": "- fixed repeating errors on close due to robloxmenubar",
+              "timestamp": 1793056478322,
+              "date": "2026-10-26T23:14:38.322Z",
+              "supportedRobloxVersion": "version-546c6da637854de3",
+              "updated": true
+            },
+            {
+              "version": "744.4",
+              "changelog": "- bypassed detection vectors",
+              "timestamp": 1793186623590,
+              "date": "2026-10-28T11:23:43.590Z",
+              "supportedRobloxVersion": "version-546c6da637854de3",
+              "updated": false
             }
           ],
-          "count": 45
+          "count": 49
         }
       },
       "WEAO8c4f2b91": {
@@ -30701,8 +30733,8 @@
         "title": "Opiumware",
         "trackerId": "WEAO442fb725",
         "_id": "69a4acadfa8a3af13c8930a9",
-        "version": "v2.5.7",
-        "updatedDate": "10/21/2026 at 9:40 PM UTC",
+        "version": "v2.5.8-hotfix1",
+        "updatedDate": "10/25/2026 at 7:53 PM UTC",
         "changelogs": {
           "trackerId": "WEAO442fb725",
           "name": "opiumware",
@@ -30931,9 +30963,25 @@
               "date": "2026-10-21T21:40:29.842Z",
               "supportedRobloxVersion": "version-212bac6bdccd4673",
               "updated": false
+            },
+            {
+              "version": "v2.5.8",
+              "changelog": "improvements to firesignal\nfixed a bug where NAMECALL, GETTABLEKS and SETTABLEKS opcodes were not encoded correctly\nothers",
+              "timestamp": 1792914111866,
+              "date": "2026-10-25T07:41:51.866Z",
+              "supportedRobloxVersion": "version-212bac6bdccd4673",
+              "updated": false
+            },
+            {
+              "version": "v2.5.8-hotfix1",
+              "changelog": "improvements to firesignal\nfixed a bug where NAMECALL, GETTABLEKS and SETTABLEKS opcodes were not encoded correctly\nothers",
+              "timestamp": 1792957990595,
+              "date": "2026-10-25T19:53:10.595Z",
+              "supportedRobloxVersion": "version-212bac6bdccd4673",
+              "updated": false
             }
           ],
-          "count": 28
+          "count": 30
         }
       },
       "WEAOmhg67xtg": {
@@ -31091,8 +31139,8 @@
         "title": "Madium",
         "trackerId": "WEAO4a1j38nv",
         "_id": "69f25c438d1db84cb50c8cfe",
-        "version": "2.6.3",
-        "updatedDate": "10/21/2026 at 11:23 AM UTC",
+        "version": "2.7.8",
+        "updatedDate": "10/29/2026 at 11:05 AM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1j38nv",
           "name": "madium",
@@ -31603,9 +31651,129 @@
               "date": "2026-10-21T11:23:20.830Z",
               "supportedRobloxVersion": "version-9ac8595712b447a7",
               "updated": true
+            },
+            {
+              "version": "2.6.4",
+              "changelog": "UI UPDATE :\n- Madium’s Script Hub now shows scripts for the game you’re playing. Join a game in Roblox and open the Script Hub. A new Your game section at the top of the sidebar shows the game’s name and icon, and the list fills with scripts made for it.",
+              "timestamp": 1792696689734,
+              "date": "2026-10-22T19:18:09.734Z",
+              "supportedRobloxVersion": "version-9ac8595712b447a7",
+              "updated": true
+            },
+            {
+              "version": "2.6.5",
+              "changelog": "- Fixed visuals not rendering when parented to `gethui()`\n- Fixed saveinstance omitting Enum and NumberRange properties.\n- Fixed ColorSequence serialization, including particle colors.\n- Fixed error handling for failed saves in saveinstance and saveplace.",
+              "timestamp": 1792761745292,
+              "date": "2026-10-23T13:22:25.292Z",
+              "supportedRobloxVersion": "version-9ac8595712b447a7",
+              "updated": true
+            },
+            {
+              "version": "2.6.6",
+              "changelog": "Boo! 🦇 🎃\nIn the lead up to next weeks spooky season, we've fixed a few bugs that have been lurking deep in the bowels of the runtime.\n\n* Updated Luau from 0.743 to 0.744.\n* Fixed `gethiddenproperty` and `gethiddenproperties` for `Vector3int16` and populated `OptionalCoordinateFrame` values.",
+              "timestamp": 1792850091710,
+              "date": "2026-10-24T13:54:51.710Z",
+              "supportedRobloxVersion": "version-9ac8595712b447a7",
+              "updated": true
+            },
+            {
+              "version": "2.6.7",
+              "changelog": "- Reenabled Fast Flags\n- Added Animated Weao Theme\n- Added a couple new UI animations\n- Added a new feature for multi instance to decide which console output you want to see for the specific account you have launched",
+              "timestamp": 1793033266772,
+              "date": "2026-10-26T16:47:46.772Z",
+              "supportedRobloxVersion": "version-9ac8595712b447a7",
+              "updated": true
+            },
+            {
+              "version": "2.6.8",
+              "changelog": "Boo! 🦇 🎃\n- Fixed / Patched the Haunt Detections",
+              "timestamp": 1793044707790,
+              "date": "2026-10-26T19:58:27.790Z",
+              "supportedRobloxVersion": "version-9ac8595712b447a7",
+              "updated": true
+            },
+            {
+              "version": "2.6.9",
+              "changelog": "- Fixed RakNet peer.\n- Fixed Cobalt incoming event spam.",
+              "timestamp": 1793051478139,
+              "date": "2026-10-26T21:51:18.139Z",
+              "supportedRobloxVersion": "version-9ac8595712b447a7",
+              "updated": true
+            },
+            {
+              "version": "2.7.0",
+              "changelog": "- Updated to version-5a21b87bbc2641cf",
+              "timestamp": 1793117344006,
+              "date": "2026-10-27T16:09:04.006Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
+            },
+            {
+              "version": "2.7.1",
+              "changelog": "- Fixed Drawing Alignment",
+              "timestamp": 1793121444526,
+              "date": "2026-10-27T17:17:24.526Z",
+              "supportedRobloxVersion": "version-9ac8595712b447a7",
+              "updated": false
+            },
+            {
+              "version": "2.7.2",
+              "changelog": "- Fixed Memory Leak on serverhop (No Longer spikes 1000MB Each Server Hop 💀😭💨🐀)\n- Fixed it randomly being unable to execute on serverhop\n- Undetected stability issues fixed",
+              "timestamp": 1793142699987,
+              "date": "2026-10-27T23:11:39.987Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
+            },
+            {
+              "version": "2.7.3",
+              "changelog": "- Refactored And Reworked The Haunt Detections ( UD )",
+              "timestamp": 1793145345757,
+              "date": "2026-10-27T23:55:45.757Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
+            },
+            {
+              "version": "2.7.4",
+              "changelog": "- Hotfix, fixed Madium not connecting to client",
+              "timestamp": 1793146900329,
+              "date": "2026-10-28T00:21:40.329Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
+            },
+            {
+              "version": "2.7.5",
+              "changelog": "- Added support for queuing multiple scripts per teleport, including multiple scripts in a single `queue_on_teleport` call.\n- Fixed queued scripts being lost during server hopping\n- Removed the 240 FPS limit. Use `setfpscap(0)` for unlimited fps. (Will fix the fps cap option on ui doing nothing)\n- Fixed `debug.setstack` and `debug.getstack` accessing incorrect frames in callback threads.\n- Reduced FPS drops caused by `debug.info` processing overhead. (RINGTA SCRIPT FIXED )",
+              "timestamp": 1793192977258,
+              "date": "2026-10-28T13:09:37.258Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
+            },
+            {
+              "version": "2.7.6",
+              "changelog": "- Improved bypasses for The Hollow Detections",
+              "timestamp": 1793219737889,
+              "date": "2026-10-28T20:35:37.889Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
+            },
+            {
+              "version": "2.7.7",
+              "changelog": "- Fixed getcallbackvalue returning nil",
+              "timestamp": 1793220757831,
+              "date": "2026-10-28T20:52:37.831Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
+            },
+            {
+              "version": "2.7.8",
+              "changelog": "* Fixed Cobalt incorrectly displaying game remote calls as Madium calls.\n* Fixed `isnetworkowner` returning incorrect ownership results.\n* Fixed `clonefunction` incorrectly marking original game functions as executor owned.",
+              "timestamp": 1793271937716,
+              "date": "2026-10-29T11:05:37.716Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
             }
           ],
-          "count": 63
+          "count": 78
         }
       },
       "WEAO76ngr5y7": {
