@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-29T11:01:12.247Z",
+  "fetchedAt": "2026-10-29T13:08:31.398Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -965,8 +965,8 @@
     {
       "_id": "69f25c438d1db84cb50c8cfe",
       "title": "Madium",
-      "version": "2.7.7",
-      "updatedDate": "10/28/2026 at 8:52 PM UTC",
+      "version": "2.7.8",
+      "updatedDate": "10/29/2026 at 11:05 AM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
@@ -1126,8 +1126,8 @@
     {
       "_id": "6a97a0b604f7721eb84803fd",
       "title": "Isaeva",
-      "version": "2.6.1",
-      "updatedDate": "10/28/2026 at 6:52 PM UTC",
+      "version": "2.6.2",
+      "updatedDate": "10/29/2026 at 12:24 PM UTC",
       "uncStatus": true,
       "free": false,
       "detected": true,

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-29T11:01:12.247Z",
+  "fetchedAt": "2026-10-29T13:08:31.398Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -2447,8 +2447,8 @@
         "title": "Velocity",
         "trackerId": "WEAO4a1e0747",
         "_id": "680eaddf8b44717c060fcf8d",
-        "version": "1.5.4",
-        "updatedDate": "10/16/2026 at 11:08 AM UTC",
+        "version": "1.5.6",
+        "updatedDate": "10/28/2026 at 10:56 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1e0747",
           "name": "velocity",
@@ -28293,17 +28293,33 @@
               "date": "2026-10-16T11:08:04.029Z",
               "supportedRobloxVersion": "version-11f155f3450f4c8e",
               "updated": true
+            },
+            {
+              "version": "1.5.5",
+              "changelog": "Updated for Roblox version-5a21b87bbc2641cf --------------- Velocity is now version 1.5.5 Close the UI and reopen to apply the update.",
+              "timestamp": 1793226571606,
+              "date": "2026-10-28T22:29:31.606Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
+            },
+            {
+              "version": "1.5.6",
+              "changelog": "The installer isn't updated yet use this build for now https://gofile.io/d/lbPhOSIr till thats fixed",
+              "timestamp": 1793228191874,
+              "date": "2026-10-28T22:56:31.874Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
             }
           ],
-          "count": 3230
+          "count": 3232
         }
       },
       "WEAO1af938a2": {
         "title": "Solara",
         "trackerId": "WEAO1af938a2",
         "_id": "66633ac4b29bacaa7a568fdc",
-        "version": "0.1.7c",
-        "updatedDate": "10/21/2026 at 7:31 AM UTC",
+        "version": "0.1.7d",
+        "updatedDate": "10/28/2026 at 4:08 PM UTC",
         "changelogs": {
           "trackerId": "WEAO1af938a2",
           "name": "solara",
@@ -29228,9 +29244,17 @@
               "date": "2026-10-14T01:16:01.262Z",
               "supportedRobloxVersion": "version-7a0c6d10fcb34a2c",
               "updated": true
+            },
+            {
+              "version": "0.1.7d",
+              "changelog": "[+] firetouchinterest fix",
+              "timestamp": 1792732722641,
+              "date": "2026-10-23T05:18:42.641Z",
+              "supportedRobloxVersion": "version-9ac8595712b447a7",
+              "updated": true
             }
           ],
-          "count": 115
+          "count": 116
         }
       },
       "WEAO6ee0e3b5": {
@@ -29273,8 +29297,8 @@
         "title": "Volcano",
         "trackerId": "WEAO57c866d0",
         "_id": "681baa53ab565e11d3feba0e",
-        "version": "v3.2.7",
-        "updatedDate": "10/19/2026 at 1:46 PM UTC",
+        "version": "v3.2.9.3",
+        "updatedDate": "10/29/2026 at 7:57 AM UTC",
         "changelogs": {
           "trackerId": "WEAO57c866d0",
           "name": "volcano",
@@ -29815,9 +29839,65 @@
               "date": "2026-10-19T13:46:18.036Z",
               "supportedRobloxVersion": "version-11f155f3450f4c8e",
               "updated": true
+            },
+            {
+              "version": "v3.2.7.1",
+              "changelog": "[>] Updated for version-9ac8595712b447a7",
+              "timestamp": 1792639183605,
+              "date": "2026-10-22T03:19:43.605Z",
+              "supportedRobloxVersion": "version-9ac8595712b447a7",
+              "updated": true
+            },
+            {
+              "version": "v3.2.7.2",
+              "changelog": "[>] New injection method (This should have improved stability)",
+              "timestamp": 1793027763839,
+              "date": "2026-10-26T15:16:03.839Z",
+              "supportedRobloxVersion": "version-9ac8595712b447a7",
+              "updated": true
+            },
+            {
+              "version": "v3.2.8.2",
+              "changelog": "[>] Updated for version-5a21b87bbc2641cf",
+              "timestamp": 1793116924632,
+              "date": "2026-10-27T16:02:04.632Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
+            },
+            {
+              "version": "v3.2.9",
+              "changelog": "[>] Bypasses the latest Engine Detection\n[>] Fixed script crashes in rare cases",
+              "timestamp": 1793156525154,
+              "date": "2026-10-28T03:02:05.154Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
+            },
+            {
+              "version": "v3.2.9.1",
+              "changelog": "[>] Bypasses the latest Engine Detection\n[>] Fixed script crashes in rare cases",
+              "timestamp": 1793159167699,
+              "date": "2026-10-28T03:46:07.699Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
+            },
+            {
+              "version": "v3.2.9.2",
+              "changelog": "[>] Fixed a game-breaking issue\n[>] Improved injection logic",
+              "timestamp": 1793181713102,
+              "date": "2026-10-28T10:01:53.102Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
+            },
+            {
+              "version": "v3.2.9.3",
+              "changelog": "[>] Fixed crashes in general hooking logic\n[>] Fixed replicatesignal and getcallbackvalue\n[>] Improved gethiddenproperty and sethiddenproperty",
+              "timestamp": 1793260634860,
+              "date": "2026-10-29T07:57:14.860Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
             }
           ],
-          "count": 67
+          "count": 74
         }
       },
       "WEAO719ba76e": {
@@ -29839,7 +29919,7 @@
         "trackerId": "WEAO30580ddb",
         "_id": "688c1b3ccc42af0ea95977e3",
         "version": "v2",
-        "updatedDate": "10/20/2026 at 8:16 PM UTC",
+        "updatedDate": "10/27/2026 at 4:02 PM UTC",
         "changelogs": {
           "trackerId": "WEAO30580ddb",
           "name": "serotonin",
@@ -32304,8 +32384,8 @@
         "title": "Isaeva",
         "trackerId": "WEAO28fj47ht",
         "_id": "6a97a0b604f7721eb84803fd",
-        "version": "2.5.0",
-        "updatedDate": "10/21/2026 at 12:18 AM UTC",
+        "version": "2.6.2",
+        "updatedDate": "10/29/2026 at 12:24 PM UTC",
         "changelogs": {
           "trackerId": "WEAO28fj47ht",
           "name": "isaeva",
@@ -32598,9 +32678,33 @@
               "date": "2026-10-21T00:18:10.183Z",
               "supportedRobloxVersion": "version-9ac8595712b447a7",
               "updated": true
+            },
+            {
+              "version": "2.6.0",
+              "changelog": "\u001b[2;32m[+]\u001b[0m Updated to version-5a21b87bbc2641cf\n\u001b[2;34m[*]\u001b[0m Improved many other stuff\n\u001b[2;34m[*]\u001b[0m Improved RAM-Limiter\n\u001b[2;34m[*]\u001b[0m Improved Headless-Mode\n\u001b[2;33m[!]\u001b[0m Fixed getfflag, setfflag, getfflags, getsenv\n\u001b[2;33m[!]\u001b[0m Fixed High CPU Usage after Attach\n\u001b[2;33m[!]\u001b[0m Fixed Detections\n\u001b[2;33m[!]\u001b[0m Fixed some UI Issues\n\u001b[2;31m[-]\u001b[0m Removed getfunctionbytecode",
+              "timestamp": 1793133005361,
+              "date": "2026-10-27T20:30:05.361Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
+            },
+            {
+              "version": "2.6.1",
+              "changelog": "\u001b[2;32m[+]\u001b[0m Added IsaevaSignal\n\u001b[2;32m[+]\u001b[0m Added Roblox User & Game Metadata Tracking\n\u001b[2;32m[+]\u001b[0m Added Download Progress to Update & Repair Toasts\n\u001b[2;32m[+]\u001b[0m Added Account Import\n\u001b[2;32m[+]\u001b[0m Added Recovery Resource Totals\n\u001b[2;34m[*]\u001b[0m Improved Signals\n\u001b[2;34m[*]\u001b[0m Improved getcallingscript\n\u001b[2;34m[*]\u001b[0m Improved Performance on all funcs\n\u001b[2;34m[*]\u001b[0m Improved cloneref & getnilinstances\n\u001b[2;34m[*]\u001b[0m Improved Headless Client Monitoring\n\u001b[2;34m[*]\u001b[0m Improved UI & Layout\n\u001b[2;33m[!]\u001b[0m Fixed Parser Error Limit\n\u001b[2;33m[!]\u001b[0m Fixed Console has duplicated lines\n\u001b[2;33m[!]\u001b[0m Fixed getfflag & setfflag prefixes",
+              "timestamp": 1793213541106,
+              "date": "2026-10-28T18:52:21.106Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
+            },
+            {
+              "version": "2.6.2",
+              "changelog": "\u001b[2;32m[+]\u001b[0m Added Arctic Current to Chams\n\u001b[2;32m[+]\u001b[0m Added Obsidian Bloom to Chams\n\u001b[2;32m[+]\u001b[0m Added adjustable opacity for Chams\n\u001b[2;33m[!]\u001b[0m Fixed AutoExec\n\u001b[2;33m[!]\u001b[0m Fixed RakNet\n\u001b[2;33m[!]\u001b[0m Fixed Console Spam",
+              "timestamp": 1793276646450,
+              "date": "2026-10-29T12:24:06.450Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
             }
           ],
-          "count": 36
+          "count": 39
         }
       },
       "WEAO957nhh9s": {
