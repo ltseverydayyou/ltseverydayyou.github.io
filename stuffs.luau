@@ -617,7 +617,6 @@ end
 safeCall(function()
 	if runService and starterGuiService then
 		enableCoreGui()
-
 		runService.RenderStepped:Connect(function()
 			safeCall(enableCoreGui)
 		end)
@@ -700,14 +699,11 @@ end);]]
 end);]]
 safeCall(function()
 	runRemote("https://ltseverydayyou.gitlab.io/uuuuuuu/DeltaCustomizationModule.luau")
-	--(loadstring(game:HttpGet("https://pastebin.com/raw/62ZF2Thh")))();
+	runRemote("https://ltseverydayyou.gitlab.io/uuuuuuu/ArceusCustomizationModule.luau")
 end)
 safeCall(function()
-	--getgenv().ActivateAprilMode = true;
 	--(loadstring(game:HttpGet("https://ltseverydayyou.gitlab.io/Nameless-Admin/Source.lua")))();
 	runRemote("https://ltseverydayyou.gitlab.io/Nameless-Admin/NA%20testing.lua")
-	--(loadstring(game:HttpGet("https://raw.githubusercontent.com/FilteringEnabled/FE/refs/heads/main/executor")))();
-	--(loadstring(game:HttpGet("https://ltseverydayyou.gitlab.io/Nameless-Admin/NAVerPicker.luau")))();
 end)
 safeCall(function()
 	local function setupCharacter(c)
@@ -752,11 +748,9 @@ safeCall(function()
 			safeCall(function()
 				local c = getChar()
 				local h = c and getHumanoid(c)
-
 				if h then
 					h:SetStateEnabled(Enum.HumanoidStateType.Jumping, true)
 				end
-
 			end)
 		end)
 	end
@@ -801,7 +795,7 @@ safeCall(function()
 		end
 	end)
 end)
-safeCall(function()
+--[[safeCall(function()
 	if (identifyexecutor()):lower() == "codex" then
 		local codex = gethui and (gethui()):FindFirstChild("Codex")
 		while gethui and not codex do
@@ -896,4 +890,4 @@ safeCall(function()
 		}
 		runRemote("https://ltseverydayyou.gitlab.io/uuuuuuu/CodexClickbait.lua")
 	end
-end)
+end)]]
