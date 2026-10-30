@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-29T22:50:07.676Z",
+  "fetchedAt": "2026-10-30T08:25:12.615Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -1211,13 +1211,13 @@
       "_id": "6ae3b3eb42f3bd8b198f1484",
       "title": "Lucid",
       "version": "1.0.3",
-      "updatedDate": "10/25/2026 at 11:46 PM UTC",
+      "updatedDate": "10/30/2026 at 12:36 AM UTC",
       "uncStatus": true,
       "free": false,
       "cost": "$5.99 Weekly",
       "detected": true,
-      "rbxversion": "version-9ac8595712b447a7",
-      "updateStatus": false,
+      "rbxversion": "version-5a21b87bbc2641cf",
+      "updateStatus": true,
       "websitelink": "https://getlucid.gg/",
       "discordlink": "https://discord.gg/Jup2CS3nE8",
       "purchaselink": "https://getlucid.gg/resellers",
