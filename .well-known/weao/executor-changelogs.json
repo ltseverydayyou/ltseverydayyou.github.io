@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-30T16:54:24.547Z",
+  "fetchedAt": "2026-10-30T17:50:18.059Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -31163,8 +31163,8 @@
         "title": "Madium",
         "trackerId": "WEAO4a1j38nv",
         "_id": "69f25c438d1db84cb50c8cfe",
-        "version": "2.7.9",
-        "updatedDate": "10/30/2026 at 12:34 PM UTC",
+        "version": "2.8.0",
+        "updatedDate": "10/30/2026 at 5:13 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1j38nv",
           "name": "madium",
@@ -31803,9 +31803,17 @@
               "date": "2026-10-30T12:34:11.104Z",
               "supportedRobloxVersion": "version-5a21b87bbc2641cf",
               "updated": true
+            },
+            {
+              "version": "2.8.0",
+              "changelog": "* Fixed reported amongus.hook feature detections in Fallen Survival.\n\n* Fixed amongus.hook startup and repeat-match issues.\n* Fixed most unnamed enhancement bugs",
+              "timestamp": 1793380391342,
+              "date": "2026-10-30T17:13:11.342Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
             }
           ],
-          "count": 79
+          "count": 80
         }
       },
       "WEAO76ngr5y7": {
@@ -33911,7 +33919,7 @@
         "trackerId": "WEAO97bjy744",
         "_id": "6ae3b3eb42f3bd8b198f1484",
         "version": "1.0.3",
-        "updatedDate": "10/25/2026 at 11:46 PM UTC",
+        "updatedDate": "10/30/2026 at 12:36 AM UTC",
         "changelogs": {
           "trackerId": "WEAO97bjy744",
           "name": "lucid",
