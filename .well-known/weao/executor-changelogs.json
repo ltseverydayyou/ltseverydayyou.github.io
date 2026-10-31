@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-31T00:09:25.773Z",
+  "fetchedAt": "2026-10-31T21:22:15.238Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -31768,8 +31768,8 @@
         "title": "Madium",
         "trackerId": "WEAO4a1j38nv",
         "_id": "69f25c438d1db84cb50c8cfe",
-        "version": "2.8.1",
-        "updatedDate": "10/30/2026 at 9:57 PM UTC",
+        "version": "2.8.2",
+        "updatedDate": "10/31/2026 at 1:26 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1j38nv",
           "name": "madium",
@@ -32424,9 +32424,17 @@
               "date": "2026-10-30T21:57:11.489Z",
               "supportedRobloxVersion": "version-5a21b87bbc2641cf",
               "updated": true
+            },
+            {
+              "version": "2.8.2",
+              "changelog": "* Fixed ESP and Drawing overlays remaining on Roblox’s home page after leaving a game.\n* Fixed Drawing alignment and sizing at Windows display scaling above 100%\n* Fixed Drawing image resources remaining in memory after a game session ends",
+              "timestamp": 1793453171966,
+              "date": "2026-10-31T13:26:11.966Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
             }
           ],
-          "count": 81
+          "count": 82
         }
       },
       "WEAO4ef9k768": {

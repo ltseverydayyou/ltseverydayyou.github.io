@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-31T09:14:53.719Z",
+  "fetchedAt": "2026-10-31T21:22:15.238Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -1043,8 +1043,8 @@
     {
       "_id": "69f25c438d1db84cb50c8cfe",
       "title": "Madium",
-      "version": "2.8.1",
-      "updatedDate": "10/30/2026 at 9:57 PM UTC",
+      "version": "2.8.2",
+      "updatedDate": "10/31/2026 at 1:26 PM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
