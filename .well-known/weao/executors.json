@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-30T21:55:16.290Z",
+  "fetchedAt": "2026-10-31T00:09:25.773Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -1043,8 +1043,8 @@
     {
       "_id": "69f25c438d1db84cb50c8cfe",
       "title": "Madium",
-      "version": "2.8.0",
-      "updatedDate": "10/30/2026 at 5:13 PM UTC",
+      "version": "2.8.1",
+      "updatedDate": "10/30/2026 at 9:57 PM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
@@ -1220,7 +1220,7 @@
       "updateStatus": true,
       "websitelink": "https://getlucid.gg/",
       "discordlink": "https://discord.gg/Jup2CS3nE8",
-      "purchaselink": "https://getlucid.gg/resellers",
+      "purchaselink": "http://bloxproducts.com/r/weao#Lucid",
       "platform": "Windows",
       "extype": "wexecutor",
       "roleId": "1565152522140778506",

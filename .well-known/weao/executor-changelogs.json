@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-30T21:55:16.290Z",
+  "fetchedAt": "2026-10-31T00:09:25.773Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -31768,8 +31768,8 @@
         "title": "Madium",
         "trackerId": "WEAO4a1j38nv",
         "_id": "69f25c438d1db84cb50c8cfe",
-        "version": "2.8.0",
-        "updatedDate": "10/30/2026 at 5:13 PM UTC",
+        "version": "2.8.1",
+        "updatedDate": "10/30/2026 at 9:57 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1j38nv",
           "name": "madium",
@@ -32416,9 +32416,17 @@
               "date": "2026-10-30T17:13:11.342Z",
               "supportedRobloxVersion": "version-5a21b87bbc2641cf",
               "updated": true
+            },
+            {
+              "version": "2.8.1",
+              "changelog": "- Updated Luau from 744 to 745",
+              "timestamp": 1793397431489,
+              "date": "2026-10-30T21:57:11.489Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
             }
           ],
-          "count": 80
+          "count": 81
         }
       },
       "WEAO4ef9k768": {
