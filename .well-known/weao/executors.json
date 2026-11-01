@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-01T00:09:11.508Z",
+  "fetchedAt": "2026-11-01T03:08:47.719Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -336,8 +336,8 @@
     {
       "_id": "66633ac4b29bacaa7a568fdc",
       "title": "Solara",
-      "version": "0.1.8a",
-      "updatedDate": "10/30/2026 at 2:46 PM UTC",
+      "version": "0.1.8b",
+      "updatedDate": "11/01/2026 at 2:11 AM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
@@ -735,13 +735,13 @@
     {
       "_id": "66a679cc5b36b46c9327b0a7",
       "title": "Synapse Z",
-      "version": "1.0.3.7",
-      "updatedDate": "10/07/2026 at 6:50 PM UTC",
+      "version": "1.0.3.8",
+      "updatedDate": "11/01/2026 at 2:47 AM UTC",
       "uncStatus": true,
       "free": false,
       "detected": true,
-      "rbxversion": "version-02c37bc51a384b8f",
-      "updateStatus": false,
+      "rbxversion": "version-5a21b87bbc2641cf",
+      "updateStatus": true,
       "websitelink": "https://z.synapse.do",
       "discordlink": "https://discord.gg/synz",
       "beta": false,

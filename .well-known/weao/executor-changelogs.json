@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-01T00:09:11.508Z",
+  "fetchedAt": "2026-11-01T03:08:47.719Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -1520,8 +1520,8 @@
         "title": "Solara",
         "trackerId": "WEAO1af938a2",
         "_id": "66633ac4b29bacaa7a568fdc",
-        "version": "0.1.8a",
-        "updatedDate": "10/30/2026 at 2:46 PM UTC",
+        "version": "0.1.8b",
+        "updatedDate": "11/01/2026 at 2:11 AM UTC",
         "changelogs": {
           "trackerId": "WEAO1af938a2",
           "name": "solara",
@@ -2470,9 +2470,17 @@
               "date": "2026-10-30T14:46:31.729Z",
               "supportedRobloxVersion": "version-5a21b87bbc2641cf",
               "updated": true
+            },
+            {
+              "version": "0.1.8b",
+              "changelog": "[+] another crash fix",
+              "timestamp": 1793499099316,
+              "date": "2026-11-01T02:11:39.316Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
             }
           ],
-          "count": 118
+          "count": 119
         }
       },
       "WEAO2c8e5827": {
@@ -29755,8 +29763,8 @@
         "title": "Synapse Z",
         "trackerId": "WEAO228206d0",
         "_id": "66a679cc5b36b46c9327b0a7",
-        "version": "1.0.3.7",
-        "updatedDate": "10/07/2026 at 6:50 PM UTC",
+        "version": "1.0.3.8",
+        "updatedDate": "11/01/2026 at 2:47 AM UTC",
         "changelogs": {
           "trackerId": "WEAO228206d0",
           "name": "synapsez",
@@ -29977,9 +29985,17 @@
               "date": "2026-10-07T18:50:36.830Z",
               "supportedRobloxVersion": "version-02c37bc51a384b8f",
               "updated": false
+            },
+            {
+              "version": "1.0.3.8",
+              "changelog": "+ ok",
+              "timestamp": 1793501260576,
+              "date": "2026-11-01T02:47:40.576Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
             }
           ],
-          "count": 27
+          "count": 28
         }
       },
       "WEAO8c4f2b91": {
