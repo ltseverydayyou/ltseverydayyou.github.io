@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-31T21:22:15.238Z",
+  "fetchedAt": "2026-11-01T00:09:11.508Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -515,8 +515,8 @@
         "title": "Opiumware",
         "trackerId": "WEAO442fb725",
         "_id": "69a4acadfa8a3af13c8930a9",
-        "version": "v2.5.8-hotfix1",
-        "updatedDate": "10/25/2026 at 7:53 PM UTC",
+        "version": "v2.5.9",
+        "updatedDate": "10/31/2026 at 3:40 AM UTC",
         "changelogs": {
           "trackerId": "WEAO442fb725",
           "name": "opiumware",
@@ -761,9 +761,17 @@
               "date": "2026-10-25T19:53:10.595Z",
               "supportedRobloxVersion": "version-212bac6bdccd4673",
               "updated": false
+            },
+            {
+              "version": "v2.5.9",
+              "changelog": "- updated to version-b09c93298b5d4cd1\n- 🎃",
+              "timestamp": 1793418006741,
+              "date": "2026-10-31T03:40:06.741Z",
+              "supportedRobloxVersion": "version-b09c93298b5d4cd1",
+              "updated": true
             }
           ],
-          "count": 30
+          "count": 31
         }
       },
       "WEAOmhg67xtg": {
@@ -32656,8 +32664,8 @@
         "title": "Isaeva",
         "trackerId": "WEAO28fj47ht",
         "_id": "6a97a0b604f7721eb84803fd",
-        "version": "2.6.3",
-        "updatedDate": "10/30/2026 at 4:30 PM UTC",
+        "version": "2.6.4",
+        "updatedDate": "10/31/2026 at 1:45 AM UTC",
         "changelogs": {
           "trackerId": "WEAO28fj47ht",
           "name": "isaeva",
@@ -32982,9 +32990,17 @@
               "date": "2026-10-30T16:30:42.628Z",
               "supportedRobloxVersion": "version-5a21b87bbc2641cf",
               "updated": true
+            },
+            {
+              "version": "2.6.4",
+              "changelog": "\u001b[2;32m[+]\u001b[0m Added Discord Sign-In\n\u001b[2;34m[*]\u001b[0m Improved User (Settings) Design\n\u001b[2;34m[*]\u001b[0m Improved Login Design\n\u001b[2;34m[*]\u001b[0m Improved Profile Loading (now loaded directly after Login)\n\u001b[2;33m[!]\u001b[0m Fixed some Issues on Interface\n\u001b[2;33m[!]\u001b[0m Fixed Dropdown Position and Animations\n\u001b[2;33m[!]\u001b[0m Fixed multiple issues with Closures",
+              "timestamp": 1793411143188,
+              "date": "2026-10-31T01:45:43.188Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
             }
           ],
-          "count": 40
+          "count": 41
         }
       },
       "WEAO957nhh9s": {

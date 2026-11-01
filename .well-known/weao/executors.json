@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-10-31T21:22:15.238Z",
+  "fetchedAt": "2026-11-01T00:09:11.508Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -242,7 +242,7 @@
       "free": false,
       "detected": true,
       "rbxversion": "version-d584fb6c717a43d9",
-      "updateStatus": false,
+      "updateStatus": true,
       "discordlink": "https://discord.gg/getlynx",
       "beta": false,
       "platform": "Windows",
