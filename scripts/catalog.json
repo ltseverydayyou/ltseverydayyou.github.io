@@ -430,6 +430,18 @@
       "status": "supported"
     },
     {
+      "id": "zombies-vs-plants",
+      "name": "Zombies vs. Plants - Mobile Support, Sun & Recharge",
+      "scriptUrl": "https://ltseverydayyou.gitlab.io/uuuuuuu/ZombiesVsPlants.luau",
+      "placeIds": [
+        "101836755911726"
+      ],
+      "universeIds": [
+        "10771317358"
+      ],
+      "status": "supported"
+    },
+    {
       "id": "zss-autofarm",
       "name": "ZSS Autofarm",
       "scriptUrl": "https://ltseverydayyou.gitlab.io/uuuuuuu/ZSS%20Autofarm.lua",
