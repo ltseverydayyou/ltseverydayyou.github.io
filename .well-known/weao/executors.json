@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-02T15:09:10.146Z",
+  "fetchedAt": "2026-11-02T16:08:16.558Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -736,8 +736,8 @@
     {
       "_id": "66a679cc5b36b46c9327b0a7",
       "title": "Synapse Z",
-      "version": "1.0.3.8",
-      "updatedDate": "11/01/2026 at 2:47 AM UTC",
+      "version": "1.0.3.9",
+      "updatedDate": "11/02/2026 at 3:59 PM UTC",
       "uncStatus": true,
       "free": false,
       "detected": true,
