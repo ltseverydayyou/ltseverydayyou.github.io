@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-03T04:08:43.851Z",
+  "fetchedAt": "2026-11-03T20:08:22.624Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -914,12 +914,12 @@
     {
       "_id": "69cace8670a25244103ea819",
       "title": "Lynx",
-      "version": "1.733",
-      "updatedDate": "08/08/2026 at 9:41 PM UTC",
+      "version": "0.745",
+      "updatedDate": "11/03/2026 at 8:02 PM UTC",
       "uncStatus": true,
       "free": false,
       "detected": true,
-      "rbxversion": "version-d584fb6c717a43d9",
+      "rbxversion": "version-5a21b87bbc2641cf",
       "updateStatus": true,
       "discordlink": "https://discord.gg/getlynx",
       "beta": false,
@@ -1272,7 +1272,7 @@
       "beta": false,
       "clientmods": true,
       "trackerId": "WEAO34bkf821",
-      "hidden": false,
+      "hidden": true,
       "sunc": {
         "suncScrap": "vEZlya3g8mzaklI3",
         "suncKey": "PVzSa8tHNKmB3uuenWM3FULa4I9qBRe4"
