@@ -13086,6 +13086,143 @@
     })();
 
     (() => {
+        const apiUrl = "https://api.github.com/repos/SPDMTiahh/Updates/releases?per_page=100";
+        const fallbackUrl = "https://spdmteam.com/v5";
+        const versionSelect = document.getElementById("arceus-v5-version");
+        const downloadLink = document.getElementById("arceus-v5-download");
+        const latestValue = document.getElementById("arceus-v5-latest");
+        const statusText = document.getElementById("arceus-v5-status");
+        const rank = document.getElementById("arceus-v5-rank");
+        const copyBtn = document.getElementById("arceus-v5-copy");
+        const emailEl = document.getElementById("arceus-v5-email");
+        const copyStatus = document.getElementById("arceus-v5-copy-status");
+
+        if (!versionSelect || !downloadLink || !latestValue || !statusText || !rank) return;
+
+        const setDownload = (release) => {
+            downloadLink.href = release.url;
+            downloadLink.textContent = "Download " + release.version + " ";
+            const arrow = document.createElement("span");
+            arrow.setAttribute("aria-hidden", "true");
+            arrow.textContent = "↓";
+            downloadLink.appendChild(arrow);
+        };
+
+        if (copyBtn && emailEl && copyStatus) {
+            copyBtn.addEventListener("click", async () => {
+                const email = emailEl.textContent.trim();
+                try {
+                    if (!navigator.clipboard?.writeText) throw new Error("Clipboard API unavailable");
+                    await navigator.clipboard.writeText(email);
+                    copyBtn.textContent = "Copied!";
+                    copyStatus.textContent = "Email copied to clipboard.";
+                } catch {
+                    const field = document.createElement("textarea");
+                    field.value = email;
+                    field.readOnly = true;
+                    field.style.position = "fixed";
+                    field.style.opacity = "0";
+                    document.body.appendChild(field);
+                    field.select();
+                    try {
+                        if (!document.execCommand("copy")) throw new Error("Copy failed");
+                        copyBtn.textContent = "Copied!";
+                        copyStatus.textContent = "Email copied to clipboard.";
+                    } catch {
+                        copyStatus.textContent = "Copy unavailable. Select and copy the email above.";
+                    } finally {
+                        field.remove();
+                    }
+                }
+            });
+        }
+
+        const loadV5Releases = async () => {
+            try {
+                const response = await fetch(apiUrl, {
+                    headers: { Accept: "application/vnd.github+json" }
+                });
+                if (!response.ok) throw new Error("GitHub API returned " + response.status);
+
+                const releases = await response.json();
+                if (!Array.isArray(releases)) throw new Error("Unexpected release response");
+
+                const matches = releases
+                    .filter((release) => !release.draft)
+                    .flatMap((release) => (release.assets || [])
+                        .filter((asset) => {
+                            const name = asset.name || "";
+                            return /\.apk$/i.test(name) &&
+                                /arceus/i.test(name) &&
+                                !/neo|vng/i.test(name) &&
+                                (/v5(?:[.\s_-]|$)/i.test(name) ||
+                                    /v5(?:[.\s_-]|$)/i.test(release.tag_name || "")) &&
+                                typeof asset.browser_download_url === "string";
+                        })
+                        .map((asset) => {
+                            const found = (asset.name || "").match(/v5[.\s_-]*(\d+(?:[.\s_-]\d+){1,3})/i);
+                            const version = found ?
+                                "V5 " + found[1].replace(/[.\s_-]+/g, ".") :
+                                "V5 · " + (release.tag_name || release.name || "Release");
+                            return {
+                                version,
+                                url: asset.browser_download_url,
+                                date: Date.parse(release.published_at || release.created_at || "") || 0
+                            };
+                        }))
+                    .sort((a, b) => b.date - a.date);
+
+                const seen = new Set();
+                const v5Releases = matches.filter((release) => {
+                    if (seen.has(release.url)) return false;
+                    seen.add(release.url);
+                    return true;
+                });
+
+                if (!v5Releases.length) throw new Error("No V5 APK assets in the release feed");
+
+                versionSelect.replaceChildren();
+                v5Releases.forEach((release, index) => {
+                    const option = document.createElement("option");
+                    option.value = release.url;
+                    option.dataset.version = release.version;
+                    option.textContent = release.version + (index === 0 ? " — latest available" : "");
+                    versionSelect.appendChild(option);
+                });
+
+                latestValue.textContent = v5Releases[0].version;
+                rank.textContent = "V5 · Paid";
+                statusText.textContent = v5Releases.length + " V5 APK release" +
+                    (v5Releases.length === 1 ? "" : "s") + " available";
+                versionSelect.disabled = false;
+                setDownload(v5Releases[0]);
+
+                versionSelect.addEventListener("change", () => {
+                    const selected = versionSelect.selectedOptions[0];
+                    if (selected) setDownload({
+                        version: selected.dataset.version,
+                        url: selected.value
+                    });
+                });
+            } catch (error) {
+                versionSelect.replaceChildren(new Option("Official V5 page", ""));
+                versionSelect.disabled = true;
+                downloadLink.href = fallbackUrl;
+                downloadLink.textContent = "Open official V5 page ";
+                const arrow = document.createElement("span");
+                arrow.setAttribute("aria-hidden", "true");
+                arrow.textContent = "↓";
+                downloadLink.appendChild(arrow);
+                latestValue.textContent = "See official site";
+                statusText.textContent = "No direct V5 APK found in the release feed. Check SPDM Team for availability.";
+                console.warn("Unable to load Arceus X V5 APK releases:", error);
+            }
+        };
+
+        loadV5Releases();
+    })();
+
+    (() => {
         const apiUrl = "https://api.github.com/repos/pass-with-high-score/blockads-android/releases?per_page=100";
         const fallbackUrl = "https://github.com/pass-with-high-score/blockads-android/releases";
         const versionSelect = document.getElementById("blockads-version");
