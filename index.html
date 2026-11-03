@@ -1096,6 +1096,67 @@
             line-height: 1.45;
         }
 
+        #pz .arceus-v5-login {
+            display: grid;
+            gap: 8px;
+            margin-top: 14px;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius-control);
+            background: rgba(255, 255, 255, 0.035);
+        }
+
+        #pz .arceus-v5-login p {
+            margin: 0;
+            color: var(--mu);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        #pz .arceus-v5-email {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        #pz .arceus-v5-email code {
+            color: var(--tx);
+            font-size: 13px;
+            overflow-wrap: anywhere;
+            user-select: all;
+        }
+
+        #pz .arceus-v5-email button {
+            padding: 8px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-control);
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--tx);
+            font: inherit;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        #pz .arceus-v5-email button:hover {
+            border-color: var(--ac);
+        }
+
+        #pz .arceus-v5-email button:focus-visible {
+            outline: 2px solid var(--ac);
+            outline-offset: 2px;
+        }
+
+        #pz .arceus-v5-copy-status {
+            color: var(--mu);
+            font-size: 11px;
+        }
+
+        #pz .arceus-v5-copy-status:empty {
+            display: none;
+        }
+
         select {
             background: rgba(255, 255, 255, 0.05);
             color: var(--tx);
