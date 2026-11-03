@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-03T18:08:00.580Z",
+  "fetchedAt": "2026-11-03T19:07:39.941Z",
   "data": {
     "current": {
       "Windows": "version-5a21b87bbc2641cf",
@@ -42,11 +42,11 @@
         "bootstrapperVersion": "0, 746, 0, 7461264",
         "timestamp": 1793715074
       },
-      "Mac": "version-hidden",
+      "Mac": "version-2fc79d515be6449d",
       "MacDate": "11/3/2026, 2:40:07 PM UTC",
       "MacResponse": {
         "version": "0.746.0.7461264",
-        "clientVersionUpload": "version-hidden",
+        "clientVersionUpload": "version-2fc79d515be6449d",
         "bootstrapperVersion": "0,746,0,7461264",
         "timestamp": 1793716807
       }
