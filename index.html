@@ -1096,6 +1096,41 @@
             line-height: 1.45;
         }
 
+        #pz .arceus-v5-login[hidden] {
+            display: none;
+        }
+
+        #pz .arceus-v5-reveal {
+            align-self: flex-end;
+            width: 26px;
+            height: 22px;
+            margin-top: -8px;
+            padding: 0;
+            border: 0;
+            border-radius: 5px;
+            background: transparent;
+            color: var(--mu);
+            opacity: 0.16;
+            font: inherit;
+            font-size: 15px;
+            letter-spacing: 1px;
+            line-height: 1;
+            cursor: pointer;
+            transition: opacity 0.2s ease, background 0.2s ease;
+        }
+
+        #pz .arceus-v5-reveal:hover,
+        #pz .arceus-v5-reveal[aria-expanded="true"] {
+            opacity: 0.65;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        #pz .arceus-v5-reveal:focus-visible {
+            opacity: 1;
+            outline: 2px solid var(--ac);
+            outline-offset: 2px;
+        }
+
         #pz .arceus-v5-login {
             display: grid;
             gap: 8px;
@@ -13010,15 +13045,15 @@
                             src="https://spdmteam.com/SPDM%20Team%20Logo.png"
                             alt="SPDM Team logo" />
                         <div>
-                            <span class="bootstrapper-card__type">Android executor · Free download</span>
+                            <span class="bootstrapper-card__type">Android executor · Paid</span>
                             <h4 class="bootstrapper-card__name">Arceus X V5</h4>
                         </div>
                     </div>
-                    <span class="bootstrapper-card__rank" id="arceus-v5-rank">Email login</span>
+                    <span class="bootstrapper-card__rank" id="arceus-v5-rank">Paid</span>
                 </div>
 
                 <p class="bootstrapper-card__description">
-                    V5 is free to download. When the app asks for an email to sign in, use the address below to log in for free.
+                    V5 is a paid edition. Download the APK from the available releases and sign in with your V5 account.
                 </p>
 
                 <dl class="bootstrapper-card__facts">
@@ -13034,14 +13069,14 @@
                     <small id="arceus-v5-status">Looking for V5 APKs in the release feed…</small>
                 </div>
 
-                <div class="arceus-v5-login">
+                <div class="arceus-v5-login" id="arceus-v5-login" hidden>
                     <p>After installing and opening V5, enter this address in the email login field:</p>
                     <div class="arceus-v5-email">
                         <code id="arceus-v5-email">arceusxhelp99@gmail.com</code>
                         <button type="button" id="arceus-v5-copy" aria-label="Copy V5 login email">Copy email</button>
                     </div>
                     <small id="arceus-v5-copy-status" role="status" aria-live="polite"></small>
-                    <p>Free email login method shared by <a href="https://discord.com/users/968869636512841778" target="_blank" rel="noopener noreferrer">Discord user 968869636512841778</a>.</p>
+
                 </div>
 
                 <div class="bootstrapper-card__links">
@@ -13050,6 +13085,9 @@
                         Open official V5 page <span aria-hidden="true">↓</span>
                     </a>
                 </div>
+                <button type="button" class="arceus-v5-reveal" id="arceus-v5-reveal"
+                    aria-label="More V5 details" aria-controls="arceus-v5-login" aria-expanded="false"
+                    title="More V5 details">...</button>
             </article>
             </div>
         </div>
@@ -13155,6 +13193,8 @@
         const latestValue = document.getElementById("arceus-v5-latest");
         const statusText = document.getElementById("arceus-v5-status");
         const rank = document.getElementById("arceus-v5-rank");
+        const revealBtn = document.getElementById("arceus-v5-reveal");
+        const loginEl = document.getElementById("arceus-v5-login");
         const copyBtn = document.getElementById("arceus-v5-copy");
         const emailEl = document.getElementById("arceus-v5-email");
         const copyStatus = document.getElementById("arceus-v5-copy-status");
@@ -13169,6 +13209,16 @@
             arrow.textContent = "↓";
             downloadLink.appendChild(arrow);
         };
+
+        if (revealBtn && loginEl) {
+            revealBtn.addEventListener("click", () => {
+                const show = loginEl.hidden;
+                loginEl.hidden = !show;
+                revealBtn.setAttribute("aria-expanded", String(show));
+                revealBtn.setAttribute("aria-label", show ? "Hide V5 details" : "More V5 details");
+                revealBtn.title = show ? "Hide V5 details" : "More V5 details";
+            });
+        }
 
         if (copyBtn && emailEl && copyStatus) {
             copyBtn.addEventListener("click", async () => {
@@ -13253,7 +13303,7 @@
                 });
 
                 latestValue.textContent = v5Releases[0].version;
-                rank.textContent = "Email login";
+                rank.textContent = "Paid";
                 statusText.textContent = v5Releases.length + " V5 APK release" +
                     (v5Releases.length === 1 ? "" : "s") + " available";
                 versionSelect.disabled = false;
