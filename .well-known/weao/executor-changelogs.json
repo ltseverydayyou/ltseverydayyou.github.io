@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-03T03:08:37.907Z",
+  "fetchedAt": "2026-11-03T04:08:43.851Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -30091,8 +30091,8 @@
         "title": "Synapse Z",
         "trackerId": "WEAO228206d0",
         "_id": "66a679cc5b36b46c9327b0a7",
-        "version": "1.0.3.8",
-        "updatedDate": "11/01/2026 at 2:47 AM UTC",
+        "version": "1.0.3.9",
+        "updatedDate": "11/02/2026 at 3:59 PM UTC",
         "changelogs": {
           "trackerId": "WEAO228206d0",
           "name": "synapsez",
@@ -30321,9 +30321,17 @@
               "date": "2026-11-01T02:47:40.576Z",
               "supportedRobloxVersion": "version-5a21b87bbc2641cf",
               "updated": true
+            },
+            {
+              "version": "1.0.3.9",
+              "changelog": "+ fix getcallbackvalue, raknet.send & internal crash\r\n+ fix cfiresignal",
+              "timestamp": 1793635182855,
+              "date": "2026-11-02T15:59:42.855Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
             }
           ],
-          "count": 28
+          "count": 29
         }
       },
       "WEAO4ef92j18": {
@@ -30773,8 +30781,8 @@
         "title": "Opiumware",
         "trackerId": "WEAO442fb725",
         "_id": "69a4acadfa8a3af13c8930a9",
-        "version": "v2.5.9",
-        "updatedDate": "10/31/2026 at 3:40 AM UTC",
+        "version": "v2.5.9-hotfix1",
+        "updatedDate": "11/03/2026 at 3:06 AM UTC",
         "changelogs": {
           "trackerId": "WEAO442fb725",
           "name": "opiumware",
@@ -31027,9 +31035,17 @@
               "date": "2026-10-31T03:40:06.741Z",
               "supportedRobloxVersion": "version-b09c93298b5d4cd1",
               "updated": true
+            },
+            {
+              "version": "v2.5.9-hotfix1",
+              "changelog": "- bug fix\n- redownload from the discord not the install button as the link is broken",
+              "timestamp": 1793675214423,
+              "date": "2026-11-03T03:06:54.423Z",
+              "supportedRobloxVersion": "version-b09c93298b5d4cd1",
+              "updated": true
             }
           ],
-          "count": 31
+          "count": 32
         }
       },
       "WEAOmhg67xtg": {
@@ -34016,13 +34032,19 @@
           "count": 0
         }
       },
-      "6ae948e0af01819b3a1c0b5c": {
+      "WEAO34bkf821": {
         "title": "Athena",
-        "trackerId": "",
+        "trackerId": "WEAO34bkf821",
         "_id": "6ae948e0af01819b3a1c0b5c",
-        "version": "1.0.3",
-        "updatedDate": "10/30/2026 at 12:36 AM UTC",
-        "changelogs": []
+        "version": "0.2.7",
+        "updatedDate": "10/29/2026 at 8:48 PM UTC",
+        "changelogs": {
+          "trackerId": "WEAO34bkf821",
+          "name": "athena",
+          "displayName": "Athena",
+          "changelogs": [],
+          "count": 0
+        }
       }
     }
   }

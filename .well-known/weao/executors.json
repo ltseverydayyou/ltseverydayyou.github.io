@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-03T03:08:37.907Z",
+  "fetchedAt": "2026-11-03T04:08:43.851Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -1248,8 +1248,8 @@
     {
       "_id": "6ae948e0af01819b3a1c0b5c",
       "title": "Athena",
-      "version": "1.0.3",
-      "updatedDate": "10/30/2026 at 12:36 AM UTC",
+      "version": "0.2.7",
+      "updatedDate": "10/29/2026 at 8:48 PM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
@@ -1271,7 +1271,7 @@
       },
       "beta": false,
       "clientmods": true,
-      "trackerId": "",
+      "trackerId": "WEAO34bkf821",
       "hidden": false,
       "sunc": {
         "suncScrap": "vEZlya3g8mzaklI3",
