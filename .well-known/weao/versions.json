@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-03T19:07:39.941Z",
+  "fetchedAt": "2026-11-04T17:09:22.474Z",
   "data": {
     "current": {
       "Windows": "version-5a21b87bbc2641cf",
@@ -11,13 +11,13 @@
         "timestamp": 1793116864,
         "type": "new"
       },
-      "Mac": "version-b09c93298b5d4cd1",
-      "MacDate": "10/27/2026, 4:00:15 PM UTC",
+      "Mac": "version-2fc79d515be6449d",
+      "MacDate": "11/4/2026, 5:00:16 PM UTC",
       "MacResponse": {
-        "version": "0.745.0.7451137",
-        "clientVersionUpload": "version-b09c93298b5d4cd1",
+        "version": "0.746.0.7461264",
+        "clientVersionUpload": "version-2fc79d515be6449d",
         "bootstrapperVersion": "",
-        "timestamp": 1793116815,
+        "timestamp": 1793811616,
         "type": "new"
       },
       "Android": "2.744.1081",
@@ -61,13 +61,13 @@
         "timestamp": 1792527326,
         "type": "new"
       },
-      "Mac": "version-546c6da637854de3",
-      "MacDate": "10/20/2026, 8:15:45 PM UTC",
+      "Mac": "version-b09c93298b5d4cd1",
+      "MacDate": "10/27/2026, 4:00:15 PM UTC",
       "MacResponse": {
-        "version": "0.744.0.7441080",
-        "clientVersionUpload": "version-546c6da637854de3",
+        "version": "0.745.0.7451137",
+        "clientVersionUpload": "version-b09c93298b5d4cd1",
         "bootstrapperVersion": "",
-        "timestamp": 1792527345,
+        "timestamp": 1793116815,
         "type": "new"
       }
     }
