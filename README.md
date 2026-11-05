@@ -254,156 +254,172 @@ local publicFields = {
 
 ## Autoexec
 
-The loader uses GitLab Pages first to avoid GitLab raw-file rate limits, with GitLab raw as a fallback. It retries empty or invalid responses, reports useful errors, and queues the same loader for future teleports without duplicating the fetch implementation.
+Copy this into your executor's autoexec folder. Comment out either filename under `files`. For `game_checker.luau` alone, comment out the `stuffs` line.
 
-Put this in autoexec:
+`queueTP` defaults to `false`. Set it to `true` to carry the selected files into the next place. Rerun the loader before teleporting to apply a new selection or turn queuing off. Each selected file starts once per place. Downloads try GitLab Pages first, then GitLab raw.
+
+If the old loader already queued both files, `clearteleportqueue()` clears those entries on supported executors. It clears the entire pending teleport queue. [Executor API reference](https://getlynx.gg/docs/api/misc#clearteleportqueue)
 
 ```luau
-local body = [==[
 local files = {
-    "stuffs.luau",
-    "game_checker.luau",
+    stuffs = "stuffs.luau",
+    checker = "game_checker.luau",
 }
+local queueTP = false
 
-local pages = "https://ltseverydayyou.gitlab.io/"
-local raw = "https://ltseverydayyou.gitlab.io/"
-local req = request or http_request or (type(syn) == "table" and syn.request)
-
-local function fetch(url)
-    local ok, res = pcall(game.HttpGet, game, url, true)
-
-    if ok and type(res) == "string" and #res > 0 and not res:match("^%s*<") then
-        return res
+local boot = [==[
+return function(files, queueTP, boot)
+    local state = shared.__lt_site_loader
+    if type(state) == "table" and state.conn then
+        state.conn:Disconnect()
+        state.conn = nil
+    end
+    if type(state) ~= "table" or state.game ~= game then
+        state = {game = game, started = {}}
+        shared.__lt_site_loader = state
     end
 
-    local err
-    if not ok then
-        err = tostring(res)
-    elseif type(res) ~= "string" then
-        err = "unexpected response type: " .. type(res)
-    elseif #res == 0 then
-        err = "empty response"
-    else
-        err = "HTML response"
+    local want = {}
+    for _, name in files do
+        want[name] = true
+    end
+    state.want = want
+    if not next(want) then
+        return
     end
 
-    if type(req) == "function" then
-        local success, reply = pcall(req, { Url = url, Method = "GET" })
+    local urls = {
+        "https://ltseverydayyou.gitlab.io/",
+        "https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/raw/main/",
+    }
+    local req = request or http_request or (type(syn) == "table" and syn.request)
 
-        if success and type(reply) == "table" then
-            local status = tonumber(reply.StatusCode or reply.Status)
-            local body = reply.Body or reply.body
+    local function valid(src)
+        return type(src) == "string" and src:find("%S") and not src:match("^%s*<")
+    end
 
-            if (not status or (status >= 200 and status < 300))
-                and type(body) == "string"
-                and #body > 0
-                and not body:match("^%s*<")
-            then
-                return body
-            end
-
-            err = "HTTP " .. tostring(status or "?")
-            if type(body) == "string" and #body == 0 then
-                err = err .. " (empty body)"
-            end
-        elseif not success then
-            err = tostring(reply)
+    local function fetch(url)
+        local ok, src = pcall(function()
+            return game:HttpGet(url, true)
+        end)
+        if ok and valid(src) then
+            return src
         end
-    end
 
-    return nil, tostring(err):sub(1, 180)
-end
-
-local function run(name)
-    local urls = { pages .. name, raw .. name }
-    local last
-
-    for attempt = 1, 3 do
-        for _, url in urls do
-            local src, err = fetch(url)
-
-            if src then
-                local fn, issue = loadstring(src)
-
-                if type(fn) == "function" then
-                    local good, why = xpcall(fn, function(msg)
-                        if type(debug) == "table" and type(debug.traceback) == "function" then
-                            return debug.traceback(tostring(msg), 2)
-                        end
-                        return tostring(msg)
-                    end)
-
-                    if not good then
-                        warn("[Loader] " .. name .. " runtime error:", why)
-                    end
-
-                    return
+        local err = ok and "empty or invalid response" or tostring(src)
+        if type(req) == "function" then
+            local good, res = pcall(req, {Url = url, Method = "GET"})
+            if good and type(res) == "table" then
+                local code = tonumber(res.StatusCode or res.Status)
+                local body = res.Body or res.body
+                if (not code or (code >= 200 and code < 300)) and valid(body) then
+                    return body
                 end
-
-                err = "compile error: " .. tostring(issue)
+                err = "HTTP " .. tostring(code or "?") .. " or invalid response"
+            elseif not good then
+                err = tostring(res)
             end
-
-            last = url .. " | " .. tostring(err):sub(1, 180)
         end
+        return nil, err
+    end
 
-        if attempt < 3 then
-            task.wait(1.5 * attempt)
+    local function run(name)
+        local last
+        for attempt = 1, 3 do
+            for _, base in urls do
+                if not state.want[name] then
+                    return false
+                end
+                local url = base .. name
+                local src, err = fetch(url)
+                if src and state.want[name] then
+                    local fn, why = loadstring(src, "@" .. name)
+                    if fn then
+                        local ok, issue = pcall(fn)
+                        if not ok then
+                            warn("[Loader] " .. name .. " runtime error:", issue)
+                        end
+                        return true
+                    end
+                    err = "compile error: " .. tostring(why)
+                end
+                last = url .. " | " .. tostring(err):sub(1, 180)
+            end
+            if attempt < 3 then
+                task.wait(1.5 * attempt)
+            end
+        end
+        if state.want[name] then
+            warn("[Loader] " .. name .. " could not load:", last)
+        end
+        return false
+    end
+
+    for _, name in files do
+        if not state.started[name] then
+            state.started[name] = true
+            task.spawn(function()
+                if not run(name) then
+                    state.started[name] = nil
+                end
+            end)
         end
     end
 
-    warn("[Loader] " .. name .. " could not load after 3 rounds: " .. tostring(last))
+    if not queueTP then
+        return
+    end
+    local queue = queue_on_teleport or queueonteleport or (type(syn) == "table" and syn.queue_on_teleport)
+    if type(queue) ~= "function" then
+        warn("[Loader] Queue on teleport is unavailable")
+        return
+    end
+
+    local names = {}
+    for _, name in files do
+        names[#names + 1] = string.format("%q", name)
+    end
+    local src = ("local boot = %q\nassert(loadstring(boot))()({%s}, true, boot)"):format(boot, table.concat(names, ", "))
+    local players = cloneref and cloneref(game:GetService("Players")) or game:GetService("Players")
+
+    local function arm()
+        local plr = players.LocalPlayer
+        if not plr or state.want ~= want then
+            return
+        end
+        if state.conn then
+            state.conn:Disconnect()
+        end
+        state.conn = plr.OnTeleport:Connect(function(phase)
+            if phase ~= Enum.TeleportState.InProgress or state.queued or state.want ~= want then
+                return
+            end
+            local ok, err = pcall(queue, src)
+            if ok then
+                state.queued = true
+            else
+                warn("[Loader] Teleport queue failed:", err)
+            end
+        end)
+    end
+
+    if players.LocalPlayer then
+        arm()
+    else
+        state.conn = players:GetPropertyChangedSignal("LocalPlayer"):Connect(arm)
+    end
 end
+]==]
 
 if type(loadstring) ~= "function" then
     warn("[Loader] loadstring is not available")
     return
 end
 
-for _, name in files do
-    task.spawn(run, name)
-end
-]==]
-
-local fmt = [==[
-local body = %q
-local fmt = %q
-
-local ok, host = pcall(function()
-    if type(getgenv) == "function" then
-        return getgenv()
-    end
-    return shared
-end)
-
-if ok and type(host) == "table" then
-    if host.__lt_site_autoexec == game then
-        return
-    end
-    host.__lt_site_autoexec = game
-end
-
-local fn, err = loadstring(body)
+local fn, err = loadstring(boot)
 if fn then
-    task.spawn(fn)
+    fn()({files.stuffs, files.checker}, queueTP, boot)
 else
-    warn("[Loader] bootstrap compile error:", err)
-end
-
-local queue = queue_on_teleport or queueonteleport or (type(syn) == "table" and syn.queue_on_teleport)
-
-if type(queue) == "function" then
-    local success, reason = pcall(queue, string.format(fmt, body, fmt))
-    if not success then
-        warn("[Loader] teleport queue failed:", reason)
-    end
-end
-]==]
-
-local src = string.format(fmt, body, fmt)
-local fn, err = loadstring(src)
-if fn then
-    fn()
-else
-    warn("[Loader] bootstrap compile error:", err)
+    warn("[Loader] Bootstrap compile error:", err)
 end
 ```
