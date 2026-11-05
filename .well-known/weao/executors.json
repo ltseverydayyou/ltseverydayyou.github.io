@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-04T16:09:47.363Z",
+  "fetchedAt": "2026-11-05T00:09:13.789Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -1272,7 +1272,7 @@
       "beta": false,
       "clientmods": true,
       "trackerId": "WEAO34bkf821",
-      "hidden": true,
+      "hidden": false,
       "sunc": {
         "suncScrap": "vEZlya3g8mzaklI3",
         "suncKey": "PVzSa8tHNKmB3uuenWM3FULa4I9qBRe4"
