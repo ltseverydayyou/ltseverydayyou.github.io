@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-03T21:07:43.328Z",
+  "fetchedAt": "2026-11-05T01:09:24.332Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -2447,8 +2447,8 @@
         "title": "Velocity",
         "trackerId": "WEAO4a1e0747",
         "_id": "680eaddf8b44717c060fcf8d",
-        "version": "1.5.6",
-        "updatedDate": "10/28/2026 at 10:56 PM UTC",
+        "version": "1.5.7",
+        "updatedDate": "11/04/2026 at 3:57 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1e0747",
           "name": "velocity",
@@ -28309,9 +28309,17 @@
               "date": "2026-10-28T22:56:31.874Z",
               "supportedRobloxVersion": "version-5a21b87bbc2641cf",
               "updated": true
+            },
+            {
+              "version": "1.5.7",
+              "changelog": "UD Again???\nFixed gethiddenproperty and sethiddenproperty crashing on SharedString type\nFixed Sunc crashing\nFixed decompiler\n---------------\nVelocity is now version 1.5.7\nClose the UI and reopen to apply the update.",
+              "timestamp": 1793807846148,
+              "date": "2026-11-04T15:57:26.148Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
             }
           ],
-          "count": 3232
+          "count": 3233
         }
       },
       "WEAO1af938a2": {
@@ -29321,8 +29329,8 @@
         "title": "Volcano",
         "trackerId": "WEAO57c866d0",
         "_id": "681baa53ab565e11d3feba0e",
-        "version": "v3.2.9.3",
-        "updatedDate": "10/29/2026 at 7:57 AM UTC",
+        "version": "v3.2.9.4",
+        "updatedDate": "11/04/2026 at 3:47 AM UTC",
         "changelogs": {
           "trackerId": "WEAO57c866d0",
           "name": "volcano",
@@ -29919,9 +29927,17 @@
               "date": "2026-10-29T07:57:14.860Z",
               "supportedRobloxVersion": "version-5a21b87bbc2641cf",
               "updated": true
+            },
+            {
+              "version": "v3.2.9.4",
+              "changelog": "[>] Updated auth system",
+              "timestamp": 1793764034151,
+              "date": "2026-11-04T03:47:14.151Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": true
             }
           ],
-          "count": 74
+          "count": 75
         }
       },
       "WEAO719ba76e": {
