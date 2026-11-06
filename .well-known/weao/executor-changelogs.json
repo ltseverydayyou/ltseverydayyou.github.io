@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-06T01:08:58.187Z",
+  "fetchedAt": "2026-11-06T02:08:27.042Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -786,8 +786,8 @@
         "title": "Lynx",
         "trackerId": "WEAOmhg67xtg",
         "_id": "69cace8670a25244103ea819",
-        "version": "0.745",
-        "updatedDate": "11/03/2026 at 8:02 PM UTC",
+        "version": "0.746",
+        "updatedDate": "11/06/2026 at 12:14 AM UTC",
         "changelogs": {
           "trackerId": "WEAOmhg67xtg",
           "name": "lynx",
@@ -808,17 +808,25 @@
               "date": "2026-11-03T20:02:07.184Z",
               "supportedRobloxVersion": "version-5a21b87bbc2641cf",
               "updated": true
+            },
+            {
+              "version": "0.746",
+              "changelog": "Module:\n```\nFixed crash on TP\nFixed decompile not taking a function bytecode string\nFixed null terminated strings bugging out in internal console\nFixed missing classes in insert object at explorer\nFixed actor threads not working at scripts page at internal menu\nFixed Auth issues\nAdded Decompiler&SaveInstance&Threads Viewer settings in internal ui\nAdded Drawing.new(\"Font\")\nRewrote raknet.send to stop being goyish\nOptimized DrawingImmediate\n(i did more but i forgot what i did bc i didn't use github until now sowi)\nUpdated for latest game version\n```\nUI:\n```\nAdded Account manager\nFixed Auth Issues\nRemoved Credentials.dat due to it being unsafe\n```",
+              "timestamp": 1793924069655,
+              "date": "2026-11-06T00:14:29.655Z",
+              "supportedRobloxVersion": "version-f0ea5da9412f4e35",
+              "updated": true
             }
           ],
-          "count": 2
+          "count": 3
         }
       },
       "WEAO4a1f93j6": {
         "title": "Real",
         "trackerId": "WEAO4a1f93j6",
         "_id": "6a5095abbb457d55d62f8061",
-        "version": "3.0.1",
-        "updatedDate": "10/30/2026 at 7:40 PM UTC",
+        "version": "3.1.0",
+        "updatedDate": "11/06/2026 at 12:16 AM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1f93j6",
           "name": "real",
@@ -1399,17 +1407,25 @@
               "date": "2026-10-30T19:40:03.527Z",
               "supportedRobloxVersion": "version-5a21b87bbc2641cf",
               "updated": true
+            },
+            {
+              "version": "3.1.0",
+              "changelog": "* Preupdated for version-f0ea5da9412f4e35\r\n* Luau 0.744 -> 0.745 (and fixed missing luau changes)\r\n* Improved Security and fixed internal themida issues\r\n* Implemented missing Compiler Options\r\n* Made getactors return deleted actors too ( { Actor, Thread } )\r\n* Fixed setthreadidentity(thread, identity) not working\r\n* Fixed gettenv not working with 0 args\r\n* Fixed _G and shared being overwritten in actor inits\r\n* Fixed an identity issue\r\n* Fixed RakNet, WebSocket and RealSignal connections not being invoked with identity 8",
+              "timestamp": 1793924174479,
+              "date": "2026-11-06T00:16:14.479Z",
+              "supportedRobloxVersion": "version-f0ea5da9412f4e35",
+              "updated": true
             }
           ],
-          "count": 72
+          "count": 73
         }
       },
       "WEAO1af938a2": {
         "title": "Solara",
         "trackerId": "WEAO1af938a2",
         "_id": "66633ac4b29bacaa7a568fdc",
-        "version": "0.1.8b",
-        "updatedDate": "11/01/2026 at 2:11 AM UTC",
+        "version": "0.1.9",
+        "updatedDate": "11/06/2026 at 12:45 AM UTC",
         "changelogs": {
           "trackerId": "WEAO1af938a2",
           "name": "solara",
@@ -2366,9 +2382,17 @@
               "date": "2026-11-01T02:11:39.316Z",
               "supportedRobloxVersion": "version-5a21b87bbc2641cf",
               "updated": true
+            },
+            {
+              "version": "0.1.9",
+              "changelog": "[+] updated version-f0ea5da9412f4e35\n[+] solara MCP -> solara.gg/docs/#mcp\n[+] clients and attach status now update in the UI instantly\n[+] added console , open it with the button above settings button",
+              "timestamp": 1793925916886,
+              "date": "2026-11-06T00:45:16.886Z",
+              "supportedRobloxVersion": "version-f0ea5da9412f4e35",
+              "updated": true
             }
           ],
-          "count": 119
+          "count": 120
         }
       },
       "WEAO2c8e5827": {
@@ -2389,8 +2413,8 @@
         "title": "DX9WARE V2",
         "trackerId": "WEAO1181f437",
         "_id": "66837bf003fe5828bec91bc5",
-        "version": "1.1.226",
-        "updatedDate": "10/27/2026 at 5:49 PM UTC",
+        "version": "1.1.227",
+        "updatedDate": "11/06/2026 at 12:56 AM UTC",
         "changelogs": {
           "trackerId": "WEAO1181f437",
           "name": "dx9ware",
