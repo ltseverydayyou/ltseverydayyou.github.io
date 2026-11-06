@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-06T03:08:32.214Z",
+  "fetchedAt": "2026-11-06T04:09:26.787Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -32425,8 +32425,8 @@
         "title": "Axis",
         "trackerId": "WEAO4ef9k768",
         "_id": "6a8fee3adb361db6523cd934",
-        "version": "0.5.2-a7f47393ba2ef272",
-        "updatedDate": "10/28/2026 at 9:32 PM UTC",
+        "version": "0.5.2-a7f4739333613006",
+        "updatedDate": "11/06/2026 at 12:14 AM UTC",
         "changelogs": {
           "trackerId": "WEAO4ef9k768",
           "name": "axis",
@@ -32631,9 +32631,17 @@
               "date": "2026-10-28T21:32:01.757Z",
               "supportedRobloxVersion": "version-5a21b87bbc2641cf",
               "updated": true
+            },
+            {
+              "version": "0.5.2-a7f4739333613006",
+              "changelog": "Updated to version-f0ea5da9412f4e35",
+              "timestamp": 1793924065394,
+              "date": "2026-11-06T00:14:25.394Z",
+              "supportedRobloxVersion": "version-f0ea5da9412f4e35",
+              "updated": true
             }
           ],
-          "count": 25
+          "count": 26
         }
       },
       "WEAO28fj47ht": {
@@ -33951,7 +33959,7 @@
         "trackerId": "WEAO97bjy744",
         "_id": "6ae3b3eb42f3bd8b198f1484",
         "version": "1.0.3",
-        "updatedDate": "10/30/2026 at 12:36 AM UTC",
+        "updatedDate": "11/06/2026 at 12:15 AM UTC",
         "changelogs": {
           "trackerId": "WEAO97bjy744",
           "name": "lucid",
