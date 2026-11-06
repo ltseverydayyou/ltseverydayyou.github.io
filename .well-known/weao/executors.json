@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-06T06:08:53.279Z",
+  "fetchedAt": "2026-11-06T08:08:18.814Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -1005,13 +1005,13 @@
     {
       "_id": "692794d789eb1e034ad699c3",
       "title": "MacSploit",
-      "version": "745.1",
-      "updatedDate": "10/30/2026 at 9:56 AM UTC",
+      "version": "746.1",
+      "updatedDate": "11/06/2026 at 7:26 AM UTC",
       "uncStatus": true,
       "free": false,
       "detected": false,
-      "rbxversion": "version-b09c93298b5d4cd1",
-      "updateStatus": false,
+      "rbxversion": "version-2fc79d515be6449d",
+      "updateStatus": true,
       "websitelink": "https://www.raptor.fun/",
       "discordlink": "https://discord.gg/macsploit",
       "beta": false,
