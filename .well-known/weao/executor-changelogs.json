@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-06T08:08:18.814Z",
+  "fetchedAt": "2026-11-06T09:08:20.090Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -3042,8 +3042,8 @@
         "title": "Velocity",
         "trackerId": "WEAO4a1e0747",
         "_id": "680eaddf8b44717c060fcf8d",
-        "version": "1.5.7",
-        "updatedDate": "11/04/2026 at 3:57 PM UTC",
+        "version": "1.5.8",
+        "updatedDate": "11/06/2026 at 9:07 AM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1e0747",
           "name": "velocity",
@@ -28912,9 +28912,17 @@
               "date": "2026-11-04T15:57:26.148Z",
               "supportedRobloxVersion": "version-5a21b87bbc2641cf",
               "updated": true
+            },
+            {
+              "version": "1.5.8",
+              "changelog": "Added setstackhidden\nUpdated for version-f0ea5da9412f4e35 (we've been updated since last night but our main server went offline so we're running on a backup server)\n---------------\nVelocity is now version 1.5.8\nClose the UI and reopen to apply the update.",
+              "timestamp": 1793956025050,
+              "date": "2026-11-06T09:07:05.050Z",
+              "supportedRobloxVersion": "version-f0ea5da9412f4e35",
+              "updated": true
             }
           ],
-          "count": 3233
+          "count": 3234
         }
       },
       "WEAO74bee327": {
