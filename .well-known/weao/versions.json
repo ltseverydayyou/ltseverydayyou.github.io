@@ -1,14 +1,14 @@
 {
-  "fetchedAt": "2026-11-05T13:08:15.140Z",
+  "fetchedAt": "2026-11-06T01:08:58.187Z",
   "data": {
     "current": {
-      "Windows": "version-5a21b87bbc2641cf",
-      "WindowsDate": "10/27/2026, 4:01:04 PM UTC",
+      "Windows": "version-f0ea5da9412f4e35",
+      "WindowsDate": "11/6/2026, 12:14:16 AM UTC",
       "WindowsResponse": {
-        "version": "0.745.0.7451137",
-        "clientVersionUpload": "version-5a21b87bbc2641cf",
+        "version": "0.746.0.7461267",
+        "clientVersionUpload": "version-f0ea5da9412f4e35",
         "bootstrapperVersion": "",
-        "timestamp": 1793116864,
+        "timestamp": 1793924056,
         "type": "new"
       },
       "Mac": "version-2fc79d515be6449d",
@@ -52,13 +52,13 @@
       }
     },
     "past": {
-      "Windows": "version-9ac8595712b447a7",
-      "WindowsDate": "10/20/2026, 8:15:26 PM UTC",
+      "Windows": "version-5a21b87bbc2641cf",
+      "WindowsDate": "10/27/2026, 4:01:04 PM UTC",
       "WindowsResponse": {
-        "version": "0.744.0.7441080",
-        "clientVersionUpload": "version-9ac8595712b447a7",
+        "version": "0.745.0.7451137",
+        "clientVersionUpload": "version-5a21b87bbc2641cf",
         "bootstrapperVersion": "",
-        "timestamp": 1792527326,
+        "timestamp": 1793116864,
         "type": "new"
       },
       "Mac": "version-b09c93298b5d4cd1",
