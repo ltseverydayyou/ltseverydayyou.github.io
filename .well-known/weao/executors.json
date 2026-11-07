@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-07T15:08:05.958Z",
+  "fetchedAt": "2026-11-07T16:07:21.780Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -147,7 +147,7 @@
       "roleId": "1365085484455428147",
       "index": 7,
       "elementCertified": true,
-      "cost": "$20 Lifetime",
+      "cost": "$22.99 Lifetime",
       "__v": 1,
       "recommendedReason": {
         "features": []
