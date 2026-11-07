@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-07T08:08:39.573Z",
+  "fetchedAt": "2026-11-07T23:08:15.561Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -30131,8 +30131,8 @@
         "title": "Synapse Z",
         "trackerId": "WEAO228206d0",
         "_id": "66a679cc5b36b46c9327b0a7",
-        "version": "1.0.3.9",
-        "updatedDate": "11/02/2026 at 3:59 PM UTC",
+        "version": "1.0.4.0",
+        "updatedDate": "11/07/2026 at 10:52 PM UTC",
         "changelogs": {
           "trackerId": "WEAO228206d0",
           "name": "synapsez",
@@ -30369,9 +30369,17 @@
               "date": "2026-11-02T15:59:42.855Z",
               "supportedRobloxVersion": "version-5a21b87bbc2641cf",
               "updated": true
+            },
+            {
+              "version": "1.0.4.0",
+              "changelog": "movere crus\r\n\r\nmovere crus",
+              "timestamp": 1794091952858,
+              "date": "2026-11-07T22:52:32.858Z",
+              "supportedRobloxVersion": "version-f0ea5da9412f4e35",
+              "updated": true
             }
           ],
-          "count": 29
+          "count": 30
         }
       },
       "WEAO4ef92j18": {
