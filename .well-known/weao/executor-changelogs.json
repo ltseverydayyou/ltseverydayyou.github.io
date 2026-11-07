@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-07T07:08:13.803Z",
+  "fetchedAt": "2026-11-07T08:08:39.573Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -30392,8 +30392,8 @@
         "title": "MacSploit",
         "trackerId": "WEAO10179289",
         "_id": "692794d789eb1e034ad699c3",
-        "version": "746.1",
-        "updatedDate": "11/06/2026 at 7:26 AM UTC",
+        "version": "746.2",
+        "updatedDate": "11/07/2026 at 5:51 AM UTC",
         "changelogs": {
           "trackerId": "WEAO10179289",
           "name": "macsploit",
@@ -30806,9 +30806,17 @@
               "date": "2026-11-06T07:26:41.549Z",
               "supportedRobloxVersion": "version-2fc79d515be6449d",
               "updated": true
+            },
+            {
+              "version": "746.2",
+              "changelog": "- fixed a crash issue with the new getcallbackvalue.\n- updated setfpscap with refresh rate bypass",
+              "timestamp": 1794030699528,
+              "date": "2026-11-07T05:51:39.528Z",
+              "supportedRobloxVersion": "version-2fc79d515be6449d",
+              "updated": true
             }
           ],
-          "count": 51
+          "count": 52
         }
       },
       "WEAO8c4f2b91": {
