@@ -334,6 +334,18 @@
       "status": "supported"
     },
     {
+      "id": "piano-keyboard-autoplay",
+      "name": "Piano Keyboard MIDI Autoplay",
+      "scriptUrl": "https://ltseverydayyou.gitlab.io/uuuuuuu/PianoMIDI_Autoplay.luau",
+      "placeIds": [
+        "233727153"
+      ],
+      "universeIds": [
+        "100169684"
+      ],
+      "status": "supported"
+    },
+    {
       "id": "project-the-rake",
       "name": "Project The Rake",
       "scriptUrl": "https://ltseverydayyou.gitlab.io/uuuuuuu/the%20rake",
