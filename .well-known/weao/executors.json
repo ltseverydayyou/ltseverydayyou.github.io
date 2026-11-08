@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-07T23:08:15.561Z",
+  "fetchedAt": "2026-11-08T13:07:58.111Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -1280,7 +1280,7 @@
         "suncKey": "PVzSa8tHNKmB3uuenWM3FULa4I9qBRe4"
       },
       "hasIssues": false,
-      "raknet": false
+      "raknet": true
     }
   ]
 }
