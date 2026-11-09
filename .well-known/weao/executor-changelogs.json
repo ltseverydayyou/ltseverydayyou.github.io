@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-08T23:08:44.739Z",
+  "fetchedAt": "2026-11-09T22:07:25.766Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -2447,8 +2447,8 @@
         "title": "Velocity",
         "trackerId": "WEAO4a1e0747",
         "_id": "680eaddf8b44717c060fcf8d",
-        "version": "1.5.9",
-        "updatedDate": "11/07/2026 at 2:34 PM UTC",
+        "version": "1.6.0",
+        "updatedDate": "11/09/2026 at 9:31 AM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1e0747",
           "name": "velocity",
@@ -28333,9 +28333,17 @@
               "date": "2026-11-07T14:34:12.880Z",
               "supportedRobloxVersion": "version-f0ea5da9412f4e35",
               "updated": true
+            },
+            {
+              "version": "1.6.0",
+              "changelog": "Luau 0.745 -> Luau 0.746 (Increased stability) Ultra Mogging\nHopefully this fixes some shi fr ultra mog 😎😎😎😎😎😎😎\n---------------\nVelocity is now version 1.6.0\nClose the UI and reopen to apply the update.",
+              "timestamp": 1794216704731,
+              "date": "2026-11-09T09:31:44.731Z",
+              "supportedRobloxVersion": "version-f0ea5da9412f4e35",
+              "updated": true
             }
           ],
-          "count": 3235
+          "count": 3236
         }
       },
       "WEAO1af938a2": {
