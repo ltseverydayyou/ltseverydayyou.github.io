@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-09T22:07:25.766Z",
+  "fetchedAt": "2026-11-09T23:08:07.592Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -32497,8 +32497,8 @@
         "title": "Axis",
         "trackerId": "WEAO4ef9k768",
         "_id": "6a8fee3adb361db6523cd934",
-        "version": "0.5.2-a7f4739333613006",
-        "updatedDate": "11/06/2026 at 12:14 AM UTC",
+        "version": "0.5.3-28a4d78333613006",
+        "updatedDate": "11/09/2026 at 9:35 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4ef9k768",
           "name": "axis",
@@ -32711,17 +32711,25 @@
               "date": "2026-11-06T00:14:25.394Z",
               "supportedRobloxVersion": "version-f0ea5da9412f4e35",
               "updated": true
+            },
+            {
+              "version": "0.5.3-28a4d78333613006",
+              "changelog": "Axis Update\n\n* SecUI, One of our nicest UI Additions yet\n* Got rid of Halloween Theme (Welcome NNN)\n* New search allows you to search thru all tabs to be able to find anything you want\n* More.\n\n* Added Chat to SecUI\n\n* New AI Assistant design alongside being able to dock it\n\n* Added a built in leaderboard option, sortable by any column and ranking included, where as you can watch and spectate users\n\n* Added Server Log, which logs joins and leaves and time spent, deaths and team switches with filters.\n\n* Added Watchlist, Allowing you to star players or type a name, watched players notify you when they join leave or die or switch teams, Which can help you track if anyone is hunting you down.\n\n- Tools -> Server\n* This server: Game name, Time in server, servers region and more.\n* Copy buttons such as place id job id and region\n* You can rejoin and server hop, join smallest server, copy a join link to share with your friends or store for later\n* You can join any server thru its job id\n* A serverlist to go thru servers available\n\n- Tools -> Chatspy\n* Tracks all chat messages alongside hidden ones.\n\n- Explorer\n* Added New explorer design\n\n* Changed Target HUD for all aimbot, silentaim, triggerbot options\n* Rewrote UI Interface selector\n* New theme system\n* New Console Design\n* Added remember my choice, which remembers your ui choice\n* Renamed interfaces.\n* Rewrote Mesh Chams completely, much more optimized, probably better looking too and much faster.\n* Added a shit ton of FOV Customization as customer requested\n* Fixed max distance for esp\n* Fixed VSync issues\n* Re-designed watermark\n* You can now switch interfaces thru settings without needing to restart Axis\n* Custom Themes\n* LUA VM Disclaimer.\n* Re-designed keybind list\n* Re-designed Music player and fixed it's crashes.\n* Alot more.\n",
+              "timestamp": 1794260105673,
+              "date": "2026-11-09T21:35:05.673Z",
+              "supportedRobloxVersion": "version-f0ea5da9412f4e35",
+              "updated": true
             }
           ],
-          "count": 26
+          "count": 27
         }
       },
       "WEAO28fj47ht": {
         "title": "Isaeva",
         "trackerId": "WEAO28fj47ht",
         "_id": "6a97a0b604f7721eb84803fd",
-        "version": "2.6.5",
-        "updatedDate": "11/06/2026 at 12:23 AM UTC",
+        "version": "2.6.8",
+        "updatedDate": "11/09/2026 at 7:11 PM UTC",
         "changelogs": {
           "trackerId": "WEAO28fj47ht",
           "name": "isaeva",
@@ -33062,9 +33070,17 @@
               "date": "2026-11-06T00:23:54.828Z",
               "supportedRobloxVersion": "version-f0ea5da9412f4e35",
               "updated": true
+            },
+            {
+              "version": "2.6.8",
+              "changelog": "\u001b[2;34m[*]\u001b[0m Improved Scheduler & Coroutine Callback\n\u001b[2;34m[*]\u001b[0m Improved setstackhidden\n\u001b[2;34m[*]\u001b[0m Improved replicatesignal\n\u001b[2;34m[*]\u001b[0m Improved Launcher Detection, Icons & Auto-Selection\n\u001b[2;34m[*]\u001b[0m Improved Production Client Setup & Original Player Backup/Restore\n\u001b[2;34m[*]\u001b[0m Improved Import, Add & Account Filters To Inject Styling\n\u001b[2;34m[*]\u001b[0m Improved Explorer Design\n\u001b[2;34m[*]\u001b[0m Improved Console Design\n\u001b[2;33m[!]\u001b[0m Fixed Fake Window Deactivation When Opening Internal UI\n\u001b[2;33m[!]\u001b[0m Fixed Blocking Presents For Offscreen UI Windows\n\u001b[2;33m[!]\u001b[0m Fixed Lua Reference & Handle Leaks\n\u001b[2;33m[!]\u001b[0m Fixed Repeated SwapChain VTable Allocations\n\u001b[2;33m[!]\u001b[0m Fixed getnamecallmethod & getrawmetatable\n\u001b[2;33m[!]\u001b[0m Fixed cloneref & Improved compareinstances\n\u001b[2;33m[!]\u001b[0m Fixed cache.invalidate\n\u001b[2;33m[!]\u001b[0m Fixed setidentity\n\u001b[2;33m[!]\u001b[0m Fixed setscriptable & isscriptable Handling Of Missing Properties & Embedded Null Bytes\n\u001b[2;33m[!]\u001b[0m Fixed isnetworkowner\n\u001b[2;33m[!]\u001b[0m Fixed Emulator Installation Before Launcher Selection\n\u001b[2;33m[!]\u001b[0m Fixed Settings Scroll During Subcategory Transitions\n\u001b[2;33m[!]\u001b[0m Restored Docked Console Undock, Collapse & Resize Controls\n\u001b[2;33m[!]\u001b[0m Fixed Unselected Account Filters Not Staying Gray\n\u001b[2;33m[!]\u001b[0m Fixed getnamecallmethod & setnamecallmethod",
+              "timestamp": 1794251474998,
+              "date": "2026-11-09T19:11:14.998Z",
+              "supportedRobloxVersion": "version-f0ea5da9412f4e35",
+              "updated": true
             }
           ],
-          "count": 42
+          "count": 43
         }
       },
       "WEAO957nhh9s": {
