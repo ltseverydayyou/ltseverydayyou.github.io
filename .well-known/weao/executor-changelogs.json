@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-10T20:08:41.278Z",
+  "fetchedAt": "2026-11-10T21:08:28.417Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -31179,8 +31179,8 @@
         "title": "Madium",
         "trackerId": "WEAO4a1j38nv",
         "_id": "69f25c438d1db84cb50c8cfe",
-        "version": "2.8.8",
-        "updatedDate": "11/10/2026 at 5:09 PM UTC",
+        "version": "2.8.9",
+        "updatedDate": "11/10/2026 at 8:25 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1j38nv",
           "name": "madium",
@@ -31883,9 +31883,17 @@
               "date": "2026-11-10T17:09:03.339Z",
               "supportedRobloxVersion": "version-4ea8e85481e34f46",
               "updated": true
+            },
+            {
+              "version": "2.8.9",
+              "changelog": "Rare Emulator Update :\n\n- Fixed Bug for handful of people where you launch then 2 clients say connecting then closes without any roblox opening ( More Emulator Fixes soon )\n\nUSE CODE **EMULATORFIXOMG** FOR 12 HOURS ADDED TO YOUR TIME",
+              "timestamp": 1794342303578,
+              "date": "2026-11-10T20:25:03.578Z",
+              "supportedRobloxVersion": "version-4ea8e85481e34f46",
+              "updated": true
             }
           ],
-          "count": 87
+          "count": 88
         }
       },
       "WEAO76ngr5y7": {
