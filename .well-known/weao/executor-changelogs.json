@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-10T19:08:22.552Z",
+  "fetchedAt": "2026-11-10T20:08:41.278Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -32505,8 +32505,8 @@
         "title": "Axis",
         "trackerId": "WEAO4ef9k768",
         "_id": "6a8fee3adb361db6523cd934",
-        "version": "0.5.3-28a4d7830c6ed9a9",
-        "updatedDate": "11/10/2026 at 5:02 PM UTC",
+        "version": "0.5.4-3d1efeb00c6ed9a9",
+        "updatedDate": "11/10/2026 at 7:35 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4ef9k768",
           "name": "axis",
@@ -32735,9 +32735,17 @@
               "date": "2026-11-10T17:02:06.431Z",
               "supportedRobloxVersion": "version-4ea8e85481e34f46",
               "updated": true
+            },
+            {
+              "version": "0.5.4-3d1efeb00c6ed9a9",
+              "changelog": "Axis Update\n\n- FIxed wallcheck again, alot more things to it, alongside fixed its crashing\n- Fixed rescan crashes\n- Fixed mesh chams being jittery, they're very optimized, so even if your pc isnt that good itll handle it.",
+              "timestamp": 1794339306530,
+              "date": "2026-11-10T19:35:06.530Z",
+              "supportedRobloxVersion": "version-4ea8e85481e34f46",
+              "updated": true
             }
           ],
-          "count": 28
+          "count": 29
         }
       },
       "WEAO28fj47ht": {
