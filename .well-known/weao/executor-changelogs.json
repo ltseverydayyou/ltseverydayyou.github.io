@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-10T22:08:03.028Z",
+  "fetchedAt": "2026-11-11T01:08:27.363Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -30861,8 +30861,8 @@
         "title": "Opiumware",
         "trackerId": "WEAO442fb725",
         "_id": "69a4acadfa8a3af13c8930a9",
-        "version": "v2.6.0",
-        "updatedDate": "11/07/2026 at 7:42 PM UTC",
+        "version": "v2.6.0-hotfix1",
+        "updatedDate": "11/11/2026 at 12:34 AM UTC",
         "changelogs": {
           "trackerId": "WEAO442fb725",
           "name": "opiumware",
@@ -31131,9 +31131,17 @@
               "date": "2026-11-07T19:42:14.766Z",
               "supportedRobloxVersion": "version-b09c93298b5d4cd1",
               "updated": false
+            },
+            {
+              "version": "v2.6.0-hotfix1",
+              "changelog": "- fixed hollow detections\n- performance improvements to obfuscation\n- the device blocking api should not affect new / alt accounts anymore\n\n- Hotfix 1\n- Fixed unsynced fflags causing crashes",
+              "timestamp": 1794357284341,
+              "date": "2026-11-11T00:34:44.341Z",
+              "supportedRobloxVersion": "version-b09c93298b5d4cd1",
+              "updated": false
             }
           ],
-          "count": 33
+          "count": 34
         }
       },
       "WEAOmhg67xtg": {
@@ -31901,7 +31909,7 @@
         "trackerId": "WEAO76ngr5y7",
         "_id": "6a0ea99cfd26ad90bea624eb",
         "version": "1.0.9",
-        "updatedDate": "11/06/2026 at 12:14 AM UTC",
+        "updatedDate": "11/11/2026 at 12:26 AM UTC",
         "changelogs": {
           "trackerId": "WEAO76ngr5y7",
           "name": "lumen",
