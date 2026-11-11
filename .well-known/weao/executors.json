@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-11T03:09:59.726Z",
+  "fetchedAt": "2026-11-11T11:08:52.366Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -336,13 +336,13 @@
     {
       "_id": "680eaddf8b44717c060fcf8d",
       "title": "Velocity",
-      "version": "1.6.0",
-      "updatedDate": "11/09/2026 at 9:31 AM UTC",
+      "version": "1.6.1",
+      "updatedDate": "11/11/2026 at 10:30 AM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
-      "rbxversion": "version-f0ea5da9412f4e35",
-      "updateStatus": false,
+      "rbxversion": "version-4ea8e85481e34f46",
+      "updateStatus": true,
       "discordlink": "https://discord.com/invite/velocityide",
       "beta": false,
       "platform": "Windows",
