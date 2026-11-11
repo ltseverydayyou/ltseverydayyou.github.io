@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-11T17:08:01.023Z",
+  "fetchedAt": "2026-11-11T18:07:55.217Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -1098,8 +1098,8 @@
     {
       "_id": "6a8fee3adb361db6523cd934",
       "title": "Axis",
-      "version": "0.5.4-3d1efeb00c6ed9a9",
-      "updatedDate": "11/10/2026 at 7:35 PM UTC",
+      "version": "0.5.5-1a3bc73d0c6ed9a9",
+      "updatedDate": "11/11/2026 at 5:47 PM UTC",
       "uncStatus": false,
       "free": false,
       "detected": false,
