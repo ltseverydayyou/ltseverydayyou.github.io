@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-11T19:07:56.133Z",
+  "fetchedAt": "2026-11-11T21:07:47.223Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -32808,8 +32808,8 @@
         "title": "Isaeva",
         "trackerId": "WEAO28fj47ht",
         "_id": "6a97a0b604f7721eb84803fd",
-        "version": "2.6.8",
-        "updatedDate": "11/09/2026 at 7:11 PM UTC",
+        "version": "2.6.9",
+        "updatedDate": "11/11/2026 at 8:45 PM UTC",
         "changelogs": {
           "trackerId": "WEAO28fj47ht",
           "name": "isaeva",
@@ -33158,9 +33158,17 @@
               "date": "2026-11-09T19:11:14.998Z",
               "supportedRobloxVersion": "version-f0ea5da9412f4e35",
               "updated": true
+            },
+            {
+              "version": "2.6.9",
+              "changelog": "\u001b[2;32m[+]\u001b[0m Updated to version-4ea8e85481e34f46\n\u001b[2;32m[+]\u001b[0m Added hookproto, isprotohooked, restoreproto\n\u001b[2;32m[+]\u001b[0m Added ProtoProxy\n\u001b[2;32m[+]\u001b[0m Added on_actor_state_created, getgamestate, getluastate\n\u001b[2;33m[!]\u001b[0m Fixed crash in trampoline_call\n\u001b[2;33m[!]\u001b[0m Fixed crash (FFLags)\n\u001b[2;33m[!]\u001b[0m Fixed Script Hub loading\n\u001b[2;33m[!]\u001b[0m Fixed decoding of RScripts WebP thumbnails\n\u001b[2;33m[!]\u001b[0m Fixed script list scrolling after resizing so more scripts continue loading\n\u001b[2;33m[!]\u001b[0m Fixed the theme border by drawing it directly on the window\n\u001b[2;31m[-]\u001b[0m Removed Mathematics Library\n\u001b[2;31m[-]\u001b[0m Removed Timer Library\n\u001b[2;31m[-]\u001b[0m Removed Regex Library\n\u001b[2;31m[-]\u001b[0m Removed the system frame that appeared when the window lost focus",
+              "timestamp": 1794429945713,
+              "date": "2026-11-11T20:45:45.713Z",
+              "supportedRobloxVersion": "version-4ea8e85481e34f46",
+              "updated": true
             }
           ],
-          "count": 43
+          "count": 44
         }
       },
       "WEAO957nhh9s": {
