@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-11T01:08:27.363Z",
+  "fetchedAt": "2026-11-11T02:08:45.333Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -31148,8 +31148,8 @@
         "title": "Lynx",
         "trackerId": "WEAOmhg67xtg",
         "_id": "69cace8670a25244103ea819",
-        "version": "0.746",
-        "updatedDate": "11/06/2026 at 12:14 AM UTC",
+        "version": "0.747",
+        "updatedDate": "11/11/2026 at 1:24 AM UTC",
         "changelogs": {
           "trackerId": "WEAOmhg67xtg",
           "name": "lynx",
@@ -31178,9 +31178,17 @@
               "date": "2026-11-06T00:14:29.655Z",
               "supportedRobloxVersion": "version-f0ea5da9412f4e35",
               "updated": true
+            },
+            {
+              "version": "0.747",
+              "changelog": "Module:\n```\nAdded checks for edge cases in TPHandler\nAdded ConnectionProxy.Source it'll return the script of the thread for faster use and cleaner code\nFixed more auth issues\nFixed nil instaces at explorer\nFixed identity issues caused by scripts adapting to undocumented behavior from other exec's\nFixed notifications bugging out at long messages\nRemoved sudo apt install opsec\n```\nUI:\n```\nAccount Manager:\nFixed lots of alignment issues\nFixed few things lacking animations\nFixed Cookie Expiring\nFixed edit/delete icons not properly centered\nFixed folders being ugly as fuck\nAdded so you can sign in again if the cookie expires\nAdded right click context menu\nAdded Launch options at the account\nGeneral:\nAdded Background Blur (thank you zayn/lucid for this amazing idea +rep!!!)\nAdded more blur types to panel blur\nImproved MCP a lot\nFixed Editor LSP being aids\nFixed few padding issues\nDisabled Block End Hints by default\nChanged default lynx dark theme settings to have blur\nOptimized the ui ram usage\nOptimized theme loading\n```",
+              "timestamp": 1794360293524,
+              "date": "2026-11-11T01:24:53.524Z",
+              "supportedRobloxVersion": "version-4ea8e85481e34f46",
+              "updated": true
             }
           ],
-          "count": 3
+          "count": 4
         }
       },
       "WEAO4a1j38nv": {
