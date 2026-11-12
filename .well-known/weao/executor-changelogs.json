@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-12T00:10:43.185Z",
+  "fetchedAt": "2026-11-12T01:08:17.806Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -30432,8 +30432,8 @@
         "title": "MacSploit",
         "trackerId": "WEAO10179289",
         "_id": "692794d789eb1e034ad699c3",
-        "version": "746.2",
-        "updatedDate": "11/07/2026 at 5:51 AM UTC",
+        "version": "747.1",
+        "updatedDate": "11/12/2026 at 12:17 AM UTC",
         "changelogs": {
           "trackerId": "WEAO10179289",
           "name": "macsploit",
@@ -30854,9 +30854,17 @@
               "date": "2026-11-07T05:51:39.528Z",
               "supportedRobloxVersion": "version-2fc79d515be6449d",
               "updated": true
+            },
+            {
+              "version": "747.1",
+              "changelog": "- updated to latest rblx version\n- fixed an issue with fps uncap\n- fixed cobalt spy issue\n- added ui improvements",
+              "timestamp": 1794442662675,
+              "date": "2026-11-12T00:17:42.675Z",
+              "supportedRobloxVersion": "version-8001f8762ae44efe",
+              "updated": true
             }
           ],
-          "count": 52
+          "count": 53
         }
       },
       "WEAO8c4f2b91": {
