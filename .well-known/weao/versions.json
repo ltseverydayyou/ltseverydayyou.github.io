@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-12T14:16:07.936Z",
+  "fetchedAt": "2026-11-12T15:09:35.222Z",
   "data": {
     "current": {
       "Windows": "version-4ea8e85481e34f46",
@@ -27,10 +27,10 @@
         "timestamp": 1792711716
       },
       "iOS": "2.746.1264",
-      "iOSDate": "11/12/2026, 2:14:36 PM UTC",
+      "iOSDate": "11/12/2026, 3:07:36 PM UTC",
       "iOSResponse": {
         "version": "2.746.1264",
-        "timestamp": 1794492876
+        "timestamp": 1794496056
       }
     },
     "future": {
