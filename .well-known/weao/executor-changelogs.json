@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-12T02:08:48.351Z",
+  "fetchedAt": "2026-11-12T04:08:53.000Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -29341,8 +29341,8 @@
         "title": "Wave",
         "trackerId": "WEAO2c8e5827",
         "_id": "662ae7576238b7f2082f253b",
-        "version": "NEW-1.6.1",
-        "updatedDate": "11/06/2026 at 4:13 AM UTC",
+        "version": "NEW-1.6.2",
+        "updatedDate": "11/12/2026 at 3:23 AM UTC",
         "changelogs": {
           "trackerId": "WEAO2c8e5827",
           "name": "wave",
