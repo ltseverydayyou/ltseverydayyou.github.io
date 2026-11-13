@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-13T04:08:45.675Z",
+  "fetchedAt": "2026-11-13T06:08:50.124Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -33199,8 +33199,8 @@
         "title": "Madius",
         "trackerId": "WEAO957nhh9s",
         "_id": "6aa12a9285a6e208beacc14b",
-        "version": "1.11.9-beta",
-        "updatedDate": "11/07/2026 at 7:12 PM UTC",
+        "version": "1.11.10-beta",
+        "updatedDate": "11/13/2026 at 5:29 AM UTC",
         "changelogs": {
           "trackerId": "WEAO957nhh9s",
           "name": "rbxcli",
@@ -34157,9 +34157,17 @@
               "date": "2026-11-07T19:12:48.339Z",
               "supportedRobloxVersion": "version-f0ea5da9412f4e35",
               "updated": true
+            },
+            {
+              "version": "1.11.10-beta",
+              "changelog": "\"I'm here\"\n— Claude Mythos 5.5\n\n- Update to latest.\n",
+              "timestamp": 1794547789927,
+              "date": "2026-11-13T05:29:49.927Z",
+              "supportedRobloxVersion": "version-4ea8e85481e34f46",
+              "updated": true
             }
           ],
-          "count": 119
+          "count": 120
         }
       },
       "WEAO97bjy744": {
