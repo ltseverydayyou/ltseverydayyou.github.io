@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-13T22:07:47.925Z",
+  "fetchedAt": "2026-11-13T23:08:35.286Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -32002,8 +32002,8 @@
         "title": "Real",
         "trackerId": "WEAO4a1f93j6",
         "_id": "6a5095abbb457d55d62f8061",
-        "version": "3.1.0",
-        "updatedDate": "11/06/2026 at 12:16 AM UTC",
+        "version": "3.1.1",
+        "updatedDate": "11/13/2026 at 10:21 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1f93j6",
           "name": "real",
@@ -32592,9 +32592,17 @@
               "date": "2026-11-06T00:16:14.479Z",
               "supportedRobloxVersion": "version-f0ea5da9412f4e35",
               "updated": true
+            },
+            {
+              "version": "3.1.1",
+              "changelog": "big update soon, i'm just too tired rn\r\n* Updated to version-4ea8e85481e34f46\r\n* Luau 0.745 -> 0.746\r\n* Removed threads from getactors (please decide on 1 fucking implementation), now only returns Actor instances\r\n* Changed Compiler options to fix some weird crashes that users with old CPUs were experiencing",
+              "timestamp": 1794608505529,
+              "date": "2026-11-13T22:21:45.529Z",
+              "supportedRobloxVersion": "version-4ea8e85481e34f46",
+              "updated": true
             }
           ],
-          "count": 73
+          "count": 74
         }
       },
       "WEAO4ef9k768": {
