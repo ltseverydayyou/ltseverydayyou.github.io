@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-13T06:08:50.124Z",
+  "fetchedAt": "2026-11-13T19:07:44.027Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -31227,8 +31227,8 @@
         "title": "Madium",
         "trackerId": "WEAO4a1j38nv",
         "_id": "69f25c438d1db84cb50c8cfe",
-        "version": "2.9.1",
-        "updatedDate": "11/12/2026 at 7:53 PM UTC",
+        "version": "2.9.2",
+        "updatedDate": "11/13/2026 at 6:35 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1j38nv",
           "name": "madium",
@@ -31955,9 +31955,17 @@
               "date": "2026-11-12T19:53:04.921Z",
               "supportedRobloxVersion": "version-4ea8e85481e34f46",
               "updated": true
+            },
+            {
+              "version": "2.9.2",
+              "changelog": "- Fixed Eclipse Hub freezing\n- Fixed incorrect error messages from hooked native functions when called by game scripts.",
+              "timestamp": 1794594938177,
+              "date": "2026-11-13T18:35:38.177Z",
+              "supportedRobloxVersion": "version-4ea8e85481e34f46",
+              "updated": true
             }
           ],
-          "count": 90
+          "count": 91
         }
       },
       "WEAO76ngr5y7": {
