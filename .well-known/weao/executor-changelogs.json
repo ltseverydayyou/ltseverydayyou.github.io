@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-13T20:08:04.155Z",
+  "fetchedAt": "2026-11-13T22:07:47.925Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -31235,8 +31235,8 @@
         "title": "Madium",
         "trackerId": "WEAO4a1j38nv",
         "_id": "69f25c438d1db84cb50c8cfe",
-        "version": "2.9.2",
-        "updatedDate": "11/13/2026 at 6:35 PM UTC",
+        "version": "2.9.3",
+        "updatedDate": "11/13/2026 at 9:56 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1j38nv",
           "name": "madium",
@@ -31971,9 +31971,17 @@
               "date": "2026-11-13T18:35:38.177Z",
               "supportedRobloxVersion": "version-4ea8e85481e34f46",
               "updated": true
+            },
+            {
+              "version": "2.9.3",
+              "changelog": "- Updated to Luau 747\n\nLuau just be adding bullshit \" Add `luau_loadlazy`: This function is the same as `luau_load`, but only the main function is built. Other functions are lazy stubs that are loaded on their first use.\" Yo we not using ts",
+              "timestamp": 1794606998428,
+              "date": "2026-11-13T21:56:38.428Z",
+              "supportedRobloxVersion": "version-4ea8e85481e34f46",
+              "updated": true
             }
           ],
-          "count": 91
+          "count": 92
         }
       },
       "WEAO76ngr5y7": {
@@ -32593,8 +32601,8 @@
         "title": "Axis",
         "trackerId": "WEAO4ef9k768",
         "_id": "6a8fee3adb361db6523cd934",
-        "version": "0.5.5-1a3bc73d0c6ed9a9",
-        "updatedDate": "11/11/2026 at 5:47 PM UTC",
+        "version": "0.5.6-356455a20c6ed9a9",
+        "updatedDate": "11/13/2026 at 9:21 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4ef9k768",
           "name": "axis",
@@ -32839,9 +32847,17 @@
               "date": "2026-11-11T17:47:07.899Z",
               "supportedRobloxVersion": "version-4ea8e85481e34f46",
               "updated": true
+            },
+            {
+              "version": "0.5.6-356455a20c6ed9a9",
+              "changelog": "- user experience improvements",
+              "timestamp": 1794604903799,
+              "date": "2026-11-13T21:21:43.799Z",
+              "supportedRobloxVersion": "version-4ea8e85481e34f46",
+              "updated": true
             }
           ],
-          "count": 30
+          "count": 31
         }
       },
       "WEAO28fj47ht": {

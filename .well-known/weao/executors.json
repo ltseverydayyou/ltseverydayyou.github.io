@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-13T19:07:44.027Z",
+  "fetchedAt": "2026-11-13T22:07:47.925Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -966,8 +966,8 @@
     {
       "_id": "69f25c438d1db84cb50c8cfe",
       "title": "Madium",
-      "version": "2.9.2",
-      "updatedDate": "11/13/2026 at 6:35 PM UTC",
+      "version": "2.9.3",
+      "updatedDate": "11/13/2026 at 9:56 PM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
@@ -1098,8 +1098,8 @@
     {
       "_id": "6a8fee3adb361db6523cd934",
       "title": "Axis",
-      "version": "0.5.5-1a3bc73d0c6ed9a9",
-      "updatedDate": "11/11/2026 at 5:47 PM UTC",
+      "version": "0.5.6-356455a20c6ed9a9",
+      "updatedDate": "11/13/2026 at 9:21 PM UTC",
       "uncStatus": false,
       "free": false,
       "detected": false,
