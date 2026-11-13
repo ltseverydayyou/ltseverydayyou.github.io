@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-13T19:07:44.027Z",
+  "fetchedAt": "2026-11-13T20:08:04.155Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -28366,8 +28366,8 @@
         "title": "Solara",
         "trackerId": "WEAO1af938a2",
         "_id": "66633ac4b29bacaa7a568fdc",
-        "version": "0.1.9",
-        "updatedDate": "11/11/2026 at 3:07 AM UTC",
+        "version": "0.1.9a",
+        "updatedDate": "11/13/2026 at 5:41 PM UTC",
         "changelogs": {
           "trackerId": "WEAO1af938a2",
           "name": "solara",
@@ -29332,9 +29332,17 @@
               "date": "2026-11-06T00:45:16.886Z",
               "supportedRobloxVersion": "version-f0ea5da9412f4e35",
               "updated": true
+            },
+            {
+              "version": "0.1.9a",
+              "changelog": "[+] fixed solara breaking roblox",
+              "timestamp": 1794591711388,
+              "date": "2026-11-13T17:41:51.388Z",
+              "supportedRobloxVersion": "version-4ea8e85481e34f46",
+              "updated": true
             }
           ],
-          "count": 120
+          "count": 121
         }
       },
       "WEAO6ee0e3b5": {
