@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-13T06:08:50.124Z",
+  "fetchedAt": "2026-11-13T18:07:55.533Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -383,8 +383,8 @@
     {
       "_id": "66633ac4b29bacaa7a568fdc",
       "title": "Solara",
-      "version": "0.1.9",
-      "updatedDate": "11/11/2026 at 3:07 AM UTC",
+      "version": "0.1.9a",
+      "updatedDate": "11/13/2026 at 5:41 PM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
