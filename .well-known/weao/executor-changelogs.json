@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-13T00:10:15.888Z",
+  "fetchedAt": "2026-11-13T03:09:22.733Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -2447,8 +2447,8 @@
         "title": "Velocity",
         "trackerId": "WEAO4a1e0747",
         "_id": "680eaddf8b44717c060fcf8d",
-        "version": "1.6.1",
-        "updatedDate": "11/11/2026 at 10:30 AM UTC",
+        "version": "1.6.2",
+        "updatedDate": "11/13/2026 at 2:34 AM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1e0747",
           "name": "velocity",
@@ -28349,9 +28349,17 @@
               "date": "2026-11-11T10:30:39.807Z",
               "supportedRobloxVersion": "version-4ea8e85481e34f46",
               "updated": true
+            },
+            {
+              "version": "1.6.2",
+              "changelog": "Fixed execution breaking randomly, even after teleporting into another game\nFixed incompatible software crashes with Roblox\nFixed injector saying it hit an illegal instruction\n---------------\nVelocity is now version 1.6.2\nClose the UI and reopen to apply the update.",
+              "timestamp": 1794537271481,
+              "date": "2026-11-13T02:34:31.481Z",
+              "supportedRobloxVersion": "version-4ea8e85481e34f46",
+              "updated": true
             }
           ],
-          "count": 3237
+          "count": 3238
         }
       },
       "WEAO1af938a2": {
