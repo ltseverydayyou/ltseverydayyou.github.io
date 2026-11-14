@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-13T23:08:35.286Z",
+  "fetchedAt": "2026-11-14T00:08:58.418Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -961,7 +961,7 @@
       "hasIssues": false,
       "raknet": true,
       "websitelink": "https://getlynx.gg",
-      "purchaselink": "https://bloxproducts.com/?affiliate_key=weao#Lynx"
+      "purchaselink": "https://lunor.wtf/product/lynx?a=weao"
     },
     {
       "_id": "69f25c438d1db84cb50c8cfe",
@@ -1140,7 +1140,7 @@
       "platform": "Windows",
       "extype": "wexecutor",
       "roleId": "1479935012488085716",
-      "purchaselink": "https://j3ware.xyz/products/?name=Isaeva",
+      "purchaselink": "https://cheapkeyz.store/products/isaeva?r=weao",
       "index": 9,
       "cost": "$3.99 Weekly",
       "decompiler": true,
