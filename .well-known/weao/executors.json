@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-14T00:08:58.418Z",
+  "fetchedAt": "2026-11-14T10:07:36.979Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -1248,10 +1248,10 @@
     {
       "_id": "6ae948e0af01819b3a1c0b5c",
       "title": "Athena",
-      "version": "1.0.2",
-      "updatedDate": "11/10/2026 at 5:10 PM UTC",
+      "version": "1.0.3",
+      "updatedDate": "11/14/2026 at 9:25 AM UTC",
       "uncStatus": true,
-      "free": false,
+      "free": true,
       "cost": "$4.99 Weekly",
       "detected": true,
       "rbxversion": "version-4ea8e85481e34f46",
@@ -1280,7 +1280,8 @@
         "suncKey": "PVzSa8tHNKmB3uuenWM3FULa4I9qBRe4"
       },
       "hasIssues": false,
-      "raknet": true
+      "raknet": true,
+      "keysystem": true
     }
   ]
 }
