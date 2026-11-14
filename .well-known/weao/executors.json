@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-14T10:07:36.979Z",
+  "fetchedAt": "2026-11-14T20:52:15.258Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -336,8 +336,8 @@
     {
       "_id": "680eaddf8b44717c060fcf8d",
       "title": "Velocity",
-      "version": "1.6.2",
-      "updatedDate": "11/13/2026 at 2:34 AM UTC",
+      "version": "1.6.3",
+      "updatedDate": "11/14/2026 at 5:48 PM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
