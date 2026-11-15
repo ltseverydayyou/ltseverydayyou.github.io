@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-14T20:52:15.258Z",
+  "fetchedAt": "2026-11-15T14:14:52.771Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -588,7 +588,7 @@
       "clientmods": true,
       "trackerId": "WEAO57c866d0",
       "slug": {
-        "fullDescription": "Volcano is a premium Windows script executor developed by Co, costing $5.97 weekly, featuring: \n\n* Clean executor interface\n* SysGuard (Cheatbuddy’s sandboxing solution)\n* 96% sUNC\n* Decent update speed under normal Roblox update conditions\n* Comes with a decompiler built in and supports Multi-Instance\n\nVolcano originally operated as a Freemium exploit, but after SysGuard was implemented, it turned to a subscription-based model. \n\n! Things to keep in mind: \n\n! Previously, Volcano operated under the name **Electron** (the same one from **Pre-Hyperion/UWP**) until releasing multiple times Post-Hyperion and facing banwaves. Existing Electron customers were compensated with a Lifetime Volcano key, and since then, no banwaves have occurred due to client-modification detections being implemented in Roblox after the Hunt event.",
+        "fullDescription": "Volcano is a free Windows script executor developed by Co, featuring:\n\n* Clean executor interface\n* 96% sUNC\n* Decent update speed under normal Roblox update conditions\n* Built-in decompiler\n* Multi-Instance support\n* Keysystem-based access\n\n**! Things to keep in mind:**\n\n! Previously, Volcano operated under the name **Electron** (the same one from **Pre-Hyperion/UWP**) before being rebranded. It went through multiple releases post-Hyperion and experienced several banwaves. Existing Electron customers were compensated with Lifetime Volcano keys. Since then, Volcano has continued consistent development.",
         "logo": "https://cdn.weao.gg/slug/volcano/logo.png",
         "owner": "(Co)",
         "screenshots": [
@@ -947,7 +947,7 @@
       "trackerId": "WEAOmhg67xtg",
       "hidden": false,
       "slug": {
-        "fullDescription": "Lynx is a budget-friendly premium Windows script executor priced at $14.99 lifetime, featuring:\n\n* Working Multi-Instance\n* Custom Decompiler\n* Full RakNet library\n* 100% sUNC\n* Fast updates under normal Roblox update conditions\n\n! Things to keep in mind:\n\n! Cosmic has quickly gained attention in the exploiting community, with some users claiming it performs better than Potassium while being about $8 cheaper, making it an obvious great choice for newer exploiters on a budget and experienced script developers, thanks to its good environment.",
+        "fullDescription": "Lynx is a budget-friendly premium Windows script executor priced at $14.99 lifetime, featuring:\n\n* Working Multi-Instance\n* Custom Decompiler\n* Full RakNet library\n* 100% sUNC\n* Fast updates under normal Roblox update conditions\n\n! Things to keep in mind:\n\n! Lynx has quickly gained attention in the exploiting community, with some users claiming it performs better than Potassium while being about $8 cheaper, making it an obvious great choice for newer exploiters on a budget and experienced script developers, thanks to its good environment.\n\n! Lynx is a rebrand of Cosmic, continuing its development under a new executor name.",
         "logo": "https://cdn.weao.gg/slug/cosmic/cosmic-transparent.png",
         "owner": "savage",
         "screenshots": [
@@ -966,8 +966,8 @@
     {
       "_id": "69f25c438d1db84cb50c8cfe",
       "title": "Madium",
-      "version": "2.9.3",
-      "updatedDate": "11/13/2026 at 9:56 PM UTC",
+      "version": "2.9.4",
+      "updatedDate": "11/15/2026 at 12:10 PM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
