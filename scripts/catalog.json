@@ -334,6 +334,19 @@
       "status": "supported"
     },
     {
+      "id": "peur-objective-esp",
+      "name": "PEUR Objective ESP",
+      "scriptUrl": "https://ltseverydayyou.gitlab.io/uuuuuuu/PeurObjectiveESP.luau",
+      "placeIds": [
+        "112348716922678",
+        "111023594147609"
+      ],
+      "universeIds": [
+        "10769449145"
+      ],
+      "status": "supported"
+    },
+    {
       "id": "piano-keyboard-autoplay",
       "name": "Piano Keyboard MIDI Autoplay",
       "scriptUrl": "https://ltseverydayyou.gitlab.io/uuuuuuu/PianoMIDI_Autoplay.luau",
