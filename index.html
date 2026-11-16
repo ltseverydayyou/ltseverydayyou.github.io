@@ -24769,7 +24769,7 @@ self.addEventListener("message", async (event) => {
                 select.replaceChildren(new Option("Choose an archived version", ""));
                 for (const r of rows) select.add(new Option(`${r.version} (${r.versionCode})`, String(r.versionCode)));
                 if (old) select.value = old;
-                q("#rdd-android-info").textContent = `${rows.length} archived releases ��� Latest: ${rows[0].version}. RDD provides base APK, device split, manifest and hashes.`;
+                q("#rdd-android-info").textContent = `${rows.length} archived releases | Latest: ${rows[0].version}. RDD provides base APK, device split, manifest and hashes.`;
             }).catch(e => { q("#rdd-android-info").textContent = e.message; });
         }
 
