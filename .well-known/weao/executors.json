@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-16T08:52:57.430Z",
+  "fetchedAt": "2026-11-16T22:47:04.093Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -270,14 +270,15 @@
       "hidden": false,
       "slug": {
         "fullDescription": "Lynx is a budget-friendly premium Windows script executor priced at $14.99 lifetime, featuring:\n\n* Working Multi-Instance\n* Custom Decompiler\n* Full RakNet library\n* 100% sUNC\n* Fast updates under normal Roblox update conditions\n\n! Things to keep in mind:\n\n! Lynx has quickly gained attention in the exploiting community, with some users claiming it performs better than Potassium while being about $8 cheaper, making it an obvious great choice for newer exploiters on a budget and experienced script developers, thanks to its good environment.\n\n! Lynx is a rebrand of Cosmic, continuing its development under a new executor name.",
-        "logo": "https://cdn.weao.gg/slug/cosmic/cosmic-transparent.png",
+        "logo": "",
         "owner": "savage",
         "screenshots": [
-          "https://cdn.weao.gg/slug/cosmic/screenshot1.png",
-          "https://cdn.weao.gg/slug/cosmic/screenshot2.png",
-          "https://cdn.weao.gg/slug/cosmic/screenshot3.png",
-          "https://cdn.weao.gg/slug/cosmic/screenshot4.png",
-          "https://cdn.weao.gg/slug/cosmic/screenshot5.png"
+          "https://cdn.weao.gg/slug/lynx/screenshot1.png",
+          "https://cdn.weao.gg/slug/lynx/screenshot2.png",
+          "https://cdn.weao.gg/slug/lynx/screenshot3.png",
+          "https://cdn.weao.gg/slug/lynx/screenshot4.png",
+          "https://cdn.weao.gg/slug/lynx/screenshot5.png",
+          "https://cdn.weao.gg/slug/lynx/screenshot6.png"
         ]
       },
       "hasIssues": false,
@@ -288,8 +289,8 @@
     {
       "_id": "6a5095abbb457d55d62f8061",
       "title": "Real",
-      "version": "3.1.1",
-      "updatedDate": "11/13/2026 at 10:21 PM UTC",
+      "version": "3.2.0",
+      "updatedDate": "11/16/2026 at 5:33 PM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
@@ -1044,8 +1045,8 @@
     {
       "_id": "69f25c438d1db84cb50c8cfe",
       "title": "Madium",
-      "version": "2.9.4",
-      "updatedDate": "11/15/2026 at 12:10 PM UTC",
+      "version": "2.9.5",
+      "updatedDate": "11/16/2026 at 8:28 PM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
