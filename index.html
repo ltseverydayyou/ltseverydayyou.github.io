@@ -14052,10 +14052,10 @@
                         <div class="rdd-hero__copy">
                             <span class="rdd-hero__eyebrow">Roblox deployment downloads</span>
                             <h3>RDD versions downloader</h3>
-                            <p>Download Roblox builds with the right version hash.</p>
+                            <p>Download desktop deployments or archived Android APK releases.</p>
                             <div class="rdd-hero__chips" aria-label="RDD capabilities">
                                 <span>Player / Studio</span>
-                                <span>Windows / Mac</span>
+                                <span>Windows / Mac / Android</span>
                                 <span>Compressed zip</span>
                             </div>
                         </div>
@@ -14079,6 +14079,7 @@
                                         <option value="WindowsStudio64">WindowsStudio64 (Studio)</option>
                                         <option value="MacPlayer">MacPlayer</option>
                                         <option value="MacStudio">MacStudio</option>
+                                        <option value="AndroidPlayer">Android Player (APK)</option>
                                     </select>
                                 </div>
                                 <div class="rdd-field">
@@ -14086,8 +14087,13 @@
                                     <input id="rdd-channel" type="text" placeholder="production" />
                                 </div>
                                 <div class="rdd-field rdd-field--wide">
-                                    <span>Version hash</span>
+                                    <span id="rdd-version-label">Version hash</span>
                                     <input id="rdd-version" type="text" placeholder="version-xxxxxxxxxxxxxxxx" />
+                                </div>
+                                <div id="rdd-android-history-field" class="rdd-field rdd-field--wide" hidden>
+                                    <span>Archived Android versions</span>
+                                    <select id="rdd-android-history"><option value="">Loading Android versions...</option></select>
+                                    <div id="rdd-android-info" class="rdd-status"></div>
                                 </div>
                                 <div id="executor-hash-picker" class="rdd-field rdd-field--wide executor-hash-picker">
                                     <span id="executor-hash-label" class="executor-hash-picker__label">Compatible executor hash</span>
@@ -24700,7 +24706,8 @@ self.addEventListener("message", async (event) => {
             WindowsPlayer: "Windows",
             WindowsStudio64: "Windows",
             MacPlayer: "Mac",
-            MacStudio: "Mac"
+            MacStudio: "Mac",
+            AndroidPlayer: "Android"
         };
 
         const rddElements = {
@@ -24724,6 +24731,48 @@ self.addEventListener("message", async (event) => {
             return trimmed || "production";
         }
 
+        let rddAndroidRows = null;
+        let rddAndroidLoading = null;
+        async function loadRddAndroid() {
+            if (rddAndroidRows) return rddAndroidRows;
+            if (!rddAndroidLoading) rddAndroidLoading = (async () => {
+                for (const path of ["versions/android-releases.json", "api/versions/android-releases.json"]) {
+                    try {
+                        const res = await fetch(rddBaseUrl + path, {cache:"no-store"});
+                        if (!res.ok) continue;
+                        const data = await res.json();
+                        if (data.schema === 1 && Array.isArray(data.releases) && data.releases.length) return data.releases;
+                    } catch (_) {}
+                }
+                throw new Error("Android release catalog unavailable.");
+            })();
+            try { return rddAndroidRows = await rddAndroidLoading; }
+            finally { rddAndroidLoading = null; }
+        }
+
+        function syncRddAndroid() {
+            const android = rddElements.binary?.value === "AndroidPlayer";
+            const field = q("#rdd-android-history-field"), select = q("#rdd-android-history");
+            if (field) { field.hidden = !android; field.style.display = android ? "" : "none"; }
+            if (rddElements.version) {
+                rddElements.version.placeholder = android ? "2.747.1486 or 21686" : "version-xxxxxxxxxxxxxxxx";
+                q("#rdd-version-label").textContent = android ? "Android version / code" : "Version hash";
+            }
+            for (const control of [rddElements.channel, rddElements.compression, rddElements.compress, rddElements.launcher]) {
+                if (control) control.disabled = android;
+            }
+            if (rddElements.downloadFuture) rddElements.downloadFuture.disabled = android;
+            if (!android || !select) return;
+            loadRddAndroid().then(rows => {
+                if (rddElements.binary?.value !== "AndroidPlayer") return;
+                const old = select.value;
+                select.replaceChildren(new Option("Choose an archived version", ""));
+                for (const r of rows) select.add(new Option(`${r.version} (${r.versionCode})`, String(r.versionCode)));
+                if (old) select.value = old;
+                q("#rdd-android-info").textContent = `${rows.length} archived releases ��� Latest: ${rows[0].version}. RDD provides base APK, device split, manifest and hashes.`;
+            }).catch(e => { q("#rdd-android-info").textContent = e.message; });
+        }
+
         function sanitizeRddVersion(value) {
             if (!value) {
                 return "";
@@ -24731,6 +24780,9 @@ self.addEventListener("message", async (event) => {
             let cleaned = value.trim().toLowerCase();
             if (!cleaned) {
                 return "";
+            }
+            if (rddElements.binary?.value === "AndroidPlayer") {
+                return /^(2\.\d+\.\d+|\d+)$/.test(cleaned) ? cleaned : "";
             }
             if (!cleaned.startsWith("version-")) {
                 cleaned = `version-${cleaned}`;
@@ -24751,7 +24803,14 @@ self.addEventListener("message", async (event) => {
             params.set("channel", sanitizeRddChannel(rddElements.channel?.value || ""));
             params.set("binaryType", rddElements.binary?.value || "WindowsPlayer");
 
+            const android = rddElements.binary?.value === "AndroidPlayer";
             const versionValue = versionOverride || sanitizeRddVersion(rddElements.version?.value || "");
+            if (android) {
+                params.set("channel", "LIVE");
+                params.set("versionMode", versionValue ? "custom" : "latest");
+                if (versionValue) params.set("version", versionValue);
+                return {url: `${rddBaseUrl}?${params.toString()}`, version: versionValue};
+            }
             if (versionValue) {
                 params.set("version", versionValue);
             }
@@ -24781,7 +24840,7 @@ self.addEventListener("message", async (event) => {
                 url,
                 version
             } = buildRddLink();
-            if (version) {
+            if (version || rddElements.binary?.value === "AndroidPlayer") {
                 rddElements.preview.innerHTML = `<a href="${url}" target="_blank" rel="noopener">${url}</a>`;
             } else {
                 rddElements.preview.textContent =
@@ -24798,6 +24857,15 @@ self.addEventListener("message", async (event) => {
         }
 
         async function fetchRddVersion(endpoint, platformKey) {
+            if (platformKey === "Android") {
+                const rows = await loadRddAndroid();
+                if (endpoint === "current") return rows[0].version;
+                if (endpoint === "past") {
+                    const prev = rows.find(r => r.version !== rows[0].version);
+                    if (prev) return prev.version;
+                }
+                throw new Error("No released Android build for this selection.");
+            }
             const versions = await loadVersionCache();
             const payload = versions?.[endpoint];
             if (!payload) {
@@ -24812,6 +24880,13 @@ self.addEventListener("message", async (event) => {
         }
 
         function openRddWindow(url) {
+            if (rddElements.binary?.value === "AndroidPlayer") {
+                const link = document.createElement("a");
+                link.href = url; link.target = "_blank"; link.rel = "noopener noreferrer";
+                document.body.appendChild(link); link.click(); link.remove();
+                setRddStatus("Opened Android release selection.");
+                return;
+            }
             const win = window.open(url, "_blank", "noopener");
             if (!win) {
                 toast("Popup blocked. Please allow popups for this site.");
@@ -24828,6 +24903,13 @@ self.addEventListener("message", async (event) => {
             const platformKey = rddBinaryPlatformMap[binaryType];
             if (!platformKey) {
                 toast("Select a binary type first.");
+                return;
+            }
+            if (platformKey === "Android") {
+                if (endpoint === "future") return;
+                const params = new URLSearchParams({channel:"LIVE", binaryType:"AndroidPlayer", versionMode:endpoint === "past" ? "previous" : "latest"});
+                openRddWindow(`${rddBaseUrl}?${params.toString()}`);
+                setRddStatus("Opened Android release selection.");
                 return;
             }
             const originalText = button.textContent;
@@ -26106,16 +26188,24 @@ self.addEventListener("message", async (event) => {
                     }
                     if (input === rddElements.binary) {
                         renderExecutorHashPicker();
+                        syncRddAndroid();
                     }
                     updateRddPreview();
                 });
             });
             if (rddElements.binary) {
                 rddElements.binary.addEventListener("change", () => {
+                    if (rddElements.version) rddElements.version.value = "";
                     renderExecutorHashPicker();
+                    syncRddAndroid();
                     updateRddPreview();
                 });
             }
+            q("#rdd-android-history")?.addEventListener("change", event => {
+                if (event.target.value) rddElements.version.value = event.target.value;
+                updateRddPreview();
+            });
+            syncRddAndroid();
             updateRddPreview();
             setRddStatus("Ready.");
 
