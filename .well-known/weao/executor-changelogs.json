@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-16T08:52:57.430Z",
+  "fetchedAt": "2026-11-16T23:53:37.454Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -3082,8 +3082,8 @@
         "title": "Velocity",
         "trackerId": "WEAO4a1e0747",
         "_id": "680eaddf8b44717c060fcf8d",
-        "version": "1.6.2",
-        "updatedDate": "11/13/2026 at 2:34 AM UTC",
+        "version": "1.6.3",
+        "updatedDate": "11/14/2026 at 5:48 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1e0747",
           "name": "velocity",
@@ -28992,9 +28992,17 @@
               "date": "2026-11-13T02:34:31.481Z",
               "supportedRobloxVersion": "version-4ea8e85481e34f46",
               "updated": true
+            },
+            {
+              "version": "1.6.3",
+              "changelog": "Rewrote Heartbeat as a native rbx::signal slot on RunService\nFixed gethiddenproperty/sethiddenproperty on SharedString properties\nFixed getscriptbytecode/getscripthash/getscriptclosure/decompile on core/CoreGui scripts\nFixed crypt.encrypt/decrypt round-trip on binary data\nFixed crypt.encrypt/decrypt defaults\nFixed crypt.hash/encrypt/decrypt rejecting empty strings\nAdded AES-GCM and AES-ECB modes to crypt\nFixed debug.getcallstack to accept an optional thread\nFixed debug.getstack/setstack to accept an optional thread\nFixed debug.getconstants exposing import slots\nFixed debug.getproto activated=true\nFixed Drawing TextBounds stuck at 0\nFixed Drawing Image.Loaded staying false after valid PNG data\nFixed Drawing:Destroy() erroring on the second call\nFixed Drawing returning nil for unknown properties\nAdded Drawing OutlineOpacity property\nAdded Drawing Centered alias for Center, Outlined alias for Outline\nFixed delfile silently deleting folders\nFixed delfolder silently deleting files\nFixed delfile/delfolder erroring on missing path\nFixed appendfile not creating missing parent directories\nFixed getcustomasset returning a stale URL\nFixed workspace extension blocklist bypasses\nFixed get_comm_channel silently returning nil\nFixed gethiddenproperty/sethiddenproperty/isscriptable/setscriptable silently returning nil\nFixed getscriptbytecode/getscriptclosure/getscripthash silently returning nil\nFixed getsenv silently returning nil\nFixed setrawmetatable not working on frozen tables\nFixed setrawmetatable silently accepting nil\nFixed setfpscap silently accepting negative values\nFixed getfpscap capping the reported value at 10000\nFixed request not decompressing gzip responses\nFixed request User-Agent not containing the executor name\nFixed restorefunction silently no-opping on an unhooked function\nFixed restorefunction not restoring the original\nFixed getnamecallmethod and setnamecallmethod\nFixed lz4decompress ignoring the size argument\nFixed getsignalarguments/getsignalargumentsinfo returning a fake entry for no-arg signals\nFixed Connection:Fire/:Defer erroring on C connections\nFixed getconnections losing the Thread/Function field\nAdded ClickDetector.MouseActionReplicated + ProximityPrompt TriggeredActionReplicated/TriggerEndedActionReplicated to getsignalwhitelist\nFixed filtergc ignoring UpvalueCount/ConstantCount/Source/StartLine filters\nFixed WebSocket IsClosed property being missing\nFixed getactors missing running Actors\nFixed loadstring errors missing the chunkname\nFixed hookfunction/newcclosure errors losing the chunkname:line prefix\nFixed newcclosure converting non-string error objects into strings\nFixed isexecutorclosure returning true for game script functions\nUpdated Luau to 0.747",
+              "timestamp": 1794678491314,
+              "date": "2026-11-14T17:48:11.314Z",
+              "supportedRobloxVersion": "version-4ea8e85481e34f46",
+              "updated": true
             }
           ],
-          "count": 3238
+          "count": 3239
         }
       },
       "WEAO74bee327": {
