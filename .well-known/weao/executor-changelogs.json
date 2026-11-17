@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-16T23:53:37.454Z",
+  "fetchedAt": "2026-11-17T18:33:15.264Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -225,7 +225,7 @@
         "trackerId": "WEAO6c35cab4",
         "_id": "680ab721b50548f01fd62715",
         "version": "7.1",
-        "updatedDate": "11/10/2026 at 5:10 PM UTC",
+        "updatedDate": "11/17/2026 at 5:27 PM UTC",
         "changelogs": {
           "trackerId": "WEAO6c35cab4",
           "name": "photon",
@@ -471,8 +471,8 @@
         "title": "SirHurt",
         "trackerId": "WEAO5caeb4a7",
         "_id": "67c8a2cb376f9e598b466705",
-        "version": "V5.480",
-        "updatedDate": "11/10/2026 at 5:01 PM UTC",
+        "version": "V5.481",
+        "updatedDate": "11/17/2026 at 5:01 PM UTC",
         "changelogs": {
           "trackerId": "WEAO5caeb4a7",
           "name": "sirhurt",
