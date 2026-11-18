@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-18T12:17:45.973Z",
+  "fetchedAt": "2026-11-18T18:07:14.112Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -849,8 +849,8 @@
         "title": "Real",
         "trackerId": "WEAO4a1f93j6",
         "_id": "6a5095abbb457d55d62f8061",
-        "version": "3.1.1",
-        "updatedDate": "11/13/2026 at 10:21 PM UTC",
+        "version": "3.2.1",
+        "updatedDate": "11/17/2026 at 10:19 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1f93j6",
           "name": "real",
@@ -1447,9 +1447,25 @@
               "date": "2026-11-13T22:21:45.529Z",
               "supportedRobloxVersion": "version-4ea8e85481e34f46",
               "updated": true
+            },
+            {
+              "version": "3.2.0",
+              "changelog": "- Added Explorer and Terminal visibility buttons next to the minimize button in the Editor title bar\r\n- Added troubleshooting for missing files when injecting\r\n- Added a new \"Paste\" button to the Toolbar\r\n- Added more Discord RPC actions\r\n- Added the ability to change Roblox account passwords for existing accounts\r\n- Added the ability to create game folders in the Explorer\r\n- Added a setting to hide the account profile at the top\r\n- Added navigation arrows\r\n- Added an option to view recently opened tabs\r\n- Reworked the entire animation system within the app\r\n- Reworked the active Roblox clients menu with filters and game view\r\n- Reworked the account actions menu in the top-right corner\r\n- Reworked script tab movement\r\n- Improved app performance (reduced RAM and CPU usage for the UI)\r\n- Improved tab management: Detached tabs can now be dragged directly back into the tab bar\r\n- Improved tab management: Docked tabs can now be detached by dragging them out of the tab bar\r\n- Made minor adjustments to the Script Hub\r\n- Changed the default content of new script tabs to `print(\"Welcome to Real\")`\r\n- Replaced the Editor's syntax themes with 7 new options\r\n- Fixed an issue where bulk account adding was canceled if a single account was invalid\r\n- Removed Halloween Mode (Thank you to everyone who participated in the event!)",
+              "timestamp": 1794850397894,
+              "date": "2026-11-16T17:33:17.894Z",
+              "supportedRobloxVersion": "version-4ea8e85481e34f46",
+              "updated": true
+            },
+            {
+              "version": "3.2.1",
+              "changelog": "* Updated for version-2c6fd5e09aaf4cfa",
+              "timestamp": 1794953974051,
+              "date": "2026-11-17T22:19:34.051Z",
+              "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
+              "updated": true
             }
           ],
-          "count": 74
+          "count": 76
         }
       },
       "WEAO1af938a2": {
@@ -1457,7 +1473,7 @@
         "trackerId": "WEAO1af938a2",
         "_id": "66633ac4b29bacaa7a568fdc",
         "version": "0.1.9a",
-        "updatedDate": "11/13/2026 at 5:41 PM UTC",
+        "updatedDate": "11/17/2026 at 9:36 PM UTC",
         "changelogs": {
           "trackerId": "WEAO1af938a2",
           "name": "solara",
@@ -2453,8 +2469,8 @@
         "title": "DX9WARE V2",
         "trackerId": "WEAO1181f437",
         "_id": "66837bf003fe5828bec91bc5",
-        "version": "1.1.228",
-        "updatedDate": "11/10/2026 at 5:54 PM UTC",
+        "version": "1.1.229",
+        "updatedDate": "11/17/2026 at 5:44 PM UTC",
         "changelogs": {
           "trackerId": "WEAO1181f437",
           "name": "dx9ware",
@@ -3082,8 +3098,8 @@
         "title": "Velocity",
         "trackerId": "WEAO4a1e0747",
         "_id": "680eaddf8b44717c060fcf8d",
-        "version": "1.6.3",
-        "updatedDate": "11/14/2026 at 5:48 PM UTC",
+        "version": "1.6.4",
+        "updatedDate": "11/17/2026 at 9:25 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1e0747",
           "name": "velocity",
@@ -29000,9 +29016,17 @@
               "date": "2026-11-14T17:48:11.314Z",
               "supportedRobloxVersion": "version-4ea8e85481e34f46",
               "updated": true
+            },
+            {
+              "version": "1.6.4",
+              "changelog": "[+] Patched ContentProvider:PreloadAsync detection on CoreGui\n[+] Added isnetworkowner\n[+] Fixed base64decode silently returning empty on invalid input\n[+] Fixed setscriptable enabling a property on one instance making it readable on every instance\n---------\nVelocity is now version 1.6.4\nClose the UI and reopen to apply the update.",
+              "timestamp": 1794950723566,
+              "date": "2026-11-17T21:25:23.566Z",
+              "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
+              "updated": true
             }
           ],
-          "count": 3239
+          "count": 3240
         }
       },
       "WEAO74bee327": {
@@ -34253,8 +34277,8 @@
         "title": "Athena",
         "trackerId": "WEAO34bkf821",
         "_id": "6ae948e0af01819b3a1c0b5c",
-        "version": "1.0.3",
-        "updatedDate": "11/14/2026 at 9:25 AM UTC",
+        "version": "1.0.4",
+        "updatedDate": "11/17/2026 at 6:26 PM UTC",
         "changelogs": {
           "trackerId": "WEAO34bkf821",
           "name": "athena",
