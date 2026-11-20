@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-20T14:48:26.559Z",
+  "fetchedAt": "2026-11-20T15:06:35.051Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -29709,7 +29709,7 @@
         "trackerId": "WEAO30580ddb",
         "_id": "688c1b3ccc42af0ea95977e3",
         "version": "v2",
-        "updatedDate": "11/10/2026 at 5:02 PM UTC",
+        "updatedDate": "11/17/2026 at 5:01 PM UTC",
         "changelogs": {
           "trackerId": "WEAO30580ddb",
           "name": "serotonin",
@@ -32689,8 +32689,8 @@
         "title": "Axis",
         "trackerId": "WEAO4ef9k768",
         "_id": "6a8fee3adb361db6523cd934",
-        "version": "0.5.6-356455a25d0ba33e",
-        "updatedDate": "11/17/2026 at 5:00 PM UTC",
+        "version": "0.5.7-fc9668ee5d0ba33e",
+        "updatedDate": "11/19/2026 at 9:33 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4ef9k768",
           "name": "axis",
@@ -32951,9 +32951,17 @@
               "date": "2026-11-17T17:00:33.160Z",
               "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
               "updated": true
+            },
+            {
+              "version": "0.5.7-fc9668ee5d0ba33e",
+              "changelog": "Axis Update\n\n- Ragebot\n- Fixed rescan crashes\n- Stability fixes\n- Performance fixes\n",
+              "timestamp": 1795124006927,
+              "date": "2026-11-19T21:33:26.927Z",
+              "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
+              "updated": true
             }
           ],
-          "count": 32
+          "count": 33
         }
       },
       "WEAO28fj47ht": {
@@ -33335,8 +33343,8 @@
         "title": "Madius",
         "trackerId": "WEAO957nhh9s",
         "_id": "6aa12a9285a6e208beacc14b",
-        "version": "1.11.10-beta",
-        "updatedDate": "11/13/2026 at 5:29 AM UTC",
+        "version": "1.11.9-beta",
+        "updatedDate": "11/20/2026 at 3:04 PM UTC",
         "changelogs": {
           "trackerId": "WEAO957nhh9s",
           "name": "rbxcli",
@@ -34301,9 +34309,17 @@
               "date": "2026-11-13T05:29:49.927Z",
               "supportedRobloxVersion": "version-4ea8e85481e34f46",
               "updated": true
+            },
+            {
+              "version": "1.11.9-beta",
+              "changelog": "- Updated to latest.\n",
+              "timestamp": 1795187088292,
+              "date": "2026-11-20T15:04:48.292Z",
+              "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
+              "updated": true
             }
           ],
-          "count": 120
+          "count": 121
         }
       },
       "WEAO97bjy744": {
