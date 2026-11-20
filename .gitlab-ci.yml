@@ -76,7 +76,6 @@ refresh-buildericons:
     - mkdir -p public
     - cp index.html site.css site-motion.js .nojekyll ServiceResolver.luau UIprotector.luau game_checker.luau stuffs.luau public/
     - cp -R .well-known images SFX scripts tools public/
-    - cp -R uuuuuuu public/
     - test -s public/index.html
   pages: true
   artifacts:
@@ -108,7 +107,6 @@ refresh-weao:
     - mkdir -p public
     - cp index.html site.css site-motion.js .nojekyll ServiceResolver.luau UIprotector.luau game_checker.luau stuffs.luau public/
     - cp -R .well-known images SFX scripts tools public/
-    - cp -R uuuuuuu public/
     - test -s public/index.html
   pages: true
   artifacts:
@@ -153,7 +151,6 @@ deploy-pages:
     - mkdir -p public
     - cp index.html site.css site-motion.js .nojekyll ServiceResolver.luau UIprotector.luau game_checker.luau stuffs.luau public/
     - cp -R .well-known images SFX scripts tools public/
-    - cp -R uuuuuuu public/
     - test -s public/index.html
   pages: true
   rules:
