@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-20T15:06:35.051Z",
+  "fetchedAt": "2026-11-20T21:41:56.920Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -31904,8 +31904,8 @@
         "title": "Madium",
         "trackerId": "WEAO4a1j38nv",
         "_id": "69f25c438d1db84cb50c8cfe",
-        "version": "2.9.7",
-        "updatedDate": "11/19/2026 at 9:56 PM UTC",
+        "version": "2.9.8",
+        "updatedDate": "11/20/2026 at 6:59 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1j38nv",
           "name": "madium",
@@ -32680,9 +32680,17 @@
               "date": "2026-11-19T21:56:48.449Z",
               "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
               "updated": true
+            },
+            {
+              "version": "2.9.8",
+              "changelog": "UI:\n- Added \"Remove Madium files on close\" in Client settings.\n- Fixed settings not staying saved after closing or reopening Madium.\n- Fixed Run lag and removed the loading indicator.\n- Fixed launcher downloads and installs, including Froststrap, Voidstrap and Exploitstrap.\n- Fixed launcher website links.\n\nModule:\n- Fixed output appearing in Roblox's console during lag.",
+              "timestamp": 1795201189102,
+              "date": "2026-11-20T18:59:49.102Z",
+              "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
+              "updated": true
             }
           ],
-          "count": 96
+          "count": 97
         }
       },
       "WEAO4ef9k768": {

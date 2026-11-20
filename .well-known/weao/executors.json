@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-20T15:06:35.051Z",
+  "fetchedAt": "2026-11-20T21:41:56.920Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -1045,8 +1045,8 @@
     {
       "_id": "69f25c438d1db84cb50c8cfe",
       "title": "Madium",
-      "version": "2.9.7",
-      "updatedDate": "11/19/2026 at 9:56 PM UTC",
+      "version": "2.9.8",
+      "updatedDate": "11/20/2026 at 6:59 PM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
@@ -1244,7 +1244,18 @@
         "suncKey": "2OI4rjOpKqi0HyO8bkuOxMdZcRNiBARJ"
       },
       "hasIssues": false,
-      "raknet": true
+      "raknet": true,
+      "slug": {
+        "fullDescription": "",
+        "logo": "https://cdn.weao.gg/slug/lucid/logo.png",
+        "owner": "",
+        "screenshots": [
+          "https://cdn.weao.gg/slug/lucid/screenshot1.png",
+          "https://cdn.weao.gg/slug/lucid/screenshot2.png",
+          "https://cdn.weao.gg/slug/lucid/screenshot3.png",
+          "https://cdn.weao.gg/slug/lucid/screenshot4.png"
+        ]
+      }
     },
     {
       "_id": "6ae948e0af01819b3a1c0b5c",
