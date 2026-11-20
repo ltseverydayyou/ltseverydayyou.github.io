@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-20T05:23:33.301Z",
+  "fetchedAt": "2026-11-20T14:48:26.559Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -30105,7 +30105,7 @@
         "trackerId": "WEAO76ngr5y7",
         "_id": "6a0ea99cfd26ad90bea624eb",
         "version": "1.0.9",
-        "updatedDate": "11/11/2026 at 12:26 AM UTC",
+        "updatedDate": "11/17/2026 at 10:56 PM UTC",
         "changelogs": {
           "trackerId": "WEAO76ngr5y7",
           "name": "lumen",
@@ -31904,8 +31904,8 @@
         "title": "Madium",
         "trackerId": "WEAO4a1j38nv",
         "_id": "69f25c438d1db84cb50c8cfe",
-        "version": "2.9.3",
-        "updatedDate": "11/13/2026 at 9:56 PM UTC",
+        "version": "2.9.7",
+        "updatedDate": "11/19/2026 at 9:56 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1j38nv",
           "name": "madium",
@@ -32648,9 +32648,41 @@
               "date": "2026-11-13T21:56:38.428Z",
               "supportedRobloxVersion": "version-4ea8e85481e34f46",
               "updated": true
+            },
+            {
+              "version": "2.9.4",
+              "changelog": "Module :\n\n- Fixed Fallen Survival Bans\n\nUi :\n\n- Added Saved scripts to the Script Hub: star any script to keep it, from any source.\n- Added a script details view to the Script Hub with author, views, likes, date and tags, plus Save to Scripts folder and Copy script.\n- Added right-click menus for accounts, Roblox versions, clients and explorer files.\n- Added Run, Duplicate and Copy path to explorer files, and Enter, F2 and Delete shortcuts.\n- Added Save and close when closing a tab with unsaved changes.\n- Added a status overview to Versions showing the supported build, the live build and whether you're ready to launch.\n- Added download speed and time left when installing Roblox versions.\n- Added live MCP status showing the bridge, connected AI apps and attached Roblox clients.\n- Added MCP permission presets and manual setup for any AI app.\n- Added theme search, a color generator, a readability check and per-color reset to the theme editor.\n- Added reset buttons to changed settings and keybind conflict warnings.\n- Added status chips to the home screen for clients, your Roblox build and updates.\n- Added memory and CPU usage for each client in the Clients panel.\n- Added Sign in again for expired accounts, keeping their alias, note and target.\n- Added Stop running to the account bulk bar.\n- Added \"/\" to jump to search in the Script Hub and Settings.\n- Improved the Glass theme with deeper blur, softer edges and better readability on panels, dialogs and scrollbars.\n- Improved the console so it no longer jumps to the bottom while you're scrolled up, and shows how many new lines arrived.\n- Improved account cards to show whether they're in game or on the home screen.\n- Improved the explorer to remember which folders were left open.\n- Improved translations for messages and tooltips across the app.\n- Fixed deleting scripts from the explorer without asking first.\n- Fixed uninstalling Roblox versions, closing all clients and killing Roblox without asking first.\n- Fixed recording a keybind running that shortcut's action instead of recording it.\n- Fixed Escape being recorded as a keybind instead of cancelling.\n- Fixed accounts showing as running or idle for the wrong client.\n- Fixed the wrong account name showing for clients on the Roblox home screen.\n- Fixed Run hiding which clients worked when only some of them failed.",
+              "timestamp": 1794744639555,
+              "date": "2026-11-15T12:10:39.555Z",
+              "supportedRobloxVersion": "version-4ea8e85481e34f46",
+              "updated": true
+            },
+            {
+              "version": "2.9.5",
+              "changelog": "- Fixed hooks incorrectly treating game calls as executor calls.\n- Fixed game errors showing the wrong script name or line number.",
+              "timestamp": 1794860920583,
+              "date": "2026-11-16T20:28:40.583Z",
+              "supportedRobloxVersion": "version-4ea8e85481e34f46",
+              "updated": true
+            },
+            {
+              "version": "2.9.6",
+              "changelog": "- Updated to version-2c6fd5e09aaf4cfa",
+              "timestamp": 1794936286847,
+              "date": "2026-11-17T17:24:46.847Z",
+              "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
+              "updated": true
+            },
+            {
+              "version": "2.9.7",
+              "changelog": "- Fixed freezes and crashes when joining games.",
+              "timestamp": 1795125408449,
+              "date": "2026-11-19T21:56:48.449Z",
+              "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
+              "updated": true
             }
           ],
-          "count": 92
+          "count": 96
         }
       },
       "WEAO4ef9k768": {
@@ -32928,8 +32960,8 @@
         "title": "Isaeva",
         "trackerId": "WEAO28fj47ht",
         "_id": "6a97a0b604f7721eb84803fd",
-        "version": "2.6.9",
-        "updatedDate": "11/11/2026 at 8:45 PM UTC",
+        "version": "2.6.10",
+        "updatedDate": "11/16/2026 at 2:47 AM UTC",
         "changelogs": {
           "trackerId": "WEAO28fj47ht",
           "name": "isaeva",
@@ -33286,9 +33318,17 @@
               "date": "2026-11-11T20:45:45.713Z",
               "supportedRobloxVersion": "version-4ea8e85481e34f46",
               "updated": true
+            },
+            {
+              "version": "2.6.10",
+              "changelog": "\u001b[2;32m[+]\u001b[0m 2.6.10",
+              "timestamp": 1794797273346,
+              "date": "2026-11-16T02:47:53.346Z",
+              "supportedRobloxVersion": "version-4ea8e85481e34f46",
+              "updated": true
             }
           ],
-          "count": 44
+          "count": 45
         }
       },
       "WEAO957nhh9s": {
@@ -34271,7 +34311,7 @@
         "trackerId": "WEAO97bjy744",
         "_id": "6ae3b3eb42f3bd8b198f1484",
         "version": "1.0.4",
-        "updatedDate": "11/15/2026 at 11:14 PM UTC",
+        "updatedDate": "11/17/2026 at 5:00 PM UTC",
         "changelogs": {
           "trackerId": "WEAO97bjy744",
           "name": "lucid",
