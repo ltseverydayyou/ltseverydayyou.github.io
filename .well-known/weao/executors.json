@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-21T10:20:52.883Z",
+  "fetchedAt": "2026-11-21T18:26:29.182Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -1248,7 +1248,7 @@
       "slug": {
         "fullDescription": "",
         "logo": "https://cdn.weao.gg/slug/lucid/logo.png",
-        "owner": "",
+        "owner": "Ethan, Zayn",
         "screenshots": [
           "https://cdn.weao.gg/slug/lucid/screenshot1.png",
           "https://cdn.weao.gg/slug/lucid/screenshot2.png",
@@ -1260,8 +1260,8 @@
     {
       "_id": "6ae948e0af01819b3a1c0b5c",
       "title": "Athena",
-      "version": "1.0.4",
-      "updatedDate": "11/17/2026 at 6:26 PM UTC",
+      "version": "1.0.5",
+      "updatedDate": "11/21/2026 at 4:34 PM UTC",
       "uncStatus": true,
       "free": true,
       "cost": "$4.99 Weekly",
@@ -1293,7 +1293,8 @@
       },
       "hasIssues": false,
       "raknet": true,
-      "keysystem": true
+      "keysystem": true,
+      "slug": {}
     }
   ]
 }

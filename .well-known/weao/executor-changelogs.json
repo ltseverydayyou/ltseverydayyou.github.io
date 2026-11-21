@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-20T23:22:14.634Z",
+  "fetchedAt": "2026-11-21T18:26:29.182Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -34357,8 +34357,8 @@
         "title": "Athena",
         "trackerId": "WEAO34bkf821",
         "_id": "6ae948e0af01819b3a1c0b5c",
-        "version": "1.0.4",
-        "updatedDate": "11/17/2026 at 6:26 PM UTC",
+        "version": "1.0.5",
+        "updatedDate": "11/21/2026 at 4:34 PM UTC",
         "changelogs": {
           "trackerId": "WEAO34bkf821",
           "name": "athena",
