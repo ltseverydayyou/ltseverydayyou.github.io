@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-21T18:26:29.182Z",
+  "fetchedAt": "2026-11-22T13:11:41.502Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -289,8 +289,8 @@
     {
       "_id": "6a5095abbb457d55d62f8061",
       "title": "Real",
-      "version": "3.2.2",
-      "updatedDate": "11/18/2026 at 10:26 PM UTC",
+      "version": "3.2.3",
+      "updatedDate": "11/22/2026 at 3:36 AM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
@@ -642,7 +642,7 @@
       "clientmods": true,
       "trackerId": "WEAO57c866d0",
       "slug": {
-        "fullDescription": "Volcano is a free Windows script executor developed by Co, featuring:\n\n* Clean executor interface\n* 96% sUNC\n* Decent update speed under normal Roblox update conditions\n* Built-in decompiler\n* Multi-Instance support\n* Keysystem-based access\n\n**! Things to keep in mind:**\n\n! Previously, Volcano operated under the name **Electron** (the same one from **Pre-Hyperion/UWP**) before being rebranded. It went through multiple releases post-Hyperion and experienced several banwaves. Existing Electron customers were compensated with Lifetime Volcano keys. Since then, Volcano has continued consistent development.",
+        "fullDescription": "Volcano is a free Windows script executor developed by Co, featuring:\n\n* Clean executor interface\n* 96% sUNC\n* Decent update speed under normal Roblox update conditions\n* Built-in decompiler\n* Keysystem-based access\n\n**! Things to keep in mind:**\n\n! Previously, Volcano operated under the name **Electron** (the same one from **Pre-Hyperion/UWP**) before being rebranded. It went through multiple releases post-Hyperion and experienced several banwaves. Existing Electron customers were compensated with Lifetime Volcano keys. Since then, Volcano has continued consistent development.",
         "logo": "https://cdn.weao.gg/slug/volcano/logo.png",
         "owner": "(Co)",
         "screenshots": [
@@ -1088,9 +1088,7 @@
           "https://cdn.weao.gg/slug/madium/screenshot4.png",
           "https://cdn.weao.gg/slug/madium/screenshot5.png",
           "https://cdn.weao.gg/slug/madium/screenshot6.png",
-          "https://cdn.weao.gg/slug/madium/screenshot7.png",
-          "https://cdn.weao.gg/slug/madium/screenshot8.png",
-          "https://cdn.weao.gg/slug/madium/screenshot9.png"
+          "https://cdn.weao.gg/slug/madium/screenshot7.png"
         ]
       },
       "keysystem": true,
@@ -1100,7 +1098,7 @@
       "_id": "6a8fee3adb361db6523cd934",
       "title": "Axis",
       "version": "0.5.7-fc9668ee5d0ba33e",
-      "updatedDate": "11/19/2026 at 9:33 PM UTC",
+      "updatedDate": "11/21/2026 at 11:14 PM UTC",
       "uncStatus": false,
       "free": false,
       "detected": false,
@@ -1128,13 +1126,13 @@
     {
       "_id": "6a97a0b604f7721eb84803fd",
       "title": "Isaeva",
-      "version": "2.6.10",
-      "updatedDate": "11/16/2026 at 2:47 AM UTC",
+      "version": "2.7.0",
+      "updatedDate": "11/21/2026 at 10:06 PM UTC",
       "uncStatus": true,
       "free": false,
       "detected": true,
-      "rbxversion": "version-4ea8e85481e34f46",
-      "updateStatus": false,
+      "rbxversion": "version-2c6fd5e09aaf4cfa",
+      "updateStatus": true,
       "websitelink": "https://isaeva.xyz/",
       "discordlink": "https://discord.gg/6xFWKd4Qcr",
       "beta": false,
@@ -1294,7 +1292,20 @@
       "hasIssues": false,
       "raknet": true,
       "keysystem": true,
-      "slug": {}
+      "slug": {
+        "fullDescription": "",
+        "logo": "https://cdn.weao.gg/slug/athena/logo.png",
+        "owner": "",
+        "screenshots": [
+          "https://cdn.weao.gg/slug/athena/screenshot1.png",
+          "https://cdn.weao.gg/slug/athena/screenshot2.png",
+          "https://cdn.weao.gg/slug/athena/screenshot3.png",
+          "https://cdn.weao.gg/slug/athena/screenshot4.png",
+          "https://cdn.weao.gg/slug/athena/screenshot5.png",
+          "https://cdn.weao.gg/slug/athena/screenshot6.png",
+          "https://cdn.weao.gg/slug/athena/screenshot7.png"
+        ]
+      }
     }
   ]
 }
