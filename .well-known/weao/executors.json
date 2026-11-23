@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-22T13:11:41.502Z",
+  "fetchedAt": "2026-11-23T15:58:57.137Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -193,8 +193,8 @@
     {
       "_id": "69a4acadfa8a3af13c8930a9",
       "title": "Opiumware",
-      "version": "v2.6.0-hotfix1",
-      "updatedDate": "11/11/2026 at 12:34 AM UTC",
+      "version": "v2.6.0-hotfix2",
+      "updatedDate": "11/23/2026 at 1:52 PM UTC",
       "uncStatus": true,
       "free": true,
       "detected": false,
@@ -236,13 +236,13 @@
     {
       "_id": "69cace8670a25244103ea819",
       "title": "Lynx",
-      "version": "0.747",
-      "updatedDate": "11/11/2026 at 1:24 AM UTC",
+      "version": "1.748",
+      "updatedDate": "11/23/2026 at 12:28 AM UTC",
       "uncStatus": true,
       "free": false,
       "detected": true,
-      "rbxversion": "version-4ea8e85481e34f46",
-      "updateStatus": false,
+      "rbxversion": "version-2c6fd5e09aaf4cfa",
+      "updateStatus": true,
       "discordlink": "https://discord.gg/getlynx",
       "beta": false,
       "platform": "Windows",
@@ -518,8 +518,8 @@
     {
       "_id": "680eaddf8b44717c060fcf8d",
       "title": "Velocity",
-      "version": "1.6.4",
-      "updatedDate": "11/17/2026 at 9:25 PM UTC",
+      "version": "1.6.6",
+      "updatedDate": "11/23/2026 at 11:16 AM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,

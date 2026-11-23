@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-21T18:26:29.182Z",
+  "fetchedAt": "2026-11-23T15:58:57.137Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -802,8 +802,8 @@
         "title": "Lynx",
         "trackerId": "WEAOmhg67xtg",
         "_id": "69cace8670a25244103ea819",
-        "version": "0.747",
-        "updatedDate": "11/11/2026 at 1:24 AM UTC",
+        "version": "1.748",
+        "updatedDate": "11/23/2026 at 12:28 AM UTC",
         "changelogs": {
           "trackerId": "WEAOmhg67xtg",
           "name": "lynx",
@@ -840,17 +840,89 @@
               "date": "2026-11-11T01:24:53.524Z",
               "supportedRobloxVersion": "version-4ea8e85481e34f46",
               "updated": true
+            },
+            {
+              "version": "0.748",
+              "changelog": "Module:\n```\nAdded Scripts Page back\nAdded new filtergc option \"AllowCFunctionsUpvalues\"\nAdded getscriptthreads\nAdded getresumethread\nAdded getcoroutinefunction\nAdded Enum.KeyCode support to iskeydown & iskeytoggled\nAdded really cool cleanup system ye\nAdded smooth scrolling to Internal menu everywhere not just editor\nAdded Full-screen screen dimmer & blur behind the Internal menu\nAdded so you can scroll at the editor tabs inside Internal menu\nAdded drop shadow to Internal menu\nFixed Scripts last resumed thread not working\nFixed rare CFrame/OptionalCFrame crash with saveinstance\nFixed few instance's not loading because of our nil instance folder when they got a nil parent\nFixed a problem with roblox not properly handling multi instance's with different cookies\nFixed detection on injection/execute\nFixed Filesystem silently failing on 300+ characters\nFixed Filesystem path checks & makefolder path traversal edge cases\nFixed Circle.Radius not throwing a type error\nFixed base64decode returning a value with text that isn't base64 encoded\nFixed crypt.decrypt missing GCM\nFixed crypt.decrypt failing on empty strings\nFixed crypt.decrypt not erroring on a key that isn't valid\nFixed crypt.encrypt returning a value when the key isn't valid\nFixed crypt.random & crypt.generatebytes failing on length 0\nFixed isnetworkowner not properly checking\nFixed getsenv not working on modulescripts\nFixed WebSocket.OnMessage not being exec threads and missing exec thread env\nFixed LogService.Error/Info/Output/Warn not getting redirected\nFixed cansignalreplicate not working properly\nFixed getdeletedactors not working\nFixed rare crash when switching between windows and then onto roblox\nFixed setreadonly reading the wrong arg on non bool values\nFixed setrawmetatable crashing when passing extra args\nFixed setuntouched & isuntouched crashing on invalid or cross vm tables\nFixed debug.getinfo getting influenced by our hooks causing hydroxide to error\nFixed debug.setupvalue using the wrong value when called with extra args\nFixed debug.setinfo crashing after GC\nFixed getscripthash & getscriptclosure returning the instance instead of nil on failed decode\nFixed isexecutorthread not handling non threads or actor state's properly\nFixed hookfunction & newlclosure crashing when compilation fails\nFixed restorefunction mem leaking\nFixed identity bullshit on hooked funcs\nFixed trampoline_call bypassing somewhat the vuln mitigation\nFixed index and newindex edge cases on hidden properties\nFixed printidentity crashing on null prefixes\nFixed cross vm arg transfer errors in run_on_actor & run_on_thread\nFixed ImGui.Image & ImGui.ImageButton crashing on invalid texture id's\nFixed ImGui style & table functions crashing on invalid args\nFixed ImGui scalar widgets crashing on invalid format strings\nFixed ImGui.OnRender lagging when called from an actor\nFixed ImGui.Button callback not working sometimes\nFixed fireclickdetector & getrendersteppedlist potentially crashing during tp because of init too early\nFixed setclipboard leaking mem on failure\nFixed AutoExec crashing when unable to use the AutoExec folder\nFixed defile not erroring when given a folder\nFixed delfolder not erroring when given a file\nFixed loadfile chunk name not containing the file name\nFixed HEAD and OPTIONS not working at request\nFixed Cookies field not being properly parsed at request\nFixed Roblox-Game-Id not following Luarmor's standard\nFixed trampoline_call not yielding\nFixed trampoline_call lacking more checks\nFixed trampoline_call identity & env field not working\nFixed getinstances not returning all instances\nFixed newcclosure error's having line number\nFixed Internal menu putting your cursor into the center of ur screen when switching between windows\nFixed Explorer showing \"Value unavailable\"\nFixed right click content menus being different between editor and script tabs\nChanged getgc to include buffers by default\nChanged so Fire TouchInterest and those other feature's wont show up when its not possible\nChanged so shift won't go into roblox anymore when Internal menu is open\nRemade Console line selecting\nOptimized getgenv\nOptimized getrenv\nOptimized gettenv\nOptimized getsenv\nOptimized getnamecallmethod & setnamecallmethod\nOptimized newcclosure, hookfunction\nOptimized oth.hook\nOptimized Filterbase\nOptimized filtergc & getgc\nOptimized hooksignal, firesignal, & getconnections\nOptimized Signal\nOptimized Drawing library\nOptimized Drawing Shaders\nOptimized DrawingImmediate\nOptimized ImGui library\nOptimized SaveInstance\nOptimized decompile\nOptimized Filesystem library & getcustomasset (should no longer lag at badly coded ui libs)\nOptimized Crypt library\nOptimized Http library\nOptimized WebSocket library\nOptimized RakNet\nOptimized Input & Console libraries\nOptimized FFlag lookups\nOptimized gethiddenproperty, isscriptable, & getproperties\nOptimized fireclickdetector & getrendersteppedlist\nOptimized getactors & getdeletedactors\nOptimized getnilinstances, getscripts, & getfunctionbytecode\nOptimized debug library\nOptimized Execution & Scheduler\nOptimized CrashHandler\nOptimized Internal menu, Explorer, Scripts page, & Internal editor\n```\nUI:\n```\nAccounts:\nAdded a Launch menu where you can start multiple clients and make them auto restart on crash or close\nFixed Launch game starting roblox as admin\nMCP:\nAdded inbuilt docs for ai's\nInstallations:\nMade it so you can click away the pop up (i lowk wanted it like this but it pissed me off myself)\nAdded setting to confirm on UI exit to close the client or not to restore the files\nTheme's:\nAdded new theme called \"Lua++\"\nAdded macOS theme's in dark\nAdded Lynx Dark Frost and Lynx Light Frost\nFixed \"Based on\" at the Theme creator not working properly\nFixed broken checking at Theme publisher, now also supports background images\nFixed Windows XP Theme button backgrounds\nFixed Windows 95 X button being barely visible on home page\nFixed Windows XP Home page having weird colors and border not being there\nFixed Windows XP Notification's border problems\nFixed few custom css bugs with gradients\nGeneral:\nAdded cool thing\nAdded first time tour\nAdded first time language selector before anything else\nFixed Clients not reappearing when reopening UI\nOptimized overall the UI a lil more\n```",
+              "timestamp": 1795370754596,
+              "date": "2026-11-22T18:05:54.596Z",
+              "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
+              "updated": true
+            },
+            {
+              "version": "2.745",
+              "changelog": "Module:\n```\nFixed replicatesignal not using luau int converting\nFixed non scriptable signals crashing sometines on :Disable\nFixed Signal:Connect() type checking not behaving like roblox's\nFixed getallthreads returning userdata's instead of thread's\nFixed debug.setconstant not working with userdata's\nFixed editor breaking when switching roblox account's\nFixed saveinstance popup missing cancel option\nFixed getactorstates & getluastate returning userdata's\nFixed corescripts not working on getscriptbytecode & decompile\nFixed table indentation's\nFixed search input moving when u scroll in the explorer\nFixed copy path behaving weirdly\nFixed trampoline_call not running on a custom thread you give it\nFixed a rare crash when clicking on a instance in the explorer (caused by properties)\nFixed Anti AFK not working\nFixed nil instances being a part of workspace\nFixed DrawingImmediate not working cross vm\nFixed Internal Menu DPI not scaling\nFixed isconnectionenabled & setconnectionenabled & isluauconnection & iswaitingconnection & getconnectionfunction & isgamescriptconnection throwing invalid connection when you pass RBXScriptSignal\nFixed getconnections().Thread and getconnectionthread returning userdata's instead of thread's\nFixed getcallstack and isvalidlevel not being redirected in a oth hook\nFixed Animator edge case where its parent would be nil and then causing saveinstance to produce a broken .rbxl file\nChanged getfunctionbytecode to error when you pass a c func\nChanged gettenv to not require a thread as argument and will default back to the caller thread\nChanged so corescripts are disabled by default at the scripts page\nChanged so explorer inits services on load so its more smooth\nChanged up colors inside the threads viewer to match more the editor\nChanged up debug.getstack & debug.setstack to support a thread as first argument\nUpdated Explorer icons\nAdded c func support to getfunctionhash (c.f)\nAdded setwindowtitle\nAdded getwindowtitle\nAdded setwindowicon\nAdded isnewcclosure\nAdded getscriptthread\nAdded DecompilerOptions.new (thx volt)\nAdded nocache to HttpGet\nAdded function support to dumpbytecode\nAdded so you can stop the updating in the threads viewer, it'll take a snapshot of the current one and save all its values (might take some time based on how deep it is)\nAdded two buttons to the decompiler window (Copy Code; Open new Tab)\nAdded at explorer so you can double click a script and it'll decompile\nAdded so you can search for the thread address in the threads viewer\nOptimized filtergc\nOptimized getgc\nOptimized getmodules\nOptimized getcallbackvalue\nOptimized getloadedmodules\nOptimized Filesystem library\nOptimized Signals library\nOptimized getallthreads\nOptimized Explorer & Scripts to only look up every script once and then using a connection\nOptimized Scheduler (saveinstance, explorer and scripts was affected by this)\nRemoved lockwindow\nRemoved iswindowlocked\nRemoved unlockwindow\nRemoved getdeletedscripts (didn't know they popup in getnilinstances)\nRemoved getdeletedmodules (didn't know they popup in getnilinstances)\n```\nUI:\n```\nFixed \"Restore the original roblox files on UI close\" toggle not being properly made\nMoved Validate HTTP Url's toggle into the editor\nAdded toggle inside Clients at Reset HWID Seed so you can make it so it always resets the seed on every game launch\n```",
+              "timestamp": 1795370934757,
+              "date": "2026-11-22T18:08:54.757Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": false
+            },
+            {
+              "version": "00.748",
+              "changelog": "Accidently left debug stuff enabled my fault yo",
+              "timestamp": 1795371639938,
+              "date": "2026-11-22T18:20:39.938Z",
+              "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
+              "updated": true
+            },
+            {
+              "version": "2.745",
+              "changelog": "Module:\n```\nFixed replicatesignal not using luau int converting\nFixed non scriptable signals crashing sometines on :Disable\nFixed Signal:Connect() type checking not behaving like roblox's\nFixed getallthreads returning userdata's instead of thread's\nFixed debug.setconstant not working with userdata's\nFixed editor breaking when switching roblox account's\nFixed saveinstance popup missing cancel option\nFixed getactorstates & getluastate returning userdata's\nFixed corescripts not working on getscriptbytecode & decompile\nFixed table indentation's\nFixed search input moving when u scroll in the explorer\nFixed copy path behaving weirdly\nFixed trampoline_call not running on a custom thread you give it\nFixed a rare crash when clicking on a instance in the explorer (caused by properties)\nFixed Anti AFK not working\nFixed nil instances being a part of workspace\nFixed DrawingImmediate not working cross vm\nFixed Internal Menu DPI not scaling\nFixed isconnectionenabled & setconnectionenabled & isluauconnection & iswaitingconnection & getconnectionfunction & isgamescriptconnection throwing invalid connection when you pass RBXScriptSignal\nFixed getconnections().Thread and getconnectionthread returning userdata's instead of thread's\nFixed getcallstack and isvalidlevel not being redirected in a oth hook\nFixed Animator edge case where its parent would be nil and then causing saveinstance to produce a broken .rbxl file\nChanged getfunctionbytecode to error when you pass a c func\nChanged gettenv to not require a thread as argument and will default back to the caller thread\nChanged so corescripts are disabled by default at the scripts page\nChanged so explorer inits services on load so its more smooth\nChanged up colors inside the threads viewer to match more the editor\nChanged up debug.getstack & debug.setstack to support a thread as first argument\nUpdated Explorer icons\nAdded c func support to getfunctionhash (c.f)\nAdded setwindowtitle\nAdded getwindowtitle\nAdded setwindowicon\nAdded isnewcclosure\nAdded getscriptthread\nAdded DecompilerOptions.new (thx volt)\nAdded nocache to HttpGet\nAdded function support to dumpbytecode\nAdded so you can stop the updating in the threads viewer, it'll take a snapshot of the current one and save all its values (might take some time based on how deep it is)\nAdded two buttons to the decompiler window (Copy Code; Open new Tab)\nAdded at explorer so you can double click a script and it'll decompile\nAdded so you can search for the thread address in the threads viewer\nOptimized filtergc\nOptimized getgc\nOptimized getmodules\nOptimized getcallbackvalue\nOptimized getloadedmodules\nOptimized Filesystem library\nOptimized Signals library\nOptimized getallthreads\nOptimized Explorer & Scripts to only look up every script once and then using a connection\nOptimized Scheduler (saveinstance, explorer and scripts was affected by this)\nRemoved lockwindow\nRemoved iswindowlocked\nRemoved unlockwindow\nRemoved getdeletedscripts (didn't know they popup in getnilinstances)\nRemoved getdeletedmodules (didn't know they popup in getnilinstances)\n```\nUI:\n```\nFixed \"Restore the original roblox files on UI close\" toggle not being properly made\nMoved Validate HTTP Url's toggle into the editor\nAdded toggle inside Clients at Reset HWID Seed so you can make it so it always resets the seed on every game launch\n```",
+              "timestamp": 1795371760099,
+              "date": "2026-11-22T18:22:40.099Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": false
+            },
+            {
+              "version": "0.748",
+              "changelog": "Sorry fucked up again had a ninja called zayn screaming in my ear",
+              "timestamp": 1795372645289,
+              "date": "2026-11-22T18:37:25.289Z",
+              "supportedRobloxVersion": "version-5a21b87bbc2641cf",
+              "updated": false
+            },
+            {
+              "version": "1.748",
+              "changelog": "Module:\n```\nAdded more crash info to crash handler\nAdded \"Unsafe redirection\" to the Internal menu\nFixed Internal editor erroring when it shouldn't\nFixed rare crash with the Scripts page\nFixed another crash with Scripts page\nRemoved code rot from oth.....\nAttempt to fix themida error\n```\nUI:\n```\nAdded \"Unsafe redirection\" to clients\n```",
+              "timestamp": 1795381310661,
+              "date": "2026-11-22T21:01:50.661Z",
+              "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
+              "updated": true
+            },
+            {
+              "version": "0.749",
+              "changelog": "Fixed update required when trying to launch Roblox even tho it was already updated\n5000 update today #weao update farming",
+              "timestamp": 1795391990762,
+              "date": "2026-11-22T23:59:50.762Z",
+              "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
+              "updated": true
+            },
+            {
+              "version": "0.748",
+              "changelog": "Sorry fucked up again had a ninja called zayn screaming in my ear",
+              "timestamp": 1795393010756,
+              "date": "2026-11-23T00:16:50.756Z",
+              "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
+              "updated": true
+            },
+            {
+              "version": "1.748",
+              "changelog": "Module:\n```\nAdded more crash info to crash handler\nAdded \"Unsafe redirection\" to the Internal menu\nFixed Internal editor erroring when it shouldn't\nFixed rare crash with the Scripts page\nFixed another crash with Scripts page\nRemoved code rot from oth.....\nAttempt to fix themida error\n```\nUI:\n```\nAdded \"Unsafe redirection\" to clients\n```",
+              "timestamp": 1795393730764,
+              "date": "2026-11-23T00:28:50.764Z",
+              "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
+              "updated": true
             }
           ],
-          "count": 4
+          "count": 13
         }
       },
       "WEAO4a1f93j6": {
         "title": "Real",
         "trackerId": "WEAO4a1f93j6",
         "_id": "6a5095abbb457d55d62f8061",
-        "version": "3.2.2",
-        "updatedDate": "11/18/2026 at 10:26 PM UTC",
+        "version": "3.2.3",
+        "updatedDate": "11/22/2026 at 3:36 AM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1f93j6",
           "name": "real",
@@ -1471,9 +1543,17 @@
               "date": "2026-11-18T22:26:04.795Z",
               "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
               "updated": true
+            },
+            {
+              "version": "3.2.3",
+              "changelog": "* Luau 0.747 -> 0.748\r\n* Fixed exit code -1073741795 and all stability issues that came with the 3.1.1 update",
+              "timestamp": 1795318591432,
+              "date": "2026-11-22T03:36:31.432Z",
+              "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
+              "updated": true
             }
           ],
-          "count": 77
+          "count": 78
         }
       },
       "WEAO1af938a2": {
@@ -3106,8 +3186,8 @@
         "title": "Velocity",
         "trackerId": "WEAO4a1e0747",
         "_id": "680eaddf8b44717c060fcf8d",
-        "version": "1.6.4",
-        "updatedDate": "11/17/2026 at 9:25 PM UTC",
+        "version": "1.6.6",
+        "updatedDate": "11/23/2026 at 11:16 AM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1e0747",
           "name": "velocity",
@@ -29032,9 +29112,25 @@
               "date": "2026-11-17T21:25:23.566Z",
               "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
               "updated": true
+            },
+            {
+              "version": "1.6.5",
+              "changelog": "Fixed velocity not executing because Roblox decided to flip some flags\nSorry it took so long, I was lowkey trying to finish the entire GTA 6 storyline and I got carried away with cracking lucia like 60 times, also found a bug where in chapter 4 jason spawns in with no clothes and has a tiny ahh dih\n---------\nVelocity is now version 1.6.5\nClose the UI and reopen to apply the update.",
+              "timestamp": 1795356758796,
+              "date": "2026-11-22T14:12:38.796Z",
+              "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
+              "updated": true
+            },
+            {
+              "version": "1.6.6",
+              "changelog": "Updated luau to version 0.748, should increase stability within execution\n---------\nVelocity is now version 1.6.6\nClose the UI and reopen to apply the update.",
+              "timestamp": 1795432599450,
+              "date": "2026-11-23T11:16:39.450Z",
+              "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
+              "updated": true
             }
           ],
-          "count": 3240
+          "count": 3242
         }
       },
       "WEAO74bee327": {
@@ -32976,8 +33072,8 @@
         "title": "Isaeva",
         "trackerId": "WEAO28fj47ht",
         "_id": "6a97a0b604f7721eb84803fd",
-        "version": "2.6.10",
-        "updatedDate": "11/16/2026 at 2:47 AM UTC",
+        "version": "2.7.0",
+        "updatedDate": "11/21/2026 at 10:06 PM UTC",
         "changelogs": {
           "trackerId": "WEAO28fj47ht",
           "name": "isaeva",
@@ -33342,9 +33438,17 @@
               "date": "2026-11-16T02:47:53.346Z",
               "supportedRobloxVersion": "version-4ea8e85481e34f46",
               "updated": true
+            },
+            {
+              "version": "2.7.0",
+              "changelog": "\u001b[2;32m[+]\u001b[0m Updated to version-2c6fd5e09aaf4cfa\n\u001b[2;32m[+]\u001b[0m Added Window Title, Tile Position and Roblox priorities\n\u001b[2;32m[+]\u001b[0m Added Quick Code login, server filters and game URL search\n\u001b[2;32m[+]\u001b[0m Added Output pinning, editor docking and onboarding tour\n\u001b[2;34m[*]\u001b[0m Improved tile sizing, game cards and window corners\n\u001b[2;34m[*]\u001b[0m Improved crash logs and security reports\n\u001b[2;34m[*]\u001b[0m Improved performance and autocomplete\n\u001b[2;33m[!]\u001b[0m Fixed Manager dimming and UI transitions\n\u001b[2;33m[!]\u001b[0m Fixed Create Group scrolling\n\u001b[2;31m[-]\u001b[0m Removed Client page, Auto Inject switch and Snapshot",
+              "timestamp": 1795298760281,
+              "date": "2026-11-21T22:06:00.281Z",
+              "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
+              "updated": true
             }
           ],
-          "count": 45
+          "count": 46
         }
       },
       "WEAO957nhh9s": {
