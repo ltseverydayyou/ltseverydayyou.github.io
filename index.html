@@ -11786,7 +11786,7 @@
 <link rel="stylesheet" href="tools/dat-editor.css?v=4.1" />
     <script defer src="tools/dat-editor.js"></script>
 
-<link rel="stylesheet" href="site.css?v=5.6" />
+<link rel="stylesheet" href="site.css?v=5.7" />
     <script defer src="site-motion.js?v=5.1"></script>
 </head>
 
@@ -11948,467 +11948,313 @@
                         </div>
                     </footer>
                 </section>
-                <section class="mcp-spotlight" aria-labelledby="home-mcp-title">
-                    <div class="mcp-spotlight__inner">
-                        <div class="mcp-spotlight__logo" aria-hidden="true">
-                            <img src="https://ltseverydayyou.gitlab.io/roblox-mcp-bridge/android-manager/artwork/roblox-mcp-icon-source.png"
-                                alt="" loading="lazy" />
-                        </div>
-                        <div class="mcp-spotlight__copy">
-                            <p class="mcp-spotlight__eyebrow">Featured project · MCP <span data-mcp-release-version>v2.6.2</span></p>
-                            <h2 id="home-mcp-title">Roblox MCP Bridge</h2>
-                            <p class="mcp-spotlight__description">
-                                Connect a live Roblox client to ChatGPT and other MCP-compatible hosts. The manager
-                                handles the local bridge, updates, reconnection, and the OpenAI tunnel on desktop or Android.
-                            </p>
-                            <div class="mcp-spotlight__tags" aria-label="Project highlights">
-                                <span>Windows manager</span>
-                                <span>Standalone Android</span>
-                                <span>Auto reconnect</span>
-                                <span>Open source</span>
-                            </div>
-                            <p class="mcp-origin">
-                                Unofficial fork of <a href="https://gitlab.com/upio/roblox-executor-mcp" target="_blank"
-                                    rel="noopener noreferrer">notpoiu/upio's original Roblox Executor MCP ↗</a>.
-                                The original project is independently maintained and continues to receive updates.
-                            </p>
-                        </div>
-                        <div class="mcp-spotlight__actions" aria-label="Roblox MCP Bridge downloads">
-                            <a class="mcp-download mcp-download--windows" data-mcp-platform="windows"
-                                href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases/v2.6.2/downloads/RobloxMcpManager-v2.6.2.exe">
-                                <span class="mcp-download__copy"><strong>Download for Windows</strong><span data-mcp-asset-version>.exe · v2.6.2</span></span>
-                                <span class="mcp-download__arrow" aria-hidden="true">↓</span>
-                            </a>
-                            <a class="mcp-download mcp-download--android" data-mcp-platform="android"
-                                href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases/v2.6.2/downloads/RobloxMcpManager-Android-v0.6.0.apk">
-                                <span class="mcp-download__copy"><strong>Download for Android</strong><span data-mcp-asset-version>.apk · v0.6.0</span></span>
-                                <span class="mcp-download__arrow" aria-hidden="true">↓</span>
-                            </a>
-                            <div class="mcp-link-row">
-                                <a class="mcp-link" data-mcp-release-link href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases"
-                                    target="_blank" rel="noopener noreferrer">Release notes ↗</a>
-                                <a class="mcp-link" href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge"
-                                    target="_blank" rel="noopener noreferrer">Source code ↗</a>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <section class="mcp-spotlight" data-mcp-project="android" aria-labelledby="home-android-mcp-title">
-                    <div class="mcp-spotlight__inner">
-                        <div class="mcp-spotlight__logo" aria-hidden="true">
-                            <img src="images/AndroidMCP.svg" alt="" loading="lazy" />
-                        </div>
-                        <div class="mcp-spotlight__copy">
-                            <p class="mcp-spotlight__eyebrow">Android device · MCP</p>
-                            <h2 id="home-android-mcp-title">Android MCP</h2>
-                            <p class="mcp-spotlight__description">Connect your Android device to ChatGPT and other MCP-compatible clients. Manage files, inspect the screen, control apps, and enable optional Shizuku or root capabilities.</p>
-                            <div class="mcp-spotlight__tags" aria-label="Android MCP highlights">
-                                <span>Android 8+</span>
-                                <span>OpenAI tunnels</span>
-                                <span>Accessibility</span>
-                                <span>Optional Shizuku / root</span>
-                            </div>
-                        </div>
-                        <div class="mcp-spotlight__actions" aria-label="Android MCP links">
-                            <a class="mcp-download mcp-download--android" href="https://gitlab.com/ltseverydayyou/android-mcp/-/releases"
-                                target="_blank" rel="noopener noreferrer">
-                                <span class="mcp-download__copy"><strong>Android releases</strong><span>APK downloads · ARM64</span></span>
-                                <span class="mcp-download__arrow" aria-hidden="true">↗</span>
-                            </a>
-                            <a class="mcp-download" href="https://gitlab.com/ltseverydayyou/android-mcp" target="_blank" rel="noopener noreferrer">
-                                <span class="mcp-download__copy"><strong>Source code</strong><span>View project on GitLab</span></span>
-                                <span class="mcp-download__arrow" aria-hidden="true">↗</span>
-                            </a>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="mcp-spotlight" data-mcp-project="windows" aria-labelledby="home-windows-mcp-title">
-                    <div class="mcp-spotlight__inner">
-                        <div class="mcp-spotlight__logo" aria-hidden="true">
-                            <img src="images/WindowsMCP.svg" alt="" loading="lazy" />
-                        </div>
-                        <div class="mcp-spotlight__copy">
-                            <p class="mcp-spotlight__eyebrow">Windows desktop · MCP</p>
-                            <h2 id="home-windows-mcp-title">Windows MCP</h2>
-                            <p class="mcp-spotlight__description">Connect your Windows PC to ChatGPT and other MCP-compatible clients. Use 70 tools for files, desktop control, commands, screenshots, and Git, with permission controls and optional administrator mode.</p>
-                            <div class="mcp-spotlight__tags" aria-label="Windows MCP highlights">
-                                <span>70 tools</span>
-                                <span>OpenAI tunnels</span>
-                                <span>Permission controls</span>
-                                <span>Admin OFF by default</span>
-                            </div>
-                        </div>
-                        <div class="mcp-spotlight__actions" aria-label="Windows MCP links">
-                            <a class="mcp-download mcp-download--windows" href="https://gitlab.com/ltseverydayyou/Windows-MCP/-/releases"
-                                target="_blank" rel="noopener noreferrer">
-                                <span class="mcp-download__copy"><strong>Windows releases</strong><span>Portable ZIP · Windows 10/11</span></span>
-                                <span class="mcp-download__arrow" aria-hidden="true">↗</span>
-                            </a>
-                            <a class="mcp-download" href="https://gitlab.com/ltseverydayyou/Windows-MCP" target="_blank" rel="noopener noreferrer">
-                                <span class="mcp-download__copy"><strong>Source code</strong><span>View project on GitLab</span></span>
-                                <span class="mcp-download__arrow" aria-hidden="true">↗</span>
-                            </a>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="mcp-spotlight" id="home-phone-cloner" aria-labelledby="home-phone-cloner-title">
-                    <div class="mcp-spotlight__inner">
-                        <div class="mcp-spotlight__logo" aria-hidden="true">
-                            <img src="images/PhoneCloner.svg" alt="" loading="lazy" />
-                        </div>
-                        <div class="mcp-spotlight__copy">
-                            <p class="mcp-spotlight__eyebrow">By Vyperia · Android app</p>
-                            <h2 id="home-phone-cloner-title">Vyperia Phone Cloner</h2>
-                            <p class="mcp-spotlight__description">
-                                Move photos, videos, folders, contacts and apps to another Android phone.
-                                Choose what to send over Wi-Fi or Bluetooth. Your originals stay on the old phone.
-                            </p>
-                            <div class="mcp-spotlight__tags" aria-label="Phone Cloner highlights">
-                                <span>Android 8+</span>
-                                <span>English / Bulgarian / Greek</span>
-                                <span>File and app sharing</span>
-                                <span>Resumable transfers</span>
-                                <span>Google / microG &amp; cloud</span>
-                                <span>Optional Shizuku</span>
-                            </div>
-                            <p class="mcp-origin">Google and compatible microG accounts use Android's own sign-in. App sign-ins, purchases and private app data aren't copied.</p>
-                        </div>
-                        <div class="mcp-spotlight__actions" aria-label="Phone Cloner downloads">
-                            <a class="mcp-download mcp-download--android" data-phone-platform="android"
-                                href="https://gitlab.com/ltseverydayyou/phone-cloner/-/releases/v1.2.0/downloads/VyperiaPhoneCloner-v1.2.0.apk">
-                                <span class="mcp-download__copy"><strong>Download for Android</strong><span data-phone-asset-version>.apk · v1.2.0</span></span>
-                                <span class="mcp-download__arrow" aria-hidden="true">↓</span>
-                            </a>
-                            <a class="mcp-download" href="https://gitlab.com/ltseverydayyou/phone-cloner"
-                                target="_blank" rel="noopener noreferrer">
-                                <span class="mcp-download__copy"><strong>GitLab project</strong><span>Source code and releases</span></span>
-                                <span class="mcp-download__arrow" aria-hidden="true">↗</span>
-                            </a>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="mcp-spotlight" id="home-app-cloner" aria-labelledby="home-app-cloner-title">
-                    <div class="mcp-spotlight__inner">
-                        <div class="mcp-spotlight__logo" aria-hidden="true">
-                            <img src="images/AppCloner.svg" alt="" loading="lazy" />
-                        </div>
-                        <div class="mcp-spotlight__copy">
-                            <p class="mcp-spotlight__eyebrow">By Vyperia · Android app</p>
-                            <h2 id="home-app-cloner-title">Vyperia App Cloner</h2>
-                            <p class="mcp-spotlight__description">
-                                Create multiple copies of your apps with separate logins and saved data.
-                                Give each copy its own name, icon and home-screen shortcut.
-                            </p>
-                            <div class="mcp-spotlight__tags" aria-label="App Cloner highlights">
-                                <span>Android 9+</span>
-                                <span>ARM64</span>
-                                <span>Separate app data</span>
-                                <span>No root required</span>
-                            </div>
-                            <p class="mcp-origin">App compatibility varies. Work profile mode is also available for one extra native copy per app.</p>
-                        </div>
-                        <div class="mcp-spotlight__actions" aria-label="App Cloner downloads">
-                            <a class="mcp-download mcp-download--android" data-app-platform="android"
-                                href="https://gitlab.com/ltseverydayyou/app-cloner/-/releases/V2.0.1/downloads/VyperiaAppCloner-v2.0.1.apk">
-                                <span class="mcp-download__copy"><strong>Download for Android</strong><span data-app-asset-version>.apk · v2.0.1</span></span>
-                                <span class="mcp-download__arrow" aria-hidden="true">↓</span>
-                            </a>
-                            <a class="mcp-download" href="https://gitlab.com/ltseverydayyou/app-cloner"
-                                target="_blank" rel="noopener noreferrer">
-                                <span class="mcp-download__copy"><strong>GitLab project</strong><span>Source code and releases</span></span>
-                                <span class="mcp-download__arrow" aria-hidden="true">↗</span>
-                            </a>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="mcp-spotlight" id="home-home-guard" aria-labelledby="home-home-guard-title">
-                    <div class="mcp-spotlight__inner">
-                        <div class="mcp-spotlight__logo" aria-hidden="true">
-                            <svg viewBox="0 0 108 108" width="100%" height="100%" focusable="false">
-                                <path fill="#163F4C" d="M26,7H82Q101,7 101,26V82Q101,101 82,101H26Q7,101 7,82V26Q7,7 26,7Z"/>
-                                <path fill="#CFF4E8" d="M54,19L81,29V51C81,68 69,82 54,90C39,82 27,68 27,51V29Z"/>
-                                <path fill="#163F4C" d="M54,36L70,50L66,54L63,51V67H56V57H51V67H45V51L42,54L38,50Z"/>
-                            </svg>
-                        </div>
-                        <div class="mcp-spotlight__copy">
-                            <p class="mcp-spotlight__eyebrow">By Vyperia · Android app</p>
-                            <h2 id="home-home-guard-title">Home Guard</h2>
-                            <p class="mcp-spotlight__description">
-                                Get an alert if Android switches away from your preferred home screen.
-                                With Shizuku running, Home Guard can switch it back automatically.
-                            </p>
-                            <div class="mcp-spotlight__tags" aria-label="Home Guard highlights">
-                                <span>Android 8+</span>
-                                <span>Bulgarian / English</span>
-                                <span>Optional Shizuku</span>
-                            </div>
-                            <p class="mcp-origin">Managed lock can enforce a built-in launcher on a phone set up with Home Guard as device owner.</p>
-                        </div>
-                        <div class="mcp-spotlight__actions" aria-label="Home Guard downloads">
-                            <a class="mcp-download mcp-download--android"
-                                href="https://gitlab.com/ltseverydayyou/home-guard/-/releases/v1.0.0/downloads/HomeGuard-v1.0.0.apk">
-                                <span class="mcp-download__copy"><strong>Download for Android</strong><span>.apk · v1.0.0</span></span>
-                                <span class="mcp-download__arrow" aria-hidden="true">↓</span>
-                            </a>
-                            <a class="mcp-download" href="https://gitlab.com/ltseverydayyou/home-guard"
-                                target="_blank" rel="noopener noreferrer">
-                                <span class="mcp-download__copy"><strong>GitLab project</strong><span>Source code and releases</span></span>
-                                <span class="mcp-download__arrow" aria-hidden="true">↗</span>
-                            </a>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="mcp-spotlight" id="home-vyperia-git" aria-labelledby="home-vyperia-git-title">
-                    <div class="mcp-spotlight__inner">
-                        <div class="mcp-spotlight__logo" aria-hidden="true">
-                            <img src="images/VyperiaGit.png" alt="" loading="lazy" />
-                        </div>
-                        <div class="mcp-spotlight__copy">
-                            <p class="mcp-spotlight__eyebrow">By Vyperia &middot; Android app</p>
-                            <h2 id="home-vyperia-git-title">Vyperia Git</h2>
-                            <p class="mcp-spotlight__description">
-                                Manage Git repositories directly on Android, with GitLab and GitHub integration.
-                                Review diffs, select files to commit, manage branches, and edit source code in a mobile-friendly editor.
-                            </p>
-                            <div class="mcp-spotlight__tags" aria-label="Vyperia Git highlights">
-                                <span>GitLab &amp; GitHub</span>
-                                <span>Commits &amp; branches</span>
-                                <span>Code editor</span>
-                                <span>Issues &amp; CI/CD</span>
-                                <span>No root required</span>
-                            </div>
-                            <p class="mcp-origin">Includes file staging, repository history, clone, fetch, pull and push, with optional hosted account connections.</p>
-                        </div>
-                        <div class="mcp-spotlight__actions" aria-label="Vyperia Git downloads">
-                            <a class="mcp-download mcp-download--android"
-                                href="https://gitlab.com/ltseverydayyou/vyperia-git/-/releases/v1.1.0/downloads/VyperiaGit-v1.1.0.apk">
-                                <span class="mcp-download__copy"><strong>Download for Android</strong><span>.apk &middot; v1.1.0</span></span>
-                                <span class="mcp-download__arrow" aria-hidden="true">&darr;</span>
-                            </a>
-                            <div class="mcp-link-row">
-                                <a class="mcp-link" href="https://gitlab.com/ltseverydayyou/vyperia-git/-/releases" target="_blank" rel="noopener noreferrer">Release notes &nearr;</a>
-                                <a class="mcp-link" href="https://gitlab.com/ltseverydayyou/vyperia-git" target="_blank" rel="noopener noreferrer">Source code &nearr;</a>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="mcp-spotlight" id="home-vyperia-rpc" aria-labelledby="home-vyperia-rpc-title">
-                    <div class="mcp-spotlight__inner">
-                        <div class="mcp-spotlight__logo" aria-hidden="true">
-                            <img src="images/VyperiaRPC.svg" alt="" loading="lazy" />
-                        </div>
-                        <div class="mcp-spotlight__copy">
-                            <p class="mcp-spotlight__eyebrow">By Vyperia &middot; Android app</p>
-                            <h2 id="home-vyperia-rpc-title">Vyperia RPC</h2>
-                            <p class="mcp-spotlight__description">
-                                Show the games and apps you're using on Discord with Rich Presence.
-                                Automatically detect foreground activity, use installed app icons, and customize your activity details.
-                            </p>
-                            <div class="mcp-spotlight__tags" aria-label="Vyperia RPC highlights">
-                                <span>Android 10+</span>
-                                <span>Automatic game detection</span>
-                                <span>Custom activity</span>
-                                <span>Installed app icons</span>
-                                <span>No root required</span>
-                                <span>No Discord token required</span>
-                            </div>
-                            <p class="mcp-origin">Requires your own Discord application ID and a compatible Discord client. Optional automatic icon sharing uses temporary public image hosting. Local RPC transport is experimental.</p>
-                        </div>
-                        <div class="mcp-spotlight__actions" aria-label="Vyperia RPC downloads">
-                            <a class="mcp-download mcp-download--android" href="https://gitlab.com/ltseverydayyou/vyperia-rpc/-/releases/permalink/latest/downloads/Vyperia-RPC-v1.0.0.apk">
-                                <span class="mcp-download__copy"><strong>Download for Android</strong><span>Installable APK &middot; v1.0.0</span></span>
-                                <span class="mcp-download__arrow" aria-hidden="true">&darr;</span>
-                            </a>
-                            <div class="mcp-link-row">
-                                <a class="mcp-link" href="https://gitlab.com/ltseverydayyou/vyperia-rpc/-/releases" target="_blank" rel="noopener noreferrer">Release notes &nearr;</a>
-                                <a class="mcp-link" href="https://gitlab.com/ltseverydayyou/vyperia-rpc" target="_blank" rel="noopener noreferrer">Source code &nearr;</a>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="mcp-spotlight" id="home-vyperia-optimizer" aria-labelledby="home-vyperia-optimizer-title">
-                    <div class="mcp-spotlight__inner">
-                        <div class="mcp-spotlight__logo" aria-hidden="true">
-                            <img src="images/VyperiaOptimizer.png" alt="" loading="lazy" />
-                        </div>
-                        <div class="mcp-spotlight__copy">
-                            <p class="mcp-spotlight__eyebrow">By Vyperia &middot; Windows and Android</p>
-                            <h2 id="home-vyperia-optimizer-title">Vyperia Optimizer</h2>
-                            <p class="mcp-spotlight__description">
-                                Debloat, tune performance, and preview files before cleaning them.
-                                Manage Windows startup and power plans or Android graphics, apps, and battery use.
-                            </p>
-                            <div class="mcp-spotlight__tags" aria-label="Vyperia Optimizer highlights">
-                                <span>Windows 10/11</span>
-                                <span>Android 8+</span>
-                                <span>Reversible tweaks</span>
-                                <span>Hardware and network tools</span>
-                                <span>Free and open source</span>
-                            </div>
-                        </div>
-                        <div class="mcp-spotlight__actions" aria-label="Vyperia Optimizer downloads">
-                            <a class="mcp-download mcp-download--windows"
-                                href="https://gitlab.com/ltseverydayyou/vyperia-optimizer/-/releases/permalink/latest/downloads/Vyperia-Optimizer.exe">
-                                <span class="mcp-download__copy"><strong>Download for Windows</strong><span>Portable EXE</span></span>
-                                <span class="mcp-download__arrow" aria-hidden="true">&darr;</span>
-                            </a>
-                            <a class="mcp-download mcp-download--android"
-                                href="https://gitlab.com/ltseverydayyou/vyperia-optimizer/-/releases/permalink/latest/downloads/Vyperia-Optimizer.apk">
-                                <span class="mcp-download__copy"><strong>Download for Android</strong><span>Installable APK</span></span>
-                                <span class="mcp-download__arrow" aria-hidden="true">&darr;</span>
-                            </a>
-                            <div class="mcp-link-row">
-                                <a class="mcp-link" href="https://gitlab.com/ltseverydayyou/vyperia-optimizer/-/releases/permalink/latest"
-                                    target="_blank" rel="noopener noreferrer">Release notes &nearr;</a>
-                                <a class="mcp-link" href="https://gitlab.com/ltseverydayyou/vyperia-optimizer"
-                                    target="_blank" rel="noopener noreferrer">Source code &nearr;</a>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="mcp-spotlight mcp-spotlight--compressor" aria-labelledby="home-compressor-title">
-            <div class="mcp-spotlight__inner">
-                <div class="mcp-spotlight__logo" aria-hidden="true">
-                    <img src="https://ltseverydayyou.gitlab.io/WindowsCompressor/Imgs/maxwell.png" alt="" loading="lazy" />
-                </div>
-                <div class="mcp-spotlight__copy">
-                    <p class="mcp-spotlight__eyebrow">Featured project · Windows <span>v0.3.1</span></p>
-                    <h2 id="home-compressor-title">WindowsCompressor</h2>
-                    <p class="mcp-spotlight__description">
-                        A compact Windows desktop compressor for shrinking videos, images, audio, and regular files.
-                        Queue individual files or folders, pick a quality preset or target size, and keep the originals untouched.
-                    </p>
-                    <div class="mcp-spotlight__tags" aria-label="Compressor highlights">
-                        <span>Target file size</span>
-                        <span>Batch queue</span>
-                        <span>Video · image · audio</span>
-                        <span>Single-file EXE</span>
-                    </div>
-                    <p class="mcp-origin">Built for Windows with automatic FFmpeg setup, compression progress, saved-space reporting, and a midnight-purple UI.</p>
-                </div>
-                <div class="mcp-spotlight__actions" aria-label="WindowsCompressor downloads">
-                    <a class="mcp-download mcp-download--windows" href="https://github.com/ltseverydayyou/WindowsCompressor/releases/download/v0.3.1/Compressor.exe">
-                        <span class="mcp-download__copy"><strong>Download Compressor</strong><span>.exe · v0.3.1</span></span>
-                        <span class="mcp-download__arrow" aria-hidden="true">↓</span>
-                    </a>
-                    <div class="mcp-link-row">
-                        <a class="mcp-link" href="https://gitlab.com/ltseverydayyou/WindowsCompressor/-/releases" target="_blank" rel="noopener noreferrer">Release notes ↗</a>
-                        <a class="mcp-link" href="https://gitlab.com/ltseverydayyou/WindowsCompressor" target="_blank" rel="noopener noreferrer">Source code ↗</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-                <div class="home-blockads-grid">
-                    <section class="mcp-spotlight home-blockads" aria-labelledby="home-blockads-title">
-                        <div class="mcp-spotlight__inner">
-                            <div class="mcp-spotlight__logo" aria-hidden="true">
-                                <img src="https://ltseverydayyou.gitlab.io/blockads-android/fastlane/metadata/android/en-US/images/icon.png"
-                                    alt="" loading="lazy" />
-                            </div>
-                            <div class="mcp-spotlight__copy">
-                                <p class="mcp-spotlight__eyebrow">Original app · Android <span id="blockads-rank">Android APK</span></p>
-                                <h2 id="home-blockads-title">BlockAds for Android</h2>
-                                <p class="mcp-spotlight__description">
-                                    The original, open-source BlockAds app for Android. Choose a version and download
-                                    its APK directly from the original project's GitHub releases.
-                                </p>
-                                <p class="mcp-origin">
-                                    Original app by <a href="https://github.com/pass-with-high-score/blockads-android"
-                                        target="_blank" rel="noopener noreferrer">pass-with-high-score ↗</a>.
-                                    Listed here as a recommendation and a direct download shortcut to the original app.
-                                </p>
-                                <div class="mcp-spotlight__tags" aria-label="BlockAds highlights">
-                                    <span>Android</span>
-                                    <span>System-wide ad blocking</span>
-                                    <span>Open source</span>
-                                    <span>Direct APK downloads</span>
+                <section class="home-apps" aria-labelledby="home-apps-title">
+                    <header class="home-apps__header">
+                        <h2 id="home-apps-title">Apps &amp; tools</h2>
+                    </header>
+                    <div class="home-apps__grid">
+                        <article class="home-app home-app--featured" id="home-mcp" aria-labelledby="home-mcp-title">
+                            <header class="home-app__header">
+                                <div class="home-app__icon" aria-hidden="true">
+                                    <img src="https://ltseverydayyou.gitlab.io/roblox-mcp-bridge/android-manager/artwork/roblox-mcp-icon-source.png" alt="" width="56" height="56" loading="lazy" />
                                 </div>
+                                <div>
+                                    <p class="home-app__platform">Windows · Android</p>
+                                    <h3 id="home-mcp-title">Roblox MCP Bridge</h3>
+                                </div>
+                            </header>
+                            <p class="home-app__summary">Connect a live Roblox client to an MCP host. The manager handles setup, updates, and reconnection.</p>
+                            <p class="home-app__note">Unofficial fork of the <a href="https://gitlab.com/upio/roblox-executor-mcp" target="_blank" rel="noopener noreferrer">original Roblox Executor MCP <span aria-hidden="true">↗</span></a>.</p>
+                            <div class="home-app__downloads">
+                                <a class="home-app__download" data-mcp-platform="windows" href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases/v2.6.3/downloads/RobloxMcpManager-v2.6.3.exe">
+                                    <span><strong>Windows manager</strong><small data-mcp-asset-version>EXE · v2.6.3</small></span>
+                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
+                                </a>
+                                <a class="home-app__download" data-mcp-platform="android" href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases/v2.6.3/downloads/RobloxMcpManager-Android-v0.6.1.apk">
+                                    <span><strong>Android manager</strong><small data-mcp-asset-version>APK · v0.6.1</small></span>
+                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
+                                </a>
                             </div>
-                            <div class="mcp-spotlight__actions" aria-label="BlockAds Android releases">
-                                <div class="home-blockads__versions">
-                                    <div class="home-blockads__release-meta">
-                                        <span>Latest release</span>
-                                        <strong id="blockads-latest">Loading…</strong>
-                                    </div>
-                                    <label for="blockads-version">Choose APK version</label>
+                            <div class="home-app__links">
+                                <a href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
+                                <a href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </article>
+
+                        <article class="home-app" id="home-vyperia-optimizer" aria-labelledby="home-vyperia-optimizer-title">
+                            <header class="home-app__header">
+                                <div class="home-app__icon" aria-hidden="true">
+                                    <img src="images/VyperiaOptimizer.svg" alt="" width="56" height="56" loading="lazy" />
+                                </div>
+                                <div>
+                                    <p class="home-app__platform">Android · Windows</p>
+                                    <h3 id="home-vyperia-optimizer-title">Vyperia Optimizer</h3>
+                                </div>
+                            </header>
+                            <p class="home-app__summary">Tune game graphics, manage startup and background apps, and review cleanup before applying changes.</p>
+                            <div class="home-app__downloads">
+                                <a class="home-app__download" data-optimizer-platform="android" href="https://gitlab.com/ltseverydayyou/vyperia-optimizer/-/releases/v1.1.0/downloads/Vyperia-Optimizer.apk">
+                                    <span><strong>Android APK</strong><small data-optimizer-asset-version>APK · v1.1.0</small></span>
+                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
+                                </a>
+                                <a class="home-app__download" data-optimizer-platform="windows" href="https://gitlab.com/ltseverydayyou/vyperia-optimizer/-/releases/v1.0.3/downloads/Vyperia-Optimizer.exe">
+                                    <span><strong>Windows app</strong><small data-optimizer-asset-version>EXE · v1.0.2</small></span>
+                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
+                                </a>
+                            </div>
+                            <div class="home-app__links">
+                                <a href="https://gitlab.com/ltseverydayyou/vyperia-optimizer/-/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
+                                <a href="https://gitlab.com/ltseverydayyou/vyperia-optimizer" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </article>
+
+                        <article class="home-app" id="home-blockads-windows" aria-labelledby="home-blockads-windows-title">
+                            <header class="home-app__header">
+                                <div class="home-app__icon" aria-hidden="true">
+                                    <img src="https://ltseverydayyou.gitlab.io/blockads-android/fastlane/metadata/android/en-US/images/icon.png" alt="" width="56" height="56" loading="lazy" />
+                                </div>
+                                <div>
+                                    <p class="home-app__platform">Windows x64</p>
+                                    <h3 id="home-blockads-windows-title">BlockAds for Windows</h3>
+                                </div>
+                            </header>
+                            <p class="home-app__summary">Vyperia’s Windows port adds local ad filtering, cosmetic rules, and tray controls.</p>
+                            <p class="home-app__note">HTTPS page filtering requires certificate setup and apps that use the Windows proxy.</p>
+                            <div class="home-app__downloads">
+                                <a class="home-app__download" data-blockads-platform="windows" href="https://gitlab.com/ltseverydayyou/blockads-android/-/releases/windows-v2.1.0/downloads/BlockAds-Windows-Setup-v2.1.0.exe">
+                                    <span><strong>Windows installer</strong><small data-blockads-asset-version>EXE · v2.1.0</small></span>
+                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
+                                </a>
+                                <a class="home-app__download" data-blockads-platform="portable" href="https://gitlab.com/ltseverydayyou/blockads-android/-/releases/windows-v2.1.0/downloads/BlockAds-Windows-Portable-v2.1.0.zip">
+                                    <span><strong>Portable build</strong><small data-blockads-asset-version>ZIP · v2.1.0</small></span>
+                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
+                                </a>
+                            </div>
+                            <div class="home-app__links">
+                                <a href="https://gitlab.com/ltseverydayyou/blockads-android/-/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
+                                <a href="https://gitlab.com/ltseverydayyou/blockads-android" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </article>
+
+                        <article class="home-app" id="home-blockads" aria-labelledby="home-blockads-title">
+                            <header class="home-app__header">
+                                <div class="home-app__icon" aria-hidden="true">
+                                    <img src="https://ltseverydayyou.gitlab.io/blockads-android/fastlane/metadata/android/en-US/images/icon.png" alt="" width="56" height="56" loading="lazy" />
+                                </div>
+                                <div>
+                                    <p class="home-app__platform">Android</p>
+                                    <h3 id="home-blockads-title">BlockAds for Android</h3>
+                                </div>
+                            </header>
+                            <p class="home-app__summary">The original BlockAds app by pass-with-high-score, with a version picker for older phone and tablet builds.</p>
+                            <div class="home-app__downloads">
+                                <label class="home-app__version" for="blockads-version">
+                                    <span>APK version</span>
                                     <select id="blockads-version" disabled>
-                                        <option>Loading GitHub releases…</option>
+                                        <option>v7.2.0 · Latest</option>
                                     </select>
-                                    <small id="blockads-status" role="status" aria-live="polite">Fetching Android APK releases…</small>
-                                </div>
-                                <a class="mcp-download mcp-download--android home-blockads__download" id="blockads-download"
-                                    href="https://github.com/pass-with-high-score/blockads-android/releases/latest">
-                                    View latest release <span aria-hidden="true">↗</span>
-                                </a>
-                                <a class="mcp-download home-blockads__all"
-                                    href="https://github.com/pass-with-high-score/blockads-android/releases"
-                                    target="_blank" rel="noopener noreferrer">
-                                    All releases <span aria-hidden="true">↗</span>
+                                </label>
+                                <small class="home-app__status" id="blockads-status" role="status"></small>
+                                <a class="home-app__download" id="blockads-download" href="https://github.com/pass-with-high-score/blockads-android/releases/download/v7.2.0/app-github-universal-release.apk">
+                                    <span><strong>Download Android APK</strong><small id="blockads-download-version">APK · v7.2.0</small></span>
+                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
                                 </a>
                             </div>
-                        </div>
-                    </section>
+                            <div class="home-app__links">
+                                <a href="https://github.com/pass-with-high-score/blockads-android/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
+                                <a href="https://github.com/pass-with-high-score/blockads-android" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </article>
 
-                    <section class="mcp-spotlight home-blockads home-blockads--windows" aria-labelledby="home-blockads-windows-title">
-                        <div class="mcp-spotlight__inner">
-                            <div class="mcp-spotlight__logo" aria-hidden="true">
-                                <img src="https://ltseverydayyou.gitlab.io/blockads-android/fastlane/metadata/android/en-US/images/icon.png"
-                                    alt="" loading="lazy" />
-                            </div>
-                            <div class="mcp-spotlight__copy">
-                                <p class="mcp-spotlight__eyebrow">Edited Windows version · Unofficial port <span>v2.0.0</span></p>
-                                <h2 id="home-blockads-windows-title">BlockAds for Windows</h2>
-                                <p class="mcp-spotlight__description">
-                                    My Windows-specific version of BlockAds, with local web filtering, cosmetic blocking,
-                                    and Windows app rules.
-                                </p>
-                                <p class="mcp-origin">
-                                    Edited and maintained by <a href="https://gitlab.com/ltseverydayyou"
-                                        target="_blank" rel="noopener noreferrer">ltseverydayyou ↗</a>, based on the original
-                                    <a href="https://github.com/pass-with-high-score/blockads-android"
-                                        target="_blank" rel="noopener noreferrer">BlockAds by pass-with-high-score ↗</a>.
-                                </p>
-                                <div class="mcp-spotlight__tags" aria-label="BlockAds Windows highlights">
-                                    <span>Windows 10/11</span>
-                                    <span>HTTP/HTTPS filtering</span>
-                                    <span>App firewall</span>
-                                    <span>Open source</span>
+                        <article class="home-app" id="home-vyperia-git" aria-labelledby="home-vyperia-git-title">
+                            <header class="home-app__header">
+                                <div class="home-app__icon" aria-hidden="true">
+                                    <img src="images/VyperiaGit.png" alt="" width="56" height="56" loading="lazy" />
                                 </div>
-                            </div>
-                            <div class="mcp-spotlight__actions" aria-label="BlockAds Windows downloads">
-                                <a class="mcp-download mcp-download--windows"
-                                    href="https://gitlab.com/ltseverydayyou/blockads-android/-/releases/windows-v2.0.0/downloads/BlockAds-Windows-Setup-v2.0.0.exe">
-                                    <span class="mcp-download__copy"><strong>Windows installer</strong><span>EXE · v2.0.0</span></span>
-                                    <span class="mcp-download__arrow" aria-hidden="true">↓</span>
-                                </a>
-                                <a class="mcp-download"
-                                    href="https://gitlab.com/ltseverydayyou/blockads-android/-/releases/windows-v2.0.0/downloads/BlockAds-Windows-Portable-v2.0.0.zip">
-                                    <span class="mcp-download__copy"><strong>Portable ZIP</strong><span>Windows x64 · v2.0.0</span></span>
-                                    <span class="mcp-download__arrow" aria-hidden="true">↓</span>
-                                </a>
-                                <div class="mcp-link-row">
-                                    <a class="mcp-link" href="https://gitlab.com/ltseverydayyou/blockads-android/-/releases"
-                                        target="_blank" rel="noopener noreferrer">All Windows releases ↗</a>
-                                    <a class="mcp-link" href="https://gitlab.com/ltseverydayyou/blockads-android"
-                                        target="_blank" rel="noopener noreferrer">Windows source code ↗</a>
+                                <div>
+                                    <p class="home-app__platform">Android</p>
+                                    <h3 id="home-vyperia-git-title">Vyperia Git</h3>
                                 </div>
-                                <small class="home-blockads__note">HTTPS page filtering needs certificate setup and apps using the Windows proxy.</small>
+                            </header>
+                            <p class="home-app__summary">Clone repositories, review changes, resolve conflicts, and commit from your phone.</p>
+                            <div class="home-app__downloads">
+                                <a class="home-app__download" data-git-platform="android" href="https://gitlab.com/ltseverydayyou/vyperia-git/-/releases/v1.1.1/downloads/VyperiaGit-v1.1.1.apk">
+                                    <span><strong>Android APK</strong><small data-git-asset-version>APK · v1.1.1</small></span>
+                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
+                                </a>
                             </div>
-                        </div>
-                    </section>
-                </div>
+                            <div class="home-app__links">
+                                <a href="https://gitlab.com/ltseverydayyou/vyperia-git/-/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
+                                <a href="https://gitlab.com/ltseverydayyou/vyperia-git" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </article>
 
-                <div id="home_sections"></div>
+                        <article class="home-app" id="home-vyperia-rpc" aria-labelledby="home-vyperia-rpc-title">
+                            <header class="home-app__header">
+                                <div class="home-app__icon" aria-hidden="true">
+                                    <img src="images/VyperiaRPC.svg" alt="" width="56" height="56" loading="lazy" />
+                                </div>
+                                <div>
+                                    <p class="home-app__platform">Android</p>
+                                    <h3 id="home-vyperia-rpc-title">Vyperia RPC</h3>
+                                </div>
+                            </header>
+                            <p class="home-app__summary">Show supported Android apps and games in your Discord Rich Presence.</p>
+                            <div class="home-app__downloads">
+                                <a class="home-app__download" data-rpc-platform="android" href="https://gitlab.com/ltseverydayyou/vyperia-rpc/-/releases/v1.1.0/downloads/Vyperia-RPC-v1.1.0.apk">
+                                    <span><strong>Android APK</strong><small data-rpc-asset-version>APK · v1.1.0</small></span>
+                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
+                                </a>
+                            </div>
+                            <div class="home-app__links">
+                                <a href="https://gitlab.com/ltseverydayyou/vyperia-rpc/-/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
+                                <a href="https://gitlab.com/ltseverydayyou/vyperia-rpc" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </article>
+
+                        <article class="home-app" id="home-phone-cloner" aria-labelledby="home-phone-cloner-title">
+                            <header class="home-app__header">
+                                <div class="home-app__icon" aria-hidden="true">
+                                    <img src="images/PhoneCloner.svg" alt="" width="56" height="56" loading="lazy" />
+                                </div>
+                                <div>
+                                    <p class="home-app__platform">Android</p>
+                                    <h3 id="home-phone-cloner-title">Vyperia Phone Cloner</h3>
+                                </div>
+                            </header>
+                            <p class="home-app__summary">Clone apps into a work profile and keep personal and work copies separate.</p>
+                            <div class="home-app__downloads">
+                                <a class="home-app__download" data-phone-platform="android" href="https://gitlab.com/ltseverydayyou/phone-cloner/-/releases/v1.2.0/downloads/VyperiaPhoneCloner-v1.2.0.apk">
+                                    <span><strong>Android APK</strong><small data-phone-asset-version>APK · v1.2.0</small></span>
+                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
+                                </a>
+                            </div>
+                            <div class="home-app__links">
+                                <a href="https://gitlab.com/ltseverydayyou/phone-cloner/-/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
+                                <a href="https://gitlab.com/ltseverydayyou/phone-cloner" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </article>
+
+                        <article class="home-app" id="home-app-cloner" aria-labelledby="home-app-cloner-title">
+                            <header class="home-app__header">
+                                <div class="home-app__icon" aria-hidden="true">
+                                    <img src="images/AppCloner.svg" alt="" width="56" height="56" loading="lazy" />
+                                </div>
+                                <div>
+                                    <p class="home-app__platform">Android</p>
+                                    <h3 id="home-app-cloner-title">Vyperia App Cloner</h3>
+                                </div>
+                            </header>
+                            <p class="home-app__summary">Build another installable copy of an APK with a different app name and package.</p>
+                            <div class="home-app__downloads">
+                                <a class="home-app__download" data-app-platform="android" href="https://gitlab.com/ltseverydayyou/app-cloner/-/releases/V2.0.1/downloads/VyperiaAppCloner-v2.0.1.apk">
+                                    <span><strong>Android APK</strong><small data-app-asset-version>APK · v2.0.1</small></span>
+                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
+                                </a>
+                            </div>
+                            <div class="home-app__links">
+                                <a href="https://gitlab.com/ltseverydayyou/app-cloner/-/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
+                                <a href="https://gitlab.com/ltseverydayyou/app-cloner" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </article>
+
+                        <article class="home-app" id="home-home-guard" aria-labelledby="home-home-guard-title">
+                            <header class="home-app__header">
+                                <div class="home-app__icon" aria-hidden="true">
+                                    <svg viewBox="0 0 108 108" width="100%" height="100%" focusable="false">
+                                    <path fill="#163F4C" d="M26,7H82Q101,7 101,26V82Q101,101 82,101H26Q7,101 7,82V26Q7,7 26,7Z"/>
+                                    <path fill="#CFF4E8" d="M54,19L81,29V51C81,68 69,82 54,90C39,82 27,68 27,51V29Z"/>
+                                    <path fill="#163F4C" d="M54,36L70,50L66,54L63,51V67H56V57H51V67H45V51L42,54L38,50Z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="home-app__platform">Android</p>
+                                    <h3 id="home-home-guard-title">Home Guard</h3>
+                                </div>
+                            </header>
+                            <p class="home-app__summary">Get an alert when Android switches launchers. With Shizuku, Home Guard can switch it back.</p>
+                            <div class="home-app__downloads">
+                                <a class="home-app__download" data-guard-platform="android" href="https://gitlab.com/ltseverydayyou/home-guard/-/releases/v1.0.0/downloads/HomeGuard-v1.0.0.apk">
+                                    <span><strong>Android APK</strong><small data-guard-asset-version>APK · v1.0.0</small></span>
+                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
+                                </a>
+                            </div>
+                            <div class="home-app__links">
+                                <a href="https://gitlab.com/ltseverydayyou/home-guard/-/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
+                                <a href="https://gitlab.com/ltseverydayyou/home-guard" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </article>
+
+                        <article class="home-app" id="home-compressor" aria-labelledby="home-compressor-title">
+                            <header class="home-app__header">
+                                <div class="home-app__icon" aria-hidden="true">
+                                    <img src="https://ltseverydayyou.gitlab.io/WindowsCompressor/Imgs/maxwell.png" alt="" width="56" height="56" loading="lazy" />
+                                </div>
+                                <div>
+                                    <p class="home-app__platform">Windows</p>
+                                    <h3 id="home-compressor-title">WindowsCompressor</h3>
+                                </div>
+                            </header>
+                            <p class="home-app__summary">Compress files and inspect how much disk space you recovered.</p>
+                            <div class="home-app__downloads">
+                                <a class="home-app__download" data-compressor-platform="windows" href="https://gitlab.com/ltseverydayyou/WindowsCompressor/-/releases/v0.3.3/downloads/Compressor.exe">
+                                    <span><strong>Windows app</strong><small data-compressor-asset-version>EXE · v0.3.3</small></span>
+                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
+                                </a>
+                            </div>
+                            <div class="home-app__links">
+                                <a href="https://gitlab.com/ltseverydayyou/WindowsCompressor/-/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
+                                <a href="https://gitlab.com/ltseverydayyou/WindowsCompressor" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </article>
+
+                        <article class="home-app" id="home-android-mcp" aria-labelledby="home-android-mcp-title">
+                            <header class="home-app__header">
+                                <div class="home-app__icon" aria-hidden="true">
+                                    <img src="images/AndroidMCP.svg" alt="" width="56" height="56" loading="lazy" />
+                                </div>
+                                <div>
+                                    <p class="home-app__platform">Android ARM64</p>
+                                    <h3 id="home-android-mcp-title">Android MCP</h3>
+                                </div>
+                            </header>
+                            <p class="home-app__summary">Connect an Android phone to an MCP client for device, app, and media tools.</p>
+                            <div class="home-app__downloads">
+                                <a class="home-app__download" data-android-mcp-platform="android" href="https://gitlab.com/ltseverydayyou/android-mcp/-/releases/v1.1.3/downloads/AndroidMcp-v1.1.3.apk">
+                                    <span><strong>Android APK</strong><small data-android-mcp-asset-version>APK · v1.1.3</small></span>
+                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
+                                </a>
+                            </div>
+                            <div class="home-app__links">
+                                <a href="https://gitlab.com/ltseverydayyou/android-mcp/-/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
+                                <a href="https://gitlab.com/ltseverydayyou/android-mcp" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </article>
+
+                        <article class="home-app" id="home-windows-mcp" aria-labelledby="home-windows-mcp-title">
+                            <header class="home-app__header">
+                                <div class="home-app__icon" aria-hidden="true">
+                                    <img src="images/WindowsMCP.svg" alt="" width="56" height="56" loading="lazy" />
+                                </div>
+                                <div>
+                                    <p class="home-app__platform">Windows x64</p>
+                                    <h3 id="home-windows-mcp-title">Windows MCP</h3>
+                                </div>
+                            </header>
+                            <p class="home-app__summary">Connect a Windows PC to an MCP client for desktop, shell, and media tools.</p>
+                            <div class="home-app__downloads">
+                                <a class="home-app__download" data-windows-mcp-platform="portable" href="https://gitlab.com/ltseverydayyou/Windows-MCP/-/releases/v1.0.1/downloads/Windows-MCP-1.0.1-win-x64.zip">
+                                    <span><strong>Portable build</strong><small data-windows-mcp-asset-version>ZIP · v1.0.1</small></span>
+                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
+                                </a>
+                            </div>
+                            <div class="home-app__links">
+                                <a href="https://gitlab.com/ltseverydayyou/Windows-MCP/-/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
+                                <a href="https://gitlab.com/ltseverydayyou/Windows-MCP" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </article>
+                    </div>
+                </section>
             </section>
 
             <section id="pq" class="pp">
@@ -12419,7 +12265,7 @@
                                 alt="" />
                         </div>
                         <div class="mcp-spotlight__copy">
-                            <p class="mcp-spotlight__eyebrow">Roblox tooling · MCP <span data-mcp-release-version>v2.6.2</span></p>
+                            <p class="mcp-spotlight__eyebrow">Roblox tooling · MCP <span data-mcp-release-version>v2.6.3</span></p>
                             <h2 id="mcp-page-title">Your Roblox client, connected.</h2>
                             <p class="mcp-spotlight__description">
                                 Roblox MCP Bridge exposes a connected client through the Model Context Protocol. Use the
@@ -12441,13 +12287,13 @@
                         </div>
                         <div class="mcp-spotlight__actions" aria-label="Roblox MCP Bridge downloads">
                             <a class="mcp-download mcp-download--windows" data-mcp-platform="windows"
-                                href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases/v2.6.2/downloads/RobloxMcpManager-v2.6.2.exe">
+                                href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases/v2.6.3/downloads/RobloxMcpManager-v2.6.3.exe">
                                 <span class="mcp-download__copy"><strong>Windows manager</strong><span data-mcp-asset-version>Download .exe · v2.6.2</span></span>
                                 <span class="mcp-download__arrow" aria-hidden="true">↓</span>
                             </a>
                             <a class="mcp-download mcp-download--android" data-mcp-platform="android"
-                                href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases/v2.6.2/downloads/RobloxMcpManager-Android-v0.6.0.apk">
-                                <span class="mcp-download__copy"><strong>Android manager</strong><span data-mcp-asset-version>.apk · v0.6.0</span></span>
+                                href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases/v2.6.3/downloads/RobloxMcpManager-Android-v0.6.1.apk">
+                                <span class="mcp-download__copy"><strong>Android manager</strong><span data-mcp-asset-version>.apk · v0.6.1</span></span>
                                 <span class="mcp-download__arrow" aria-hidden="true">↓</span>
                             </a>
                             <div class="mcp-link-row">
@@ -12477,9 +12323,9 @@
                             </div>
                         </div>
                         <div class="mcp-spotlight__actions" aria-label="Android MCP links">
-                            <a class="mcp-download mcp-download--android" href="https://gitlab.com/ltseverydayyou/android-mcp/-/releases"
+                            <a class="mcp-download mcp-download--android" data-android-mcp-platform="android" href="https://gitlab.com/ltseverydayyou/android-mcp/-/releases/v1.1.3/downloads/AndroidMcp-v1.1.3.apk"
                                 target="_blank" rel="noopener noreferrer">
-                                <span class="mcp-download__copy"><strong>Android releases</strong><span>APK downloads · ARM64</span></span>
+                                <span class="mcp-download__copy"><strong>Download for Android</strong><span data-android-mcp-asset-version>APK · v1.1.3</span></span>
                                 <span class="mcp-download__arrow" aria-hidden="true">↗</span>
                             </a>
                             <a class="mcp-download" href="https://gitlab.com/ltseverydayyou/android-mcp" target="_blank" rel="noopener noreferrer">
@@ -12507,9 +12353,9 @@
                             </div>
                         </div>
                         <div class="mcp-spotlight__actions" aria-label="Windows MCP links">
-                            <a class="mcp-download mcp-download--windows" href="https://gitlab.com/ltseverydayyou/Windows-MCP/-/releases"
+                            <a class="mcp-download mcp-download--windows" data-windows-mcp-platform="portable" href="https://gitlab.com/ltseverydayyou/Windows-MCP/-/releases/v1.0.1/downloads/Windows-MCP-1.0.1-win-x64.zip"
                                 target="_blank" rel="noopener noreferrer">
-                                <span class="mcp-download__copy"><strong>Windows releases</strong><span>Portable ZIP · Windows 10/11</span></span>
+                                <span class="mcp-download__copy"><strong>Download for Windows</strong><span data-windows-mcp-asset-version>ZIP · v1.0.1</span></span>
                                 <span class="mcp-download__arrow" aria-hidden="true">↗</span>
                             </a>
                             <a class="mcp-download" href="https://gitlab.com/ltseverydayyou/Windows-MCP" target="_blank" rel="noopener noreferrer">
@@ -13483,96 +13329,6 @@
         loadV5Releases();
     })();
 
-    (() => {
-        const apiUrl = "https://api.github.com/repos/pass-with-high-score/blockads-android/releases?per_page=100";
-        const fallbackUrl = "https://github.com/pass-with-high-score/blockads-android/releases";
-        const versionSelect = document.getElementById("blockads-version");
-        const downloadLink = document.getElementById("blockads-download");
-        const latestValue = document.getElementById("blockads-latest");
-        const statusText = document.getElementById("blockads-status");
-        const rank = document.getElementById("blockads-rank");
-
-        if (!versionSelect || !downloadLink || !latestValue || !statusText || !rank) return;
-
-        const setDownload = (release) => {
-            downloadLink.href = release.url;
-            downloadLink.textContent = "Download BlockAds " + release.version + " ";
-            const arrow = document.createElement("span");
-            arrow.setAttribute("aria-hidden", "true");
-            arrow.textContent = "↓";
-            downloadLink.appendChild(arrow);
-        };
-
-        const loadBlockAds = async () => {
-            try {
-                const response = await fetch(apiUrl, {
-                    headers: { Accept: "application/vnd.github+json" }
-                });
-                if (!response.ok) throw new Error("GitHub API returned " + response.status);
-
-                const data = await response.json();
-                if (!Array.isArray(data)) throw new Error("Unexpected GitHub release response");
-
-                const appReleases = data
-                    .filter((release) => !release.draft && !release.prerelease &&
-                        /^v?\d+\.\d+\.\d+(?:[-+][\w.]+)?$/i.test(release.tag_name || ""))
-                    .map((release) => {
-                        const apks = (release.assets || []).filter((asset) => {
-                            const name = asset.name || "";
-                            return /\.apk$/i.test(name) &&
-                                !/blockads[-_.]?tv|(?:^|[-_.])(?:android[-_.]?tv|tv)(?:[-_.]|$)/i.test(name) &&
-                                typeof asset.browser_download_url === "string";
-                        });
-                        const apk = apks.find((asset) => /universal/i.test(asset.name || "")) ||
-                            apks.find((asset) => !/x86/i.test(asset.name || "")) || apks[0];
-
-                        return apk ? {
-                            version: release.tag_name,
-                            url: apk.browser_download_url,
-                            date: Date.parse(release.published_at || release.created_at || "") || 0
-                        } : null;
-                    })
-                    .filter(Boolean)
-                    .sort((a, b) => b.date - a.date);
-
-                if (!appReleases.length) throw new Error("No Android APK assets were found");
-
-                versionSelect.replaceChildren();
-                for (const [index, release] of appReleases.entries()) {
-                    const option = document.createElement("option");
-                    option.value = release.url;
-                    option.textContent = release.version + (index === 0 ? " — latest" : "");
-                    option.dataset.version = release.version;
-                    versionSelect.appendChild(option);
-                }
-
-                latestValue.textContent = appReleases[0].version;
-                rank.textContent = "Latest " + appReleases[0].version;
-                statusText.textContent = appReleases.length + " APK version" +
-                    (appReleases.length === 1 ? "" : "s") + " available";
-                versionSelect.disabled = false;
-                setDownload(appReleases[0]);
-
-                versionSelect.addEventListener("change", () => {
-                    const selected = versionSelect.selectedOptions[0];
-                    if (selected) setDownload({
-                        version: selected.dataset.version,
-                        url: selected.value
-                    });
-                });
-            } catch (error) {
-                versionSelect.replaceChildren(new Option("Release list unavailable", ""));
-                versionSelect.disabled = true;
-                downloadLink.href = fallbackUrl;
-                downloadLink.textContent = "View BlockAds releases ↗";
-                latestValue.textContent = "Unavailable";
-                rank.textContent = "Android APK";
-                statusText.textContent = "Could not fetch versions — view releases on GitHub.";
-            }
-        };
-
-        loadBlockAds();
-    })();
 
 </script>
 
@@ -26896,7 +26652,7 @@ self.addEventListener("message", async (event) => {
 
 
 
-    <script type="module" src="scripts/release-downloads.mjs"></script>
+    <script type="module" src="scripts/release-downloads.mjs?v=2"></script>
 </body>
 
 </html>
