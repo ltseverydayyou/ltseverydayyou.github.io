@@ -11786,8 +11786,8 @@
 <link rel="stylesheet" href="tools/dat-editor.css?v=4.1" />
     <script defer src="tools/dat-editor.js"></script>
 
-<link rel="stylesheet" href="site.css?v=5.7" />
-    <script defer src="site-motion.js?v=5.1"></script>
+<link rel="stylesheet" href="site.css?v=5.8" />
+    <script defer src="site-motion.js?v=5.2"></script>
 </head>
 
 <body class="dungeon-ui" data-page="h">
@@ -11913,6 +11913,191 @@
             </div>
 
             <section id="ph" class="pp on">
+                <section class="app-directory" aria-labelledby="home-apps-title">
+                    <header class="directory-heading">
+                        <h2 id="home-apps-title">Apps &amp; tools</h2>
+                        <fieldset id="app-platforms" class="directory-filter" aria-label="Downloads by platform" hidden>
+                            <label><input type="radio" name="app-platform" value="all" checked /><span>All</span></label>
+                            <label><input type="radio" name="app-platform" value="android" /><span>Android</span></label>
+                            <label><input type="radio" name="app-platform" value="windows" /><span>Windows</span></label>
+                        </fieldset>
+                    </header>
+                    <div class="download-directory">
+                        <article class="download-entry" id="home-mcp" aria-labelledby="home-mcp-title" data-download-platforms="android windows">
+                            <div class="download-entry__identity">
+                                <div class="download-entry__icon" aria-hidden="true"><img src="https://ltseverydayyou.gitlab.io/roblox-mcp-bridge/android-manager/artwork/roblox-mcp-icon-source.png" alt="" width="56" height="56" loading="lazy"></div>
+                                <div class="download-entry__info">
+                                    <h3 id="home-mcp-title">Roblox MCP Bridge</h3>
+                                    <p class="download-entry__summary">Connect a live Roblox client to an MCP host. The manager handles setup, updates, and reconnection.</p>
+                                    <p class="download-entry__note">Unofficial fork of the <a href="https://gitlab.com/upio/roblox-executor-mcp" target="_blank" rel="noopener noreferrer">original Roblox Executor MCP</a>.</p>
+                                    <div class="download-entry__resources"><a href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases" target="_blank" rel="noopener noreferrer">Releases</a> <a href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge" target="_blank" rel="noopener noreferrer">Source code</a></div>
+                                </div>
+                            </div>
+                            <div class="download-entry__actions">
+                                <a class="download-entry__file" data-mcp-platform="windows" href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases/v2.6.3/downloads/RobloxMcpManager-v2.6.3.exe"><span>Windows manager</span><span class="download-entry__version" data-mcp-asset-version>EXE · v2.6.3</span></a>
+                                <a class="download-entry__file" data-mcp-platform="android" href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases/v2.6.3/downloads/RobloxMcpManager-Android-v0.6.1.apk"><span>Android manager</span><span class="download-entry__version" data-mcp-asset-version>APK · v0.6.1</span></a>
+                            </div>
+                        </article>
+                        <article class="download-entry" id="home-vyperia-optimizer" aria-labelledby="home-vyperia-optimizer-title" data-download-platforms="android windows">
+                            <div class="download-entry__identity">
+                                <div class="download-entry__icon" aria-hidden="true"><img src="images/VyperiaOptimizer.svg" alt="" width="56" height="56" loading="lazy"></div>
+                                <div class="download-entry__info">
+                                    <h3 id="home-vyperia-optimizer-title">Vyperia Optimizer</h3>
+                                    <p class="download-entry__summary">Tune game graphics, manage startup and background apps, and review cleanup before applying changes.</p>
+                                    <div class="download-entry__resources"><a href="https://gitlab.com/ltseverydayyou/vyperia-optimizer/-/releases" target="_blank" rel="noopener noreferrer">Releases</a> <a href="https://gitlab.com/ltseverydayyou/vyperia-optimizer" target="_blank" rel="noopener noreferrer">Source code</a></div>
+                                </div>
+                            </div>
+                            <div class="download-entry__actions">
+                                <a class="download-entry__file" data-optimizer-platform="android" href="https://gitlab.com/ltseverydayyou/vyperia-optimizer/-/releases/v1.1.0/downloads/Vyperia-Optimizer.apk"><span>Download Android</span><span class="download-entry__version" data-optimizer-asset-version>APK · v1.1.0</span></a>
+                                <a class="download-entry__file" data-optimizer-platform="windows" href="https://gitlab.com/ltseverydayyou/vyperia-optimizer/-/releases/v1.0.3/downloads/Vyperia-Optimizer.exe"><span>Download Windows</span><span class="download-entry__version" data-optimizer-asset-version>EXE · v1.0.2</span></a>
+                            </div>
+                        </article>
+                        <article class="download-entry" id="home-blockads-windows" aria-labelledby="home-blockads-windows-title" data-download-platforms="windows">
+                            <div class="download-entry__identity">
+                                <div class="download-entry__icon" aria-hidden="true"><img src="https://ltseverydayyou.gitlab.io/blockads-android/fastlane/metadata/android/en-US/images/icon.png" alt="" width="56" height="56" loading="lazy"></div>
+                                <div class="download-entry__info">
+                                    <h3 id="home-blockads-windows-title">BlockAds for Windows</h3>
+                                    <p class="download-entry__summary">Vyperia’s Windows port adds local ad filtering, cosmetic rules, and tray controls.</p>
+                                    <p class="download-entry__note">HTTPS page filtering requires certificate setup and apps that use the Windows proxy.</p>
+                                    <div class="download-entry__resources"><a href="https://gitlab.com/ltseverydayyou/blockads-android/-/releases" target="_blank" rel="noopener noreferrer">Releases</a> <a href="https://gitlab.com/ltseverydayyou/blockads-android" target="_blank" rel="noopener noreferrer">Source code</a></div>
+                                </div>
+                            </div>
+                            <div class="download-entry__actions">
+                                <a class="download-entry__file" data-blockads-platform="windows" href="https://gitlab.com/ltseverydayyou/blockads-android/-/releases/windows-v2.1.0/downloads/BlockAds-Windows-Setup-v2.1.0.exe"><span>Windows installer</span><span class="download-entry__version" data-blockads-asset-version>EXE · v2.1.0</span></a>
+                                <a class="download-entry__file" data-blockads-platform="portable" href="https://gitlab.com/ltseverydayyou/blockads-android/-/releases/windows-v2.1.0/downloads/BlockAds-Windows-Portable-v2.1.0.zip"><span>Portable build</span><span class="download-entry__version" data-blockads-asset-version>ZIP · v2.1.0</span></a>
+                            </div>
+                        </article>
+                        <article class="download-entry" id="home-blockads" aria-labelledby="home-blockads-title" data-download-platforms="android">
+                            <div class="download-entry__identity">
+                                <div class="download-entry__icon" aria-hidden="true"><img src="https://ltseverydayyou.gitlab.io/blockads-android/fastlane/metadata/android/en-US/images/icon.png" alt="" width="56" height="56" loading="lazy"></div>
+                                <div class="download-entry__info">
+                                    <h3 id="home-blockads-title">BlockAds for Android</h3>
+                                    <p class="download-entry__summary">The original BlockAds app by pass-with-high-score, with a version picker for older phone and tablet builds.</p>
+                                    <div class="download-entry__resources"><a href="https://github.com/pass-with-high-score/blockads-android/releases" target="_blank" rel="noopener noreferrer">Releases</a> <a href="https://github.com/pass-with-high-score/blockads-android" target="_blank" rel="noopener noreferrer">Source code</a></div>
+                                </div>
+                            </div>
+                            <div class="download-entry__actions">
+                                <label class="download-entry__picker" for="blockads-version">
+                                                                    <span>APK version</span>
+                                                                    <select id="blockads-version" aria-label="BlockAds APK version" disabled>
+                                                                        <option>v7.2.0 · Latest</option>
+                                                                    </select>
+                                                                </label>
+                                <small class="download-entry__status" id="blockads-status" role="status"></small>
+                                <a class="download-entry__file" id="blockads-download" href="https://github.com/pass-with-high-score/blockads-android/releases/download/v7.2.0/app-github-universal-release.apk"><span>Download APK</span><span class="download-entry__version" id="blockads-download-version">APK · v7.2.0</span></a>
+                            </div>
+                        </article>
+                        <article class="download-entry" id="home-vyperia-git" aria-labelledby="home-vyperia-git-title" data-download-platforms="android">
+                            <div class="download-entry__identity">
+                                <div class="download-entry__icon" aria-hidden="true"><img src="images/VyperiaGit.png" alt="" width="56" height="56" loading="lazy"></div>
+                                <div class="download-entry__info">
+                                    <h3 id="home-vyperia-git-title">Vyperia Git</h3>
+                                    <p class="download-entry__summary">Clone repositories, review changes, resolve conflicts, and commit from your phone.</p>
+                                    <div class="download-entry__resources"><a href="https://gitlab.com/ltseverydayyou/vyperia-git/-/releases" target="_blank" rel="noopener noreferrer">Releases</a> <a href="https://gitlab.com/ltseverydayyou/vyperia-git" target="_blank" rel="noopener noreferrer">Source code</a></div>
+                                </div>
+                            </div>
+                            <div class="download-entry__actions">
+                                <a class="download-entry__file" data-git-platform="android" href="https://gitlab.com/ltseverydayyou/vyperia-git/-/releases/v1.1.1/downloads/VyperiaGit-v1.1.1.apk"><span>Download Android</span><span class="download-entry__version" data-git-asset-version>APK · v1.1.1</span></a>
+                            </div>
+                        </article>
+                        <article class="download-entry" id="home-vyperia-rpc" aria-labelledby="home-vyperia-rpc-title" data-download-platforms="android">
+                            <div class="download-entry__identity">
+                                <div class="download-entry__icon" aria-hidden="true"><img src="images/VyperiaRPC.svg" alt="" width="56" height="56" loading="lazy"></div>
+                                <div class="download-entry__info">
+                                    <h3 id="home-vyperia-rpc-title">Vyperia RPC</h3>
+                                    <p class="download-entry__summary">Show supported Android apps and games in your Discord Rich Presence.</p>
+                                    <div class="download-entry__resources"><a href="https://gitlab.com/ltseverydayyou/vyperia-rpc/-/releases" target="_blank" rel="noopener noreferrer">Releases</a> <a href="https://gitlab.com/ltseverydayyou/vyperia-rpc" target="_blank" rel="noopener noreferrer">Source code</a></div>
+                                </div>
+                            </div>
+                            <div class="download-entry__actions">
+                                <a class="download-entry__file" data-rpc-platform="android" href="https://gitlab.com/ltseverydayyou/vyperia-rpc/-/releases/v1.1.0/downloads/Vyperia-RPC-v1.1.0.apk"><span>Download Android</span><span class="download-entry__version" data-rpc-asset-version>APK · v1.1.0</span></a>
+                            </div>
+                        </article>
+                        <article class="download-entry" id="home-phone-cloner" aria-labelledby="home-phone-cloner-title" data-download-platforms="android">
+                            <div class="download-entry__identity">
+                                <div class="download-entry__icon" aria-hidden="true"><img src="images/PhoneCloner.svg" alt="" width="56" height="56" loading="lazy"></div>
+                                <div class="download-entry__info">
+                                    <h3 id="home-phone-cloner-title">Vyperia Phone Cloner</h3>
+                                    <p class="download-entry__summary">Clone apps into a work profile and keep personal and work copies separate.</p>
+                                    <div class="download-entry__resources"><a href="https://gitlab.com/ltseverydayyou/phone-cloner/-/releases" target="_blank" rel="noopener noreferrer">Releases</a> <a href="https://gitlab.com/ltseverydayyou/phone-cloner" target="_blank" rel="noopener noreferrer">Source code</a></div>
+                                </div>
+                            </div>
+                            <div class="download-entry__actions">
+                                <a class="download-entry__file" data-phone-platform="android" href="https://gitlab.com/ltseverydayyou/phone-cloner/-/releases/v1.2.0/downloads/VyperiaPhoneCloner-v1.2.0.apk"><span>Download Android</span><span class="download-entry__version" data-phone-asset-version>APK · v1.2.0</span></a>
+                            </div>
+                        </article>
+                        <article class="download-entry" id="home-app-cloner" aria-labelledby="home-app-cloner-title" data-download-platforms="android">
+                            <div class="download-entry__identity">
+                                <div class="download-entry__icon" aria-hidden="true"><img src="images/AppCloner.svg" alt="" width="56" height="56" loading="lazy"></div>
+                                <div class="download-entry__info">
+                                    <h3 id="home-app-cloner-title">Vyperia App Cloner</h3>
+                                    <p class="download-entry__summary">Build another installable copy of an APK with a different app name and package.</p>
+                                    <div class="download-entry__resources"><a href="https://gitlab.com/ltseverydayyou/app-cloner/-/releases" target="_blank" rel="noopener noreferrer">Releases</a> <a href="https://gitlab.com/ltseverydayyou/app-cloner" target="_blank" rel="noopener noreferrer">Source code</a></div>
+                                </div>
+                            </div>
+                            <div class="download-entry__actions">
+                                <a class="download-entry__file" data-app-platform="android" href="https://gitlab.com/ltseverydayyou/app-cloner/-/releases/V2.0.1/downloads/VyperiaAppCloner-v2.0.1.apk"><span>Download Android</span><span class="download-entry__version" data-app-asset-version>APK · v2.0.1</span></a>
+                            </div>
+                        </article>
+                        <article class="download-entry" id="home-home-guard" aria-labelledby="home-home-guard-title" data-download-platforms="android">
+                            <div class="download-entry__identity">
+                                <div class="download-entry__icon" aria-hidden="true"><svg viewbox="0 0 108 108" width="100%" height="100%" focusable="false">
+                                                                    <path fill="#163F4C" d="M26,7H82Q101,7 101,26V82Q101,101 82,101H26Q7,101 7,82V26Q7,7 26,7Z"></path>
+                                                                    <path fill="#CFF4E8" d="M54,19L81,29V51C81,68 69,82 54,90C39,82 27,68 27,51V29Z"></path>
+                                                                    <path fill="#163F4C" d="M54,36L70,50L66,54L63,51V67H56V57H51V67H45V51L42,54L38,50Z"></path>
+                                                                    </svg></div>
+                                <div class="download-entry__info">
+                                    <h3 id="home-home-guard-title">Home Guard</h3>
+                                    <p class="download-entry__summary">Get an alert when Android switches launchers. With Shizuku, Home Guard can switch it back.</p>
+                                    <div class="download-entry__resources"><a href="https://gitlab.com/ltseverydayyou/home-guard/-/releases" target="_blank" rel="noopener noreferrer">Releases</a> <a href="https://gitlab.com/ltseverydayyou/home-guard" target="_blank" rel="noopener noreferrer">Source code</a></div>
+                                </div>
+                            </div>
+                            <div class="download-entry__actions">
+                                <a class="download-entry__file" data-guard-platform="android" href="https://gitlab.com/ltseverydayyou/home-guard/-/releases/v1.0.0/downloads/HomeGuard-v1.0.0.apk"><span>Download Android</span><span class="download-entry__version" data-guard-asset-version>APK · v1.0.0</span></a>
+                            </div>
+                        </article>
+                        <article class="download-entry" id="home-compressor" aria-labelledby="home-compressor-title" data-download-platforms="windows">
+                            <div class="download-entry__identity">
+                                <div class="download-entry__icon" aria-hidden="true"><img src="https://ltseverydayyou.gitlab.io/WindowsCompressor/Imgs/maxwell.png" alt="" width="56" height="56" loading="lazy"></div>
+                                <div class="download-entry__info">
+                                    <h3 id="home-compressor-title">WindowsCompressor</h3>
+                                    <p class="download-entry__summary">Compress files and inspect how much disk space you recovered.</p>
+                                    <div class="download-entry__resources"><a href="https://gitlab.com/ltseverydayyou/WindowsCompressor/-/releases" target="_blank" rel="noopener noreferrer">Releases</a> <a href="https://gitlab.com/ltseverydayyou/WindowsCompressor" target="_blank" rel="noopener noreferrer">Source code</a></div>
+                                </div>
+                            </div>
+                            <div class="download-entry__actions">
+                                <a class="download-entry__file" data-compressor-platform="windows" href="https://gitlab.com/ltseverydayyou/WindowsCompressor/-/releases/v0.3.3/downloads/Compressor.exe"><span>Download Windows</span><span class="download-entry__version" data-compressor-asset-version>EXE · v0.3.3</span></a>
+                            </div>
+                        </article>
+                        <article class="download-entry" id="home-android-mcp" aria-labelledby="home-android-mcp-title" data-download-platforms="android">
+                            <div class="download-entry__identity">
+                                <div class="download-entry__icon" aria-hidden="true"><img src="images/AndroidMCP.svg" alt="" width="56" height="56" loading="lazy"></div>
+                                <div class="download-entry__info">
+                                    <h3 id="home-android-mcp-title">Android MCP</h3>
+                                    <p class="download-entry__summary">Connect an Android phone to an MCP client for device, app, and media tools.</p>
+                                    <div class="download-entry__resources"><a href="https://gitlab.com/ltseverydayyou/android-mcp/-/releases" target="_blank" rel="noopener noreferrer">Releases</a> <a href="https://gitlab.com/ltseverydayyou/android-mcp" target="_blank" rel="noopener noreferrer">Source code</a></div>
+                                </div>
+                            </div>
+                            <div class="download-entry__actions">
+                                <a class="download-entry__file" data-android-mcp-platform="android" href="https://gitlab.com/ltseverydayyou/android-mcp/-/releases/v1.1.3/downloads/AndroidMcp-v1.1.3.apk"><span>Download Android</span><span class="download-entry__version" data-android-mcp-asset-version>APK · v1.1.3</span></a>
+                            </div>
+                        </article>
+                        <article class="download-entry" id="home-windows-mcp" aria-labelledby="home-windows-mcp-title" data-download-platforms="windows">
+                            <div class="download-entry__identity">
+                                <div class="download-entry__icon" aria-hidden="true"><img src="images/WindowsMCP.svg" alt="" width="56" height="56" loading="lazy"></div>
+                                <div class="download-entry__info">
+                                    <h3 id="home-windows-mcp-title">Windows MCP</h3>
+                                    <p class="download-entry__summary">Connect a Windows PC to an MCP client for desktop, shell, and media tools.</p>
+                                    <div class="download-entry__resources"><a href="https://gitlab.com/ltseverydayyou/Windows-MCP/-/releases" target="_blank" rel="noopener noreferrer">Releases</a> <a href="https://gitlab.com/ltseverydayyou/Windows-MCP" target="_blank" rel="noopener noreferrer">Source code</a></div>
+                                </div>
+                            </div>
+                            <div class="download-entry__actions">
+                                <a class="download-entry__file" data-windows-mcp-platform="portable" href="https://gitlab.com/ltseverydayyou/Windows-MCP/-/releases/v1.0.1/downloads/Windows-MCP-1.0.1-win-x64.zip"><span>Portable build</span><span class="download-entry__version" data-windows-mcp-asset-version>ZIP · v1.0.1</span></a>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
                 <section class="g home-social-hub" aria-labelledby="home-social-title">
                     <header class="home-social-hub__header">
                         <div class="home-social-hub__identity">
@@ -11920,7 +12105,6 @@
                                 src="https://gitlab.com/uploads/-/system/user/avatar/22199783/avatar.png"
                                 alt="Vyperia" />
                             <div class="home-social-hub__copy">
-                                <span class="home-social-hub__eyebrow">Socials</span>
                                 <h2 id="home-social-title">useless mf</h2>
                                 <p>@ltseverydayyou · Roblox developer and script creator</p>
                             </div>
@@ -11942,481 +12126,84 @@
                             <strong id="hero-executor-count">0</strong>
                             <span>executors tracked</span>
                         </div>
-                        <div>
-                            <strong>Always</strong>
-                            <span>building something</span>
-                        </div>
                     </footer>
-                </section>
-                <section class="home-apps" aria-labelledby="home-apps-title">
-                    <header class="home-apps__header">
-                        <h2 id="home-apps-title">Apps &amp; tools</h2>
-                    </header>
-                    <div class="home-apps__grid">
-                        <article class="home-app home-app--featured" id="home-mcp" aria-labelledby="home-mcp-title">
-                            <header class="home-app__header">
-                                <div class="home-app__icon" aria-hidden="true">
-                                    <img src="https://ltseverydayyou.gitlab.io/roblox-mcp-bridge/android-manager/artwork/roblox-mcp-icon-source.png" alt="" width="56" height="56" loading="lazy" />
-                                </div>
-                                <div>
-                                    <p class="home-app__platform">Windows · Android</p>
-                                    <h3 id="home-mcp-title">Roblox MCP Bridge</h3>
-                                </div>
-                            </header>
-                            <p class="home-app__summary">Connect a live Roblox client to an MCP host. The manager handles setup, updates, and reconnection.</p>
-                            <p class="home-app__note">Unofficial fork of the <a href="https://gitlab.com/upio/roblox-executor-mcp" target="_blank" rel="noopener noreferrer">original Roblox Executor MCP <span aria-hidden="true">↗</span></a>.</p>
-                            <div class="home-app__downloads">
-                                <a class="home-app__download" data-mcp-platform="windows" href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases/v2.6.3/downloads/RobloxMcpManager-v2.6.3.exe">
-                                    <span><strong>Windows manager</strong><small data-mcp-asset-version>EXE · v2.6.3</small></span>
-                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
-                                </a>
-                                <a class="home-app__download" data-mcp-platform="android" href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases/v2.6.3/downloads/RobloxMcpManager-Android-v0.6.1.apk">
-                                    <span><strong>Android manager</strong><small data-mcp-asset-version>APK · v0.6.1</small></span>
-                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
-                                </a>
-                            </div>
-                            <div class="home-app__links">
-                                <a href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
-                                <a href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
-                            </div>
-                        </article>
-
-                        <article class="home-app" id="home-vyperia-optimizer" aria-labelledby="home-vyperia-optimizer-title">
-                            <header class="home-app__header">
-                                <div class="home-app__icon" aria-hidden="true">
-                                    <img src="images/VyperiaOptimizer.svg" alt="" width="56" height="56" loading="lazy" />
-                                </div>
-                                <div>
-                                    <p class="home-app__platform">Android · Windows</p>
-                                    <h3 id="home-vyperia-optimizer-title">Vyperia Optimizer</h3>
-                                </div>
-                            </header>
-                            <p class="home-app__summary">Tune game graphics, manage startup and background apps, and review cleanup before applying changes.</p>
-                            <div class="home-app__downloads">
-                                <a class="home-app__download" data-optimizer-platform="android" href="https://gitlab.com/ltseverydayyou/vyperia-optimizer/-/releases/v1.1.0/downloads/Vyperia-Optimizer.apk">
-                                    <span><strong>Android APK</strong><small data-optimizer-asset-version>APK · v1.1.0</small></span>
-                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
-                                </a>
-                                <a class="home-app__download" data-optimizer-platform="windows" href="https://gitlab.com/ltseverydayyou/vyperia-optimizer/-/releases/v1.0.3/downloads/Vyperia-Optimizer.exe">
-                                    <span><strong>Windows app</strong><small data-optimizer-asset-version>EXE · v1.0.2</small></span>
-                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
-                                </a>
-                            </div>
-                            <div class="home-app__links">
-                                <a href="https://gitlab.com/ltseverydayyou/vyperia-optimizer/-/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
-                                <a href="https://gitlab.com/ltseverydayyou/vyperia-optimizer" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
-                            </div>
-                        </article>
-
-                        <article class="home-app" id="home-blockads-windows" aria-labelledby="home-blockads-windows-title">
-                            <header class="home-app__header">
-                                <div class="home-app__icon" aria-hidden="true">
-                                    <img src="https://ltseverydayyou.gitlab.io/blockads-android/fastlane/metadata/android/en-US/images/icon.png" alt="" width="56" height="56" loading="lazy" />
-                                </div>
-                                <div>
-                                    <p class="home-app__platform">Windows x64</p>
-                                    <h3 id="home-blockads-windows-title">BlockAds for Windows</h3>
-                                </div>
-                            </header>
-                            <p class="home-app__summary">Vyperia’s Windows port adds local ad filtering, cosmetic rules, and tray controls.</p>
-                            <p class="home-app__note">HTTPS page filtering requires certificate setup and apps that use the Windows proxy.</p>
-                            <div class="home-app__downloads">
-                                <a class="home-app__download" data-blockads-platform="windows" href="https://gitlab.com/ltseverydayyou/blockads-android/-/releases/windows-v2.1.0/downloads/BlockAds-Windows-Setup-v2.1.0.exe">
-                                    <span><strong>Windows installer</strong><small data-blockads-asset-version>EXE · v2.1.0</small></span>
-                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
-                                </a>
-                                <a class="home-app__download" data-blockads-platform="portable" href="https://gitlab.com/ltseverydayyou/blockads-android/-/releases/windows-v2.1.0/downloads/BlockAds-Windows-Portable-v2.1.0.zip">
-                                    <span><strong>Portable build</strong><small data-blockads-asset-version>ZIP · v2.1.0</small></span>
-                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
-                                </a>
-                            </div>
-                            <div class="home-app__links">
-                                <a href="https://gitlab.com/ltseverydayyou/blockads-android/-/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
-                                <a href="https://gitlab.com/ltseverydayyou/blockads-android" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
-                            </div>
-                        </article>
-
-                        <article class="home-app" id="home-blockads" aria-labelledby="home-blockads-title">
-                            <header class="home-app__header">
-                                <div class="home-app__icon" aria-hidden="true">
-                                    <img src="https://ltseverydayyou.gitlab.io/blockads-android/fastlane/metadata/android/en-US/images/icon.png" alt="" width="56" height="56" loading="lazy" />
-                                </div>
-                                <div>
-                                    <p class="home-app__platform">Android</p>
-                                    <h3 id="home-blockads-title">BlockAds for Android</h3>
-                                </div>
-                            </header>
-                            <p class="home-app__summary">The original BlockAds app by pass-with-high-score, with a version picker for older phone and tablet builds.</p>
-                            <div class="home-app__downloads">
-                                <label class="home-app__version" for="blockads-version">
-                                    <span>APK version</span>
-                                    <select id="blockads-version" disabled>
-                                        <option>v7.2.0 · Latest</option>
-                                    </select>
-                                </label>
-                                <small class="home-app__status" id="blockads-status" role="status"></small>
-                                <a class="home-app__download" id="blockads-download" href="https://github.com/pass-with-high-score/blockads-android/releases/download/v7.2.0/app-github-universal-release.apk">
-                                    <span><strong>Download Android APK</strong><small id="blockads-download-version">APK · v7.2.0</small></span>
-                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
-                                </a>
-                            </div>
-                            <div class="home-app__links">
-                                <a href="https://github.com/pass-with-high-score/blockads-android/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
-                                <a href="https://github.com/pass-with-high-score/blockads-android" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
-                            </div>
-                        </article>
-
-                        <article class="home-app" id="home-vyperia-git" aria-labelledby="home-vyperia-git-title">
-                            <header class="home-app__header">
-                                <div class="home-app__icon" aria-hidden="true">
-                                    <img src="images/VyperiaGit.png" alt="" width="56" height="56" loading="lazy" />
-                                </div>
-                                <div>
-                                    <p class="home-app__platform">Android</p>
-                                    <h3 id="home-vyperia-git-title">Vyperia Git</h3>
-                                </div>
-                            </header>
-                            <p class="home-app__summary">Clone repositories, review changes, resolve conflicts, and commit from your phone.</p>
-                            <div class="home-app__downloads">
-                                <a class="home-app__download" data-git-platform="android" href="https://gitlab.com/ltseverydayyou/vyperia-git/-/releases/v1.1.1/downloads/VyperiaGit-v1.1.1.apk">
-                                    <span><strong>Android APK</strong><small data-git-asset-version>APK · v1.1.1</small></span>
-                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
-                                </a>
-                            </div>
-                            <div class="home-app__links">
-                                <a href="https://gitlab.com/ltseverydayyou/vyperia-git/-/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
-                                <a href="https://gitlab.com/ltseverydayyou/vyperia-git" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
-                            </div>
-                        </article>
-
-                        <article class="home-app" id="home-vyperia-rpc" aria-labelledby="home-vyperia-rpc-title">
-                            <header class="home-app__header">
-                                <div class="home-app__icon" aria-hidden="true">
-                                    <img src="images/VyperiaRPC.svg" alt="" width="56" height="56" loading="lazy" />
-                                </div>
-                                <div>
-                                    <p class="home-app__platform">Android</p>
-                                    <h3 id="home-vyperia-rpc-title">Vyperia RPC</h3>
-                                </div>
-                            </header>
-                            <p class="home-app__summary">Show supported Android apps and games in your Discord Rich Presence.</p>
-                            <div class="home-app__downloads">
-                                <a class="home-app__download" data-rpc-platform="android" href="https://gitlab.com/ltseverydayyou/vyperia-rpc/-/releases/v1.1.0/downloads/Vyperia-RPC-v1.1.0.apk">
-                                    <span><strong>Android APK</strong><small data-rpc-asset-version>APK · v1.1.0</small></span>
-                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
-                                </a>
-                            </div>
-                            <div class="home-app__links">
-                                <a href="https://gitlab.com/ltseverydayyou/vyperia-rpc/-/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
-                                <a href="https://gitlab.com/ltseverydayyou/vyperia-rpc" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
-                            </div>
-                        </article>
-
-                        <article class="home-app" id="home-phone-cloner" aria-labelledby="home-phone-cloner-title">
-                            <header class="home-app__header">
-                                <div class="home-app__icon" aria-hidden="true">
-                                    <img src="images/PhoneCloner.svg" alt="" width="56" height="56" loading="lazy" />
-                                </div>
-                                <div>
-                                    <p class="home-app__platform">Android</p>
-                                    <h3 id="home-phone-cloner-title">Vyperia Phone Cloner</h3>
-                                </div>
-                            </header>
-                            <p class="home-app__summary">Clone apps into a work profile and keep personal and work copies separate.</p>
-                            <div class="home-app__downloads">
-                                <a class="home-app__download" data-phone-platform="android" href="https://gitlab.com/ltseverydayyou/phone-cloner/-/releases/v1.2.0/downloads/VyperiaPhoneCloner-v1.2.0.apk">
-                                    <span><strong>Android APK</strong><small data-phone-asset-version>APK · v1.2.0</small></span>
-                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
-                                </a>
-                            </div>
-                            <div class="home-app__links">
-                                <a href="https://gitlab.com/ltseverydayyou/phone-cloner/-/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
-                                <a href="https://gitlab.com/ltseverydayyou/phone-cloner" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
-                            </div>
-                        </article>
-
-                        <article class="home-app" id="home-app-cloner" aria-labelledby="home-app-cloner-title">
-                            <header class="home-app__header">
-                                <div class="home-app__icon" aria-hidden="true">
-                                    <img src="images/AppCloner.svg" alt="" width="56" height="56" loading="lazy" />
-                                </div>
-                                <div>
-                                    <p class="home-app__platform">Android</p>
-                                    <h3 id="home-app-cloner-title">Vyperia App Cloner</h3>
-                                </div>
-                            </header>
-                            <p class="home-app__summary">Build another installable copy of an APK with a different app name and package.</p>
-                            <div class="home-app__downloads">
-                                <a class="home-app__download" data-app-platform="android" href="https://gitlab.com/ltseverydayyou/app-cloner/-/releases/V2.0.1/downloads/VyperiaAppCloner-v2.0.1.apk">
-                                    <span><strong>Android APK</strong><small data-app-asset-version>APK · v2.0.1</small></span>
-                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
-                                </a>
-                            </div>
-                            <div class="home-app__links">
-                                <a href="https://gitlab.com/ltseverydayyou/app-cloner/-/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
-                                <a href="https://gitlab.com/ltseverydayyou/app-cloner" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
-                            </div>
-                        </article>
-
-                        <article class="home-app" id="home-home-guard" aria-labelledby="home-home-guard-title">
-                            <header class="home-app__header">
-                                <div class="home-app__icon" aria-hidden="true">
-                                    <svg viewBox="0 0 108 108" width="100%" height="100%" focusable="false">
-                                    <path fill="#163F4C" d="M26,7H82Q101,7 101,26V82Q101,101 82,101H26Q7,101 7,82V26Q7,7 26,7Z"/>
-                                    <path fill="#CFF4E8" d="M54,19L81,29V51C81,68 69,82 54,90C39,82 27,68 27,51V29Z"/>
-                                    <path fill="#163F4C" d="M54,36L70,50L66,54L63,51V67H56V57H51V67H45V51L42,54L38,50Z"/>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <p class="home-app__platform">Android</p>
-                                    <h3 id="home-home-guard-title">Home Guard</h3>
-                                </div>
-                            </header>
-                            <p class="home-app__summary">Get an alert when Android switches launchers. With Shizuku, Home Guard can switch it back.</p>
-                            <div class="home-app__downloads">
-                                <a class="home-app__download" data-guard-platform="android" href="https://gitlab.com/ltseverydayyou/home-guard/-/releases/v1.0.0/downloads/HomeGuard-v1.0.0.apk">
-                                    <span><strong>Android APK</strong><small data-guard-asset-version>APK · v1.0.0</small></span>
-                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
-                                </a>
-                            </div>
-                            <div class="home-app__links">
-                                <a href="https://gitlab.com/ltseverydayyou/home-guard/-/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
-                                <a href="https://gitlab.com/ltseverydayyou/home-guard" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
-                            </div>
-                        </article>
-
-                        <article class="home-app" id="home-compressor" aria-labelledby="home-compressor-title">
-                            <header class="home-app__header">
-                                <div class="home-app__icon" aria-hidden="true">
-                                    <img src="https://ltseverydayyou.gitlab.io/WindowsCompressor/Imgs/maxwell.png" alt="" width="56" height="56" loading="lazy" />
-                                </div>
-                                <div>
-                                    <p class="home-app__platform">Windows</p>
-                                    <h3 id="home-compressor-title">WindowsCompressor</h3>
-                                </div>
-                            </header>
-                            <p class="home-app__summary">Compress files and inspect how much disk space you recovered.</p>
-                            <div class="home-app__downloads">
-                                <a class="home-app__download" data-compressor-platform="windows" href="https://gitlab.com/ltseverydayyou/WindowsCompressor/-/releases/v0.3.3/downloads/Compressor.exe">
-                                    <span><strong>Windows app</strong><small data-compressor-asset-version>EXE · v0.3.3</small></span>
-                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
-                                </a>
-                            </div>
-                            <div class="home-app__links">
-                                <a href="https://gitlab.com/ltseverydayyou/WindowsCompressor/-/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
-                                <a href="https://gitlab.com/ltseverydayyou/WindowsCompressor" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
-                            </div>
-                        </article>
-
-                        <article class="home-app" id="home-android-mcp" aria-labelledby="home-android-mcp-title">
-                            <header class="home-app__header">
-                                <div class="home-app__icon" aria-hidden="true">
-                                    <img src="images/AndroidMCP.svg" alt="" width="56" height="56" loading="lazy" />
-                                </div>
-                                <div>
-                                    <p class="home-app__platform">Android ARM64</p>
-                                    <h3 id="home-android-mcp-title">Android MCP</h3>
-                                </div>
-                            </header>
-                            <p class="home-app__summary">Connect an Android phone to an MCP client for device, app, and media tools.</p>
-                            <div class="home-app__downloads">
-                                <a class="home-app__download" data-android-mcp-platform="android" href="https://gitlab.com/ltseverydayyou/android-mcp/-/releases/v1.1.3/downloads/AndroidMcp-v1.1.3.apk">
-                                    <span><strong>Android APK</strong><small data-android-mcp-asset-version>APK · v1.1.3</small></span>
-                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
-                                </a>
-                            </div>
-                            <div class="home-app__links">
-                                <a href="https://gitlab.com/ltseverydayyou/android-mcp/-/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
-                                <a href="https://gitlab.com/ltseverydayyou/android-mcp" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
-                            </div>
-                        </article>
-
-                        <article class="home-app" id="home-windows-mcp" aria-labelledby="home-windows-mcp-title">
-                            <header class="home-app__header">
-                                <div class="home-app__icon" aria-hidden="true">
-                                    <img src="images/WindowsMCP.svg" alt="" width="56" height="56" loading="lazy" />
-                                </div>
-                                <div>
-                                    <p class="home-app__platform">Windows x64</p>
-                                    <h3 id="home-windows-mcp-title">Windows MCP</h3>
-                                </div>
-                            </header>
-                            <p class="home-app__summary">Connect a Windows PC to an MCP client for desktop, shell, and media tools.</p>
-                            <div class="home-app__downloads">
-                                <a class="home-app__download" data-windows-mcp-platform="portable" href="https://gitlab.com/ltseverydayyou/Windows-MCP/-/releases/v1.0.1/downloads/Windows-MCP-1.0.1-win-x64.zip">
-                                    <span><strong>Portable build</strong><small data-windows-mcp-asset-version>ZIP · v1.0.1</small></span>
-                                    <span class="home-app__arrow" aria-hidden="true">↓</span>
-                                </a>
-                            </div>
-                            <div class="home-app__links">
-                                <a href="https://gitlab.com/ltseverydayyou/Windows-MCP/-/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>
-                                <a href="https://gitlab.com/ltseverydayyou/Windows-MCP" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
-                            </div>
-                        </article>
-                    </div>
                 </section>
             </section>
 
             <section id="pq" class="pp">
-                <section class="mcp-spotlight" aria-labelledby="mcp-page-title">
-                    <div class="mcp-spotlight__inner">
-                        <div class="mcp-spotlight__logo" aria-hidden="true">
-                            <img src="https://ltseverydayyou.gitlab.io/roblox-mcp-bridge/android-manager/artwork/roblox-mcp-icon-source.png"
-                                alt="" />
-                        </div>
-                        <div class="mcp-spotlight__copy">
-                            <p class="mcp-spotlight__eyebrow">Roblox tooling · MCP <span data-mcp-release-version>v2.6.3</span></p>
-                            <h2 id="mcp-page-title">Your Roblox client, connected.</h2>
-                            <p class="mcp-spotlight__description">
-                                Roblox MCP Bridge exposes a connected client through the Model Context Protocol. Use the
-                                Windows manager or the standalone Android app to run the bridge, keep it updated, and
-                                connect through a local network or OpenAI tunnel.
-                            </p>
-                            <div class="mcp-spotlight__tags" aria-label="Supported capabilities">
-                                <span>37 HTTP routes</span>
-                                <span>WebSocket transport</span>
-                                <span>Built-in updater</span>
-                                <span>Background service</span>
+                <section class="app-directory" aria-labelledby="mcp-downloads-heading">
+                    <header class="directory-heading"><h2 id="mcp-downloads-heading">Managers &amp; downloads</h2></header>
+                    <div class="download-directory">
+                        <article class="download-entry" id="mcp-page" aria-labelledby="mcp-page-title">
+                            <div class="download-entry__identity">
+                                <div class="download-entry__icon" aria-hidden="true"><img src="https://ltseverydayyou.gitlab.io/roblox-mcp-bridge/android-manager/artwork/roblox-mcp-icon-source.png" alt=""></div>
+                                <div class="download-entry__info">
+                                    <h3 id="mcp-page-title">Roblox MCP Bridge</h3>
+                                    <p class="download-entry__context"><span data-mcp-release-version>v2.6.3</span></p>
+                                    <p class="download-entry__summary">Run the bridge from the Windows or Android manager and connect a live Roblox client over your network or an OpenAI tunnel.</p>
+                                    <p class="download-entry__note">Unofficial fork of <a href="https://gitlab.com/upio/roblox-executor-mcp" target="_blank" rel="noopener noreferrer">notpoiu’s Roblox Executor MCP</a>.</p>
+                                    <div class="download-entry__resources"><a href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases" target="_blank" rel="noopener noreferrer" data-mcp-release-link>Release notes</a> <a href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge" target="_blank" rel="noopener noreferrer">Source code</a></div>
+                                </div>
                             </div>
-                            <p class="mcp-origin">
-                                This project is an unofficial fork of
-                                <a href="https://gitlab.com/upio/roblox-executor-mcp" target="_blank"
-                                    rel="noopener noreferrer">the original MCP by notpoiu (@upio) ↗</a>.
-                                It is not a continuation or replacement; the original project is independently maintained and continues to receive updates.
-                            </p>
-                        </div>
-                        <div class="mcp-spotlight__actions" aria-label="Roblox MCP Bridge downloads">
-                            <a class="mcp-download mcp-download--windows" data-mcp-platform="windows"
-                                href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases/v2.6.3/downloads/RobloxMcpManager-v2.6.3.exe">
-                                <span class="mcp-download__copy"><strong>Windows manager</strong><span data-mcp-asset-version>Download .exe · v2.6.2</span></span>
-                                <span class="mcp-download__arrow" aria-hidden="true">↓</span>
-                            </a>
-                            <a class="mcp-download mcp-download--android" data-mcp-platform="android"
-                                href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases/v2.6.3/downloads/RobloxMcpManager-Android-v0.6.1.apk">
-                                <span class="mcp-download__copy"><strong>Android manager</strong><span data-mcp-asset-version>.apk · v0.6.1</span></span>
-                                <span class="mcp-download__arrow" aria-hidden="true">↓</span>
-                            </a>
-                            <div class="mcp-link-row">
-                                <a class="mcp-link" data-mcp-release-link href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases"
-                                    target="_blank" rel="noopener noreferrer">View release ↗</a>
-                                <a class="mcp-link" href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge"
-                                    target="_blank" rel="noopener noreferrer">GitLab repo ↗</a>
+                            <div class="download-entry__actions">
+                                <a class="download-entry__file" data-mcp-platform="windows" href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases/v2.6.3/downloads/RobloxMcpManager-v2.6.3.exe"><span>Windows manager</span><span class="download-entry__version" data-mcp-asset-version>EXE · v2.6.3</span></a>
+                                <a class="download-entry__file" data-mcp-platform="android" href="https://gitlab.com/ltseverydayyou/roblox-mcp-bridge/-/releases/v2.6.3/downloads/RobloxMcpManager-Android-v0.6.1.apk"><span>Android manager</span><span class="download-entry__version" data-mcp-asset-version>APK · v0.6.1</span></a>
                             </div>
-                        </div>
+                        </article>
+                        <article class="download-entry" id="mcp-android-mcp" aria-labelledby="mcp-android-mcp-title">
+                            <div class="download-entry__identity">
+                                <div class="download-entry__icon" aria-hidden="true"><img src="images/AndroidMCP.svg" alt="" loading="lazy"></div>
+                                <div class="download-entry__info">
+                                    <h3 id="mcp-android-mcp-title">Android MCP</h3>
+                                    <p class="download-entry__summary">Use device, app, file, and screen controls on Android. Supports Accessibility and optional Shizuku or root access.</p>
+                                    <div class="download-entry__resources"><a href="https://gitlab.com/ltseverydayyou/android-mcp" target="_blank" rel="noopener noreferrer">Source code</a></div>
+                                </div>
+                            </div>
+                            <div class="download-entry__actions">
+                                <a class="download-entry__file" data-android-mcp-platform="android" href="https://gitlab.com/ltseverydayyou/android-mcp/-/releases/v1.1.3/downloads/AndroidMcp-v1.1.3.apk"><span>Download Android</span><span class="download-entry__version" data-android-mcp-asset-version>APK · v1.1.3</span></a>
+                            </div>
+                        </article>
+                        <article class="download-entry" id="mcp-windows-mcp" aria-labelledby="mcp-windows-mcp-title">
+                            <div class="download-entry__identity">
+                                <div class="download-entry__icon" aria-hidden="true"><img src="images/WindowsMCP.svg" alt="" loading="lazy"></div>
+                                <div class="download-entry__info">
+                                    <h3 id="mcp-windows-mcp-title">Windows MCP</h3>
+                                    <p class="download-entry__summary">Use desktop, file, Git, and media tools on Windows with permission controls.</p>
+                                    <div class="download-entry__resources"><a href="https://gitlab.com/ltseverydayyou/Windows-MCP" target="_blank" rel="noopener noreferrer">Source code</a></div>
+                                </div>
+                            </div>
+                            <div class="download-entry__actions">
+                                <a class="download-entry__file" data-windows-mcp-platform="portable" href="https://gitlab.com/ltseverydayyou/Windows-MCP/-/releases/v1.0.1/downloads/Windows-MCP-1.0.1-win-x64.zip"><span>Download Windows</span><span class="download-entry__version" data-windows-mcp-asset-version>ZIP · v1.0.1</span></a>
+                            </div>
+                        </article>
+                        <article class="download-entry" id="hub-download" aria-labelledby="hub-download-title">
+                            <div class="download-entry__identity">
+                                <div class="download-entry__icon" aria-hidden="true"><img src="https://gitlab.com/uploads/-/system/user/avatar/22199783/avatar.png" alt="" width="48" height="48" loading="lazy" /></div>
+                                <div class="download-entry__info">
+                                    <h3 id="hub-download-title">Dungeon Hub</h3>
+                                    <p class="download-entry__summary">Open the Dungeon in the native desktop app. Android builds are listed with the project releases.</p>
+                                    <div class="download-entry__resources"><a href="https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/releases" target="_blank" rel="noopener noreferrer">Release notes</a> <a href="https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io" target="_blank" rel="noopener noreferrer">Source code</a></div>
+                                </div>
+                            </div>
+                            <div class="download-entry__actions">
+                                <a class="download-entry__file" data-hub-platform="windows" href="https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/releases/dungeon-windows-v1.1.2/downloads/ltseverydayyou-Hub-Windows.exe"><span>Windows app</span><span class="download-entry__version" data-hub-asset-version>EXE · v1.1.2</span></a>
+                                <a class="download-entry__file" data-hub-platform="android" href="https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/releases"><span>Android releases</span></a>
+                            </div>
+                        </article>
                     </div>
                 </section>
-
-                <section class="mcp-spotlight" data-mcp-project="android" aria-labelledby="mcp-android-mcp-title">
-                    <div class="mcp-spotlight__inner">
-                        <div class="mcp-spotlight__logo" aria-hidden="true">
-                            <img src="images/AndroidMCP.svg" alt="" loading="lazy" />
-                        </div>
-                        <div class="mcp-spotlight__copy">
-                            <p class="mcp-spotlight__eyebrow">Android device · MCP</p>
-                            <h2 id="mcp-android-mcp-title">Android MCP</h2>
-                            <p class="mcp-spotlight__description">Connect your Android device to ChatGPT and other MCP-compatible clients. Manage files, inspect the screen, control apps, and enable optional Shizuku or root capabilities.</p>
-                            <div class="mcp-spotlight__tags" aria-label="Android MCP highlights">
-                                <span>Android 8+</span>
-                                <span>OpenAI tunnels</span>
-                                <span>Accessibility</span>
-                                <span>Optional Shizuku / root</span>
-                            </div>
-                        </div>
-                        <div class="mcp-spotlight__actions" aria-label="Android MCP links">
-                            <a class="mcp-download mcp-download--android" data-android-mcp-platform="android" href="https://gitlab.com/ltseverydayyou/android-mcp/-/releases/v1.1.3/downloads/AndroidMcp-v1.1.3.apk"
-                                target="_blank" rel="noopener noreferrer">
-                                <span class="mcp-download__copy"><strong>Download for Android</strong><span data-android-mcp-asset-version>APK · v1.1.3</span></span>
-                                <span class="mcp-download__arrow" aria-hidden="true">↗</span>
-                            </a>
-                            <a class="mcp-download" href="https://gitlab.com/ltseverydayyou/android-mcp" target="_blank" rel="noopener noreferrer">
-                                <span class="mcp-download__copy"><strong>Source code</strong><span>View project on GitLab</span></span>
-                                <span class="mcp-download__arrow" aria-hidden="true">↗</span>
-                            </a>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="mcp-spotlight" data-mcp-project="windows" aria-labelledby="mcp-windows-mcp-title">
-                    <div class="mcp-spotlight__inner">
-                        <div class="mcp-spotlight__logo" aria-hidden="true">
-                            <img src="images/WindowsMCP.svg" alt="" loading="lazy" />
-                        </div>
-                        <div class="mcp-spotlight__copy">
-                            <p class="mcp-spotlight__eyebrow">Windows desktop · MCP</p>
-                            <h2 id="mcp-windows-mcp-title">Windows MCP</h2>
-                            <p class="mcp-spotlight__description">Connect your Windows PC to ChatGPT and other MCP-compatible clients. Use 70 tools for files, desktop control, commands, screenshots, and Git, with permission controls and optional administrator mode.</p>
-                            <div class="mcp-spotlight__tags" aria-label="Windows MCP highlights">
-                                <span>70 tools</span>
-                                <span>OpenAI tunnels</span>
-                                <span>Permission controls</span>
-                                <span>Admin OFF by default</span>
-                            </div>
-                        </div>
-                        <div class="mcp-spotlight__actions" aria-label="Windows MCP links">
-                            <a class="mcp-download mcp-download--windows" data-windows-mcp-platform="portable" href="https://gitlab.com/ltseverydayyou/Windows-MCP/-/releases/v1.0.1/downloads/Windows-MCP-1.0.1-win-x64.zip"
-                                target="_blank" rel="noopener noreferrer">
-                                <span class="mcp-download__copy"><strong>Download for Windows</strong><span data-windows-mcp-asset-version>ZIP · v1.0.1</span></span>
-                                <span class="mcp-download__arrow" aria-hidden="true">↗</span>
-                            </a>
-                            <a class="mcp-download" href="https://gitlab.com/ltseverydayyou/Windows-MCP" target="_blank" rel="noopener noreferrer">
-                                <span class="mcp-download__copy"><strong>Source code</strong><span>View project on GitLab</span></span>
-                                <span class="mcp-download__arrow" aria-hidden="true">↗</span>
-                            </a>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="mcp-spotlight" aria-labelledby="hub-download-title">
-                    <div class="mcp-spotlight__content">
-                        <div class="mcp-spotlight__copy">
-                            <p class="mcp-spotlight__eyebrow">Vyperia's Dungeon · Desktop &amp; Mobile</p>
-                            <h2 id="hub-download-title">Take the Dungeon with you.</h2>
-                            <p class="mcp-spotlight__description">
-                                Install the native ltseverydayyou Hub app for Windows or Android. Both builds load the live
-                                website interface while adding platform-specific app integration and update support.
-                            </p>
-                            <div class="mcp-spotlight__tags" aria-label="Supported platforms">
-                                <span>Windows</span><span>Android</span><span>Native app</span><span>Auto-updates</span>
-                            </div>
-                        </div>
-                        <div class="mcp-spotlight__actions" aria-label="ltseverydayyou Hub downloads">
-                            <a class="mcp-download mcp-download--windows" data-hub-platform="windows" href="https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/releases/dungeon-windows-v1.1.2/downloads/ltseverydayyou-Hub-Windows.exe">
-                                <span class="mcp-download__copy"><strong>Windows app</strong><span>Download .exe</span></span>
-                                <span class="mcp-download__arrow" aria-hidden="true">↓</span>
-                            </a>
-                            <a class="mcp-download mcp-download--android" data-hub-platform="android" href="https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/releases">
-                                <span class="mcp-download__copy"><strong>Android app</strong><span>View releases</span></span>
-                                <span class="mcp-download__arrow" aria-hidden="true">↓</span>
-                            </a>
-                            <div class="mcp-link-row">
-                                <a class="mcp-link" href="https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/releases" target="_blank" rel="noopener noreferrer">View release ↗</a>
-                                <a class="mcp-link" href="https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io" target="_blank" rel="noopener noreferrer">GitLab repo ↗</a>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="mcp-details" aria-label="How Roblox MCP Bridge works">
-                    <article class="mcp-detail-card">
-                        <span class="mcp-detail-card__number">01 · RUN</span>
-                        <h3>Start the manager</h3>
-                        <p>Launch the desktop or Android manager. It hosts the Node-powered bridge and keeps the bundled MCP repository current.</p>
-                    </article>
-                    <article class="mcp-detail-card">
-                        <span class="mcp-detail-card__number">02 · CONNECT</span>
-                        <h3>Connect Roblox</h3>
-                        <p>Copy the reconnecting loader into your executor. Your client appears in the dashboard when the local bridge is reachable.</p>
-                    </article>
-                    <article class="mcp-detail-card">
-                        <span class="mcp-detail-card__number">03 · CONTROL</span>
-                        <h3>Use your MCP host</h3>
-                        <p>Connect ChatGPT through an OpenAI tunnel, or point another MCP-compatible host at the bridge on your local network.</p>
-                    </article>
+                <section class="connection-steps" aria-labelledby="mcp-steps-heading">
+                    <header class="directory-heading"><h2 id="mcp-steps-heading">Set up the bridge</h2></header>
+                    <ol class="connection-steps__list">
+                        <li class="connection-steps__item"><h3>Start the manager</h3><p>Launch the desktop or Android manager. It hosts the Node-powered bridge and keeps the bundled MCP repository current.</p></li>
+                        <li class="connection-steps__item"><h3>Connect Roblox</h3><p>Copy the reconnecting loader into your executor. Your client appears in the dashboard when the local bridge is reachable.</p></li>
+                        <li class="connection-steps__item"><h3>Use your MCP host</h3><p>Connect ChatGPT through an OpenAI tunnel, or point another MCP-compatible host at the bridge on your local network.</p></li>
+                    </ol>
                 </section>
             </section>
 
             <section id="ps" class="pp">
-                <div class="g ed scripts-showcase">
+                <div class="g ed workspace-card scripts-showcase">
                     <div class="scripts-showcase__hero">
                         <div class="scripts-showcase__intro">
                             <span class="scripts-showcase__eyebrow">Loader library</span>
@@ -12455,7 +12242,7 @@
             </section>
 
             <section id="pl" class="pp">
-                <div class="g ed">
+                <div class="g ed workspace-card">
                     <h3>Lua</h3>
                     <textarea id="li" placeholder="Paste Lua code here..." spellcheck="false" autocapitalize="off"
                         autocomplete="off" autocorrect="off"></textarea>
@@ -12472,7 +12259,7 @@
             </section>
 
             <section id="pm" class="pp">
-                <div class="g ed lua-manifest">
+                <div class="g ed workspace-card lua-manifest">
                     <h3>LUA by ID Manifest</h3>
                     <p>Paste a Steam AppID or store URL. It uses
                         <a href="https://steamml.ink" target="_blank" rel="noopener noreferrer">SteamML V3</a>
@@ -12502,7 +12289,7 @@
             </section>
 
             <section id="pw" class="pp">
-                <div class="g ed html-lab">
+                <div class="g ed workspace-card html-lab">
                     <div class="html-lab__header">
                         <div>
                             <h3>HTML playground</h3>
@@ -12553,7 +12340,7 @@
             </section>
 
             <section id="pt" class="pp">
-                <div class="g ed theme-settings">
+                <div class="g ed workspace-card theme-settings">
                     <header class="theme-head">
                         <p class="theme-eyebrow">Your workspace</p>
                         <h3>Make it yours.</h3>
@@ -12605,7 +12392,7 @@
             </section>
 
             <section id="pd" class="pp">
-                <div class="g ed text-diff">
+                <div class="g ed workspace-card text-diff">
                     <div class="text-diff__header">
                         <div>
                             <h3>Text diff checker</h3>
@@ -12666,7 +12453,7 @@
             </section>
 
             <section id="pv" class="pp">
-                <div class="g ed">
+                <div class="g ed workspace-card">
                     <div class="versions-panel__header">
                         <h3>Roblox versions</h3>
                         <a class="version-card__docs" href="https://docs.weao.xyz/weao-api-reference/roblox-versions"
@@ -12691,7 +12478,7 @@
             </section>
 
             <section id="pu" class="pp">
-                <div class="g ed bootstrapper-catalog">
+                <div class="g ed workspace-card bootstrapper-catalog">
                     <header class="bootstrapper-catalog__header">
                         <div>
                             <p class="bootstrapper-catalog__eyebrow">Client launchers</p>
@@ -12838,7 +12625,7 @@
             </section>
 
             <section id="pz" class="pp">
-    <div class="g ed bootstrapper-catalog">
+    <div class="g ed workspace-card bootstrapper-catalog">
         <header class="bootstrapper-catalog__header">
             <div>
                 <p class="bootstrapper-catalog__eyebrow">Executor downloads</p>
@@ -13333,7 +13120,7 @@
 </script>
 
             <section id="pe" class="pp">
-                <div class="g ed">
+                <div class="g ed workspace-card">
                     <div class="versions-panel__header">
                         <div>
                             <h3>Executor statuses</h3>
@@ -13379,7 +13166,7 @@
             </section>
 
             <section id="px" class="pp">
-                <div class="g ed">
+                <div class="g ed workspace-card">
                     <h3>Script Searcher</h3>
                     <div class="script-searcher" id="script-searcher">
                         <div class="script-searcher__controls">
@@ -13548,7 +13335,7 @@
             </section>
 
             <section id="py" class="pp">
-                <div class="g ed">
+                <div class="g ed workspace-card">
                     <div class="roblox-user-search" id="roblox-user-search">
                         <div class="roblox-user-search__head">
                             <div>
@@ -13597,7 +13384,7 @@
             </section>
 
             <section id="pa" class="pp">
-                <div class="g ed">
+                <div class="g ed workspace-card">
                     <div class="assets-downloader" id="assets-downloader">
                         <div class="assets-downloader__head">
                             <div>
@@ -13650,7 +13437,7 @@
             </section>
 
             <section id="pi" class="pp">
-                <div class="g ed image-converter" id="image-converter">
+                <div class="g ed workspace-card image-converter" id="image-converter">
                     <div class="image-converter__head">
                         <div>
                             <h3>File Converter</h3>
@@ -13763,7 +13550,7 @@
             </section>
 
             <section id="pc" class="pp">
-                <div class="g ed codex-convert">
+                <div class="g ed workspace-card codex-convert">
                     <div class="codex-convert__intro">
                         <div class="codex-convert__copy">
                             <span class="codex-convert__eyebrow">Codex workspace</span>
@@ -13873,7 +13660,7 @@
 
 
             <section id="pr" class="pp">
-                <div class="g ed rdd rdd-redesign">
+                <div class="g ed workspace-card rdd rdd-redesign">
                     <div class="rdd-hero">
                         <div class="rdd-hero__copy">
                             <span class="rdd-hero__eyebrow">Roblox deployment downloads</span>
@@ -13892,10 +13679,10 @@
                         <div class="rdd-card rdd-card--form">
                             <div class="rdd-card__head">
                                 <div>
-                                    <span class="rdd-card__kicker">Configuration</span>
+
                                     <h4>Build target</h4>
                                 </div>
-                                <span class="rdd-card__badge">Live preview</span>
+
                             </div>
                             <div class="rdd-fields">
                                 <div class="rdd-field">
@@ -13950,7 +13737,7 @@
                             <div class="rdd-card rdd-card--quick">
                                 <div class="rdd-card__head">
                                     <div>
-                                        <span class="rdd-card__kicker">Actions</span>
+
                                         <h4>Download shortcuts</h4>
                                     </div>
                                 </div>
@@ -13965,7 +13752,7 @@
                             <div class="rdd-card rdd-card--preview">
                                 <div class="rdd-card__head">
                                     <div>
-                                        <span class="rdd-card__kicker">Output</span>
+
                                         <h4>Link preview</h4>
                                     </div>
                                 </div>
@@ -13978,8 +13765,8 @@
             </section>
 
 
-            <section id="pb" class="pp">
-                <div class="g ed bi-shell">
+<section id="pb" class="pp">
+                <div class="g ed workspace-card bi-shell">
                     <div class="bi-hero">
                         <div>
                             <span class="bi-hero__eyebrow">Roblox UI icon browser</span>
@@ -14698,13 +14485,17 @@
             card.className = "script-card";
 
             const metaInfo = getScriptMetadata(entry, source);
+            const header = document.createElement("header");
+            header.className = "script-card__head";
             const imageUrl = resolveScriptImage(entry, source);
             if (imageUrl) {
                 const thumb = document.createElement("img");
                 thumb.className = "script-card__thumb";
                 thumb.src = imageUrl;
                 thumb.alt = "";
-                card.appendChild(thumb);
+                thumb.loading = "lazy";
+                thumb.decoding = "async";
+                header.appendChild(thumb);
             }
 
             const titleLink = document.createElement("a");
@@ -14752,9 +14543,13 @@
             if (metaInfo.timelineLabel) {
                 metaParts.push(metaInfo.timelineLabel);
             }
-            meta.textContent = metaParts.length ?
-                metaParts.join(" | ") :
-                "Metadata unavailable";
+            meta.textContent = metaParts.join(" · ");
+            meta.hidden = !metaParts.length;
+            const identity = document.createElement("div");
+            const heading = document.createElement("h4");
+            heading.appendChild(titleLink);
+            identity.append(heading, meta);
+            header.appendChild(identity);
 
             const description = document.createElement("p");
             description.className = "script-card__description";
@@ -14763,9 +14558,16 @@
                 rawDescription.length > 150 ?
                     `${rawDescription.slice(0, 150).trim()}...` :
                     rawDescription;
-            description.textContent = trimmed || "No description provided.";
+            description.textContent = trimmed;
+            description.hidden = !trimmed;
 
-            const layout = [titleLink, meta, description];
+            const layout = [header, description];
+
+            const context = document.createElement("details");
+            context.className = "script-card__context";
+            const readMore = document.createElement("summary");
+            readMore.textContent = "Details";
+            context.appendChild(readMore);
 
             const details = document.createElement("dl");
             details.className = "script-card__details";
@@ -14811,7 +14613,7 @@
                 addDetail("Updated", metaInfo.updatedLabel);
             }
             if (detailCount) {
-                layout.push(details);
+                context.appendChild(details);
             }
 
             const statsParts = [];
@@ -14827,8 +14629,8 @@
             if (statsParts.length) {
                 const statsRow = document.createElement("div");
                 statsRow.className = "script-card__stats";
-                statsRow.textContent = statsParts.join(" | ");
-                layout.push(statsRow);
+                statsRow.textContent = statsParts.join(" · ");
+                context.appendChild(statsRow);
             }
 
             if (metaInfo.pills.length) {
@@ -14840,7 +14642,7 @@
                     pill.textContent = text;
                     pillsRow.appendChild(pill);
                 });
-                layout.push(pillsRow);
+                context.appendChild(pillsRow);
             }
 
             const buttonRow = document.createElement("div");
@@ -14894,7 +14696,8 @@
             const viewsEl = document.createElement("span");
             viewsEl.textContent = viewsText ?
                 `${Number(viewsText).toLocaleString()} views` :
-                "Views unknown";
+                "";
+            viewsEl.hidden = !viewsText;
 
             const actionLink = document.createElement("a");
             actionLink.className = "script-card__link";
@@ -14904,11 +14707,12 @@
                 actionLink.target = "_blank";
                 actionLink.rel = "noopener noreferrer";
             } else {
-                actionLink.setAttribute("aria-disabled", "true");
-                actionLink.href = "#";
+                actionLink.hidden = true;
             }
 
             footer.append(viewsEl, actionLink);
+            footer.hidden = viewsEl.hidden && !customUrl;
+            if (context.children.length > 1) layout.push(context);
             if (buttonRow.children.length) {
                 layout.push(buttonRow);
             }
@@ -18936,7 +18740,7 @@
                 header.className = "version-card__head";
 
                 const textStack = document.createElement("div");
-                const title = document.createElement("p");
+                const title = document.createElement("h4");
                 title.className = "version-card__title";
                 title.textContent = spec.title;
                 const desc = document.createElement("p");
@@ -18958,7 +18762,8 @@
 
                 const status = document.createElement("div");
                 status.className = "version-card__status";
-                status.textContent = "Waiting for data...";
+                status.setAttribute("role", "status");
+                status.textContent = "Waiting for data…";
 
                 card.append(header, body, status);
                 grid.appendChild(card);
@@ -19062,7 +18867,10 @@
                 } else {
                     dd.textContent = formattedValue ?? "N/A";
                 }
-                dl.append(dt, dd);
+                const row = document.createElement("div");
+                row.className = "version-card__metric";
+                row.append(dt, dd);
+                dl.appendChild(row);
             }
 
             container.innerHTML = "";
@@ -19856,8 +19664,8 @@
                 const logo = document.createElement("img");
                 logo.className = "executor-card__logo";
                 logo.src = logoUrl;
-                logo.alt = `${executor.title || "Executor"} logo`;
-                logo.loading = "eager";
+                logo.alt = "";
+                logo.loading = "lazy";
                 logo.decoding = "async";
                 logo.addEventListener("error", () => {
                     logo.remove();
@@ -19870,7 +19678,10 @@
             const title = document.createElement("p");
             title.className = "executor-card__title";
             title.textContent = executor.title;
-            brand.appendChild(title);
+            const identity = document.createElement("div");
+            identity.className = "executor-card__identity";
+            identity.appendChild(title);
+            brand.appendChild(identity);
 
             const meta = document.createElement("div");
             meta.className = "executor-card__meta";
@@ -19913,7 +19724,14 @@
             summaryLine.className = "executor-card__summary-line";
 
             meta.append(type, infoStack);
-            summaryLine.append(brand, statusPill);
+            identity.appendChild(meta);
+            const state = document.createElement("div");
+            state.className = "executor-card__state";
+            const disclosure = document.createElement("span");
+            disclosure.className = "executor-card__disclosure";
+            disclosure.setAttribute("aria-hidden", "true");
+            state.append(statusPill, disclosure);
+            summaryLine.append(brand, state);
 
             const pills = document.createElement("div");
             pills.className = "executor-card__pills";
@@ -19941,9 +19759,10 @@
 
             const subtitle = document.createElement("p");
             subtitle.className = "executor-card__subtitle";
-            subtitle.textContent = `Last updated: ${executor.updatedDate || "Unknown"}`;
+            subtitle.textContent = executor.updatedDate ? `Updated ${executor.updatedDate}` : "";
+            subtitle.hidden = !executor.updatedDate;
 
-            summary.append(summaryLine, meta, subtitle);
+            summary.append(summaryLine, subtitle);
 
             const details = document.createElement("div");
             details.className = "executor-card__details";
@@ -20374,10 +20193,9 @@
                 entry.dataset.h = sourceHost;
                 entry.dataset.kind = kind.toLowerCase();
 
-                const media = document.createElement("div");
+                const media = document.createElement("button");
                 media.className = "sc_media";
-                media.tabIndex = 0;
-                media.setAttribute("role", "button");
+                media.type = "button";
                 media.setAttribute("aria-label", `Preview ${item.name}`);
 
                 const largeImage = item.thumbnail || item.image || item.icon || "";
@@ -20385,7 +20203,7 @@
                     const img = document.createElement("img");
                     img.className = "sc_img";
                     img.src = largeImage;
-                    img.alt = item.game ? `${item.name} game thumbnail` : item.name;
+                    img.alt = "";
                     img.loading = "lazy";
                     img.decoding = "async";
                     media.appendChild(img);
@@ -20400,43 +20218,10 @@
                     media.appendChild(fallback);
                 }
 
-                const catalogIndex = document.createElement("span");
-                catalogIndex.className = "sc_catalog-index";
-                catalogIndex.textContent = String(index + 1).padStart(2, "0");
-                media.appendChild(catalogIndex);
-
-                const top = document.createElement("div");
-                top.className = "sc_top";
-
-                if (item.featured) {
-                    const badge = document.createElement("span");
-                    badge.className = "sc_badge sc_badge--pin";
-                    badge.textContent = "Pinned";
-                    top.appendChild(badge);
-                }
-
-                const hostBadge = document.createElement("span");
-                hostBadge.className = "sc_badge sc_badge--host";
-                hostBadge.textContent = sourceHost || "source";
-                top.appendChild(hostBadge);
-                media.appendChild(top);
-
                 media.addEventListener("click", () => view(media));
-                media.addEventListener("keydown", (event) => {
-                    if (event.key === "Enter" || event.key === " ") {
-                        event.preventDefault();
-                        view(media);
-                    }
-                });
 
                 const body = document.createElement("div");
                 body.className = "sc_body";
-
-                const sourceRow = document.createElement("div");
-                sourceRow.className = "sc_source-row";
-                sourceRow.innerHTML = `
-                    <span class="sc_source-avatar" aria-hidden="true">${initials}</span>
-                    <span class="sc_source-copy"><strong>${sourceHost || "Raw source"}</strong><span>${item.game ? "Roblox game script" : "Luau source"}</span></span>`;
 
                 const info = document.createElement("div");
                 info.className = "sc_info";
@@ -20446,38 +20231,14 @@
 
                 const titleRow = document.createElement("div");
                 titleRow.className = "sc_title-row";
-                const titleIdentity = document.createElement("div");
-                titleIdentity.className = "sc_title-identity";
-                const smallImage = item.game ? (item.icon || "") : (item.icon || item.image || "");
-                if (smallImage) {
-                    const titleIcon = document.createElement("img");
-                    titleIcon.className = "sc_title-icon";
-                    titleIcon.src = smallImage;
-                    titleIcon.alt = "";
-                    titleIcon.loading = "lazy";
-                    titleIcon.decoding = "async";
-                    titleIdentity.appendChild(titleIcon);
-                } else {
-                    const titleIconFallback = document.createElement("span");
-                    titleIconFallback.className = "sc_title-icon sc_title-icon--fallback";
-                    titleIconFallback.setAttribute("aria-hidden", "true");
-                    titleIconFallback.textContent = item.game ?
-                        item.name
-                            .split(/\s+/)
-                            .slice(0, 2)
-                            .map((part) => part.charAt(0).toUpperCase())
-                            .join("") || "RB" :
-                        initials || "SC";
-                    titleIdentity.appendChild(titleIconFallback);
-                }
-                const title = document.createElement("span");
+                const title = document.createElement("h4");
                 title.className = "nm";
                 title.textContent = item.name;
-                titleIdentity.appendChild(title);
                 const chip = document.createElement("span");
                 chip.className = `sc_chip sc_chip--${kind.toLowerCase()}`;
                 chip.textContent = kind;
-                titleRow.append(titleIdentity, chip);
+                titleRow.append(title);
+                if (item.featured || item.game) titleRow.appendChild(chip);
                 text.appendChild(titleRow);
 
                 const description = document.createElement("p");
@@ -20490,11 +20251,6 @@
                 const source = document.createElement("span");
                 source.textContent = sourceHost || "raw source";
                 meta.appendChild(source);
-                if (item.game) {
-                    const game = document.createElement("span");
-                    game.textContent = "linked game";
-                    meta.appendChild(game);
-                }
                 text.appendChild(meta);
                 info.append(text);
 
@@ -20514,7 +20270,7 @@
                 viewBtn.className = "bn vw";
                 viewBtn.dataset.a = "v";
                 viewBtn.type = "button";
-                viewBtn.textContent = "View";
+                viewBtn.textContent = "Preview";
 
                 buttonRow.append(copyBtn, viewBtn);
 
@@ -20532,10 +20288,10 @@
                 rawLink.href = item.url;
                 rawLink.target = "_blank";
                 rawLink.rel = "noopener noreferrer";
-                rawLink.textContent = "Open source ↗";
+                rawLink.textContent = "Source";
 
                 controls.append(buttonRow, rawLink);
-                body.append(sourceRow, info, controls);
+                body.append(info, controls);
                 entry.append(media, body);
                 fragment.appendChild(entry);
             });
@@ -25023,27 +24779,12 @@ self.addEventListener("message", async (event) => {
                 entryElement.className = "bi-entry";
                 entryElement.setAttribute("role", "listitem");
                 entryElement.innerHTML = `
-                <div class="bi-entry__glyphs">
-                  <span class="bi-entry__glyph" aria-hidden="true">${escapeHtml(
-                    entryData.unicodeCharacter
-                )}</span>
-                  <span class="bi-entry__glyph bi-entry__glyph--bold" aria-hidden="true">${escapeHtml(
-                    entryData.unicodeCharacter
-                )}</span>
+                <h4 class="bi-entry__name">${escapeHtml(entryData.displayName)}</h4>
+                <div class="bi-entry__glyphs" aria-hidden="true">
+                  <div><span class="bi-entry__glyph">${escapeHtml(entryData.unicodeCharacter)}</span><small>Regular</small></div>
+                  <div><span class="bi-entry__glyph bi-entry__glyph--bold">${escapeHtml(entryData.unicodeCharacter)}</span><small>Bold</small></div>
                 </div>
-                <div class="bi-entry__glyph-labels">
-                  <span>Regular</span>
-                  <span>Bold</span>
-                </div>
-                <div class="bi-entry__meta">
-                  <span>#${entryData.displayIndex}</span>
-                  <span>${entryData.codePointLabel}</span>
-                </div>
-                <div class="bi-entry__name" title="${escapeHtml(
-                    entryData.displayName
-                )}">
-                  ${escapeHtml(entryData.displayName)}
-                </div>
+                <div class="bi-entry__meta">${entryData.codePointLabel}</div>
                 ${componentsMarkup}
                 <div class="bi-entry__actions">
                   <button type="button" class="pl bi-entry__copy">Copy name</button>

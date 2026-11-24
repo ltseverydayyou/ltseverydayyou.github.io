@@ -115,7 +115,7 @@
 
     function reveal(panel) {
         if (!panel) return;
-        const nodes = panel.querySelectorAll(":scope > .g, :scope > .mcp-spotlight, :scope > .home-social-hub, :scope > .mcp-details, :scope > .dat-editor");
+        const nodes = panel.querySelectorAll(":scope > .g, :scope > .app-directory, :scope > .connection-steps, :scope > .dat-editor");
         for (const node of nodes) {
             if (node.dataset.revealed) continue;
             node.dataset.revealed = "1";
@@ -252,6 +252,20 @@
         const id = location.hash.slice(1) || "h";
         if (document.getElementById("p" + id) && typeof window.tab === "function") window.tab(id, { preserveHash: true });
     });
+
+    const platformFilter = document.getElementById("app-platforms");
+    if (platformFilter) {
+        const downloads = document.querySelectorAll("#ph [data-download-platforms]");
+        const showPlatform = () => {
+            const selected = platformFilter.querySelector("input:checked")?.value || "all";
+            for (const entry of downloads) {
+                entry.hidden = selected !== "all" && !entry.dataset.downloadPlatforms.split(" ").includes(selected);
+            }
+        };
+        platformFilter.addEventListener("change", showPlatform);
+        platformFilter.hidden = false;
+        showPlatform();
+    }
 
     const themePanel = document.getElementById("pt");
     function themeReadouts() {
