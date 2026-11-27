@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-26T16:52:27.598Z",
+  "fetchedAt": "2026-11-27T21:03:27.986Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -518,8 +518,8 @@
     {
       "_id": "680eaddf8b44717c060fcf8d",
       "title": "Velocity",
-      "version": "1.6.6",
-      "updatedDate": "11/23/2026 at 11:16 AM UTC",
+      "version": "1.6.7",
+      "updatedDate": "11/27/2026 at 11:19 AM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
@@ -1045,8 +1045,8 @@
     {
       "_id": "69f25c438d1db84cb50c8cfe",
       "title": "Madium",
-      "version": "3.0.0",
-      "updatedDate": "11/25/2026 at 1:55 PM UTC",
+      "version": "3.0.1",
+      "updatedDate": "11/27/2026 at 8:50 PM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
@@ -1126,8 +1126,8 @@
     {
       "_id": "6a97a0b604f7721eb84803fd",
       "title": "Isaeva",
-      "version": "2.7.2",
-      "updatedDate": "11/26/2026 at 11:43 AM UTC",
+      "version": "2.7.3",
+      "updatedDate": "11/27/2026 at 10:18 AM UTC",
       "uncStatus": true,
       "free": false,
       "detected": true,
@@ -1258,8 +1258,8 @@
     {
       "_id": "6ae948e0af01819b3a1c0b5c",
       "title": "Athena",
-      "version": "1.0.5",
-      "updatedDate": "11/21/2026 at 4:34 PM UTC",
+      "version": "1.0.6",
+      "updatedDate": "11/27/2026 at 4:01 PM UTC",
       "uncStatus": true,
       "free": true,
       "cost": "$4.99 Weekly",

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-26T16:52:27.598Z",
+  "fetchedAt": "2026-11-27T21:03:27.986Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -33080,8 +33080,8 @@
         "title": "Isaeva",
         "trackerId": "WEAO28fj47ht",
         "_id": "6a97a0b604f7721eb84803fd",
-        "version": "2.7.2",
-        "updatedDate": "11/26/2026 at 11:43 AM UTC",
+        "version": "2.7.3",
+        "updatedDate": "11/27/2026 at 10:18 AM UTC",
         "changelogs": {
           "trackerId": "WEAO28fj47ht",
           "name": "isaeva",
@@ -33470,9 +33470,17 @@
               "date": "2026-11-26T11:43:25.175Z",
               "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
               "updated": true
+            },
+            {
+              "version": "2.7.3",
+              "changelog": "\u001b[2;32m[+]\u001b[0m Added Local MCP Server Back With A Configurable Port & Listener Status\n\u001b[2;32m[+]\u001b[0m Added Hover Tooltips To Manager-Mode Controls\n\u001b[2;34m[*]\u001b[0m Improved Attach Labels Across Settings & Buttons\n\u001b[2;34m[*]\u001b[0m Improved Account Launching From Standard & Elevated Sessions\n\u001b[2;34m[*]\u001b[0m Improved Design & Sizing Of Dropdowns\n\u001b[2;34m[*]\u001b[0m Improved Design Of Themes Section In Appearance\n\u001b[2;34m[*]\u001b[0m Improved Background Opacity & Translucent Panel Styling Across The Interface\n\u001b[2;34m[*]\u001b[0m Improved Completion Sizing\n\u001b[2;34m[*]\u001b[0m Improved Headless-Mode To Fit & Center Content In Native Console Windows\n\u001b[2;33m[!]\u001b[0m Fixed Unicode Display Width Handling In Headless-Mode\n\u001b[2;33m[!]\u001b[0m Fixed A Crash When Closing Isaeva With Confirm Exit Enabled\n\u001b[2;33m[!]\u001b[0m Fixed Settings Search",
+              "timestamp": 1795774698809,
+              "date": "2026-11-27T10:18:18.809Z",
+              "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
+              "updated": true
             }
           ],
-          "count": 48
+          "count": 49
         }
       },
       "WEAO957nhh9s": {
@@ -34485,8 +34493,8 @@
         "title": "Athena",
         "trackerId": "WEAO34bkf821",
         "_id": "6ae948e0af01819b3a1c0b5c",
-        "version": "1.0.5",
-        "updatedDate": "11/21/2026 at 4:34 PM UTC",
+        "version": "1.0.6",
+        "updatedDate": "11/27/2026 at 4:01 PM UTC",
         "changelogs": {
           "trackerId": "WEAO34bkf821",
           "name": "athena",
