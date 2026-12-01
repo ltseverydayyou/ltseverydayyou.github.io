@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-01T01:08:54.968Z",
+  "fetchedAt": "2026-12-01T02:08:34.271Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -3194,8 +3194,8 @@
         "title": "Velocity",
         "trackerId": "WEAO4a1e0747",
         "_id": "680eaddf8b44717c060fcf8d",
-        "version": "1.6.6",
-        "updatedDate": "11/23/2026 at 11:16 AM UTC",
+        "version": "1.6.7",
+        "updatedDate": "11/27/2026 at 11:19 AM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1e0747",
           "name": "velocity",
@@ -29136,9 +29136,17 @@
               "date": "2026-11-23T11:16:39.450Z",
               "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
               "updated": true
+            },
+            {
+              "version": "1.6.7",
+              "changelog": "Fixed saveinstance\n---------\nVelocity is now version 1.6.7\nClose the UI and reopen to apply the update.",
+              "timestamp": 1795778398597,
+              "date": "2026-11-27T11:19:58.597Z",
+              "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
+              "updated": true
             }
           ],
-          "count": 3242
+          "count": 3243
         }
       },
       "WEAO74bee327": {
@@ -31569,8 +31577,8 @@
         "title": "MacSploit",
         "trackerId": "WEAO10179289",
         "_id": "692794d789eb1e034ad699c3",
-        "version": "747.1",
-        "updatedDate": "11/12/2026 at 12:17 AM UTC",
+        "version": "748.1",
+        "updatedDate": "11/28/2026 at 12:17 PM UTC",
         "changelogs": {
           "trackerId": "WEAO10179289",
           "name": "macsploit",
@@ -31999,9 +32007,17 @@
               "date": "2026-11-12T00:17:42.675Z",
               "supportedRobloxVersion": "version-8001f8762ae44efe",
               "updated": true
+            },
+            {
+              "version": "748.1",
+              "changelog": "- updated to latest roblox version\n- fixed issue with saveinstance",
+              "timestamp": 1795868234640,
+              "date": "2026-11-28T12:17:14.640Z",
+              "supportedRobloxVersion": "version-445548190fe44ee2",
+              "updated": true
             }
           ],
-          "count": 53
+          "count": 54
         }
       },
       "WEAO4a1j38nv": {
@@ -32842,7 +32858,7 @@
         "trackerId": "WEAO4ef9k768",
         "_id": "6a8fee3adb361db6523cd934",
         "version": "0.5.7-fc9668ee5d0ba33e",
-        "updatedDate": "11/19/2026 at 9:33 PM UTC",
+        "updatedDate": "11/21/2026 at 11:14 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4ef9k768",
           "name": "axis",
@@ -33111,9 +33127,25 @@
               "date": "2026-11-19T21:33:26.927Z",
               "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
               "updated": true
+            },
+            {
+              "version": "0.05.7-fc9668ee5d0ba33e",
+              "changelog": "Axis Update\n\n- Ragebot\n- Fixed rescan crashes\n- Stability fixes\n- Performance fixes\n",
+              "timestamp": 1795293632924,
+              "date": "2026-11-21T20:40:32.924Z",
+              "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
+              "updated": true
+            },
+            {
+              "version": "0.5.7-fc9668ee5d0ba33e",
+              "changelog": "Axis Update\n\n- Ragebot\n- Fixed rescan crashes\n- Stability fixes\n- Performance fixes\n",
+              "timestamp": 1795302872989,
+              "date": "2026-11-21T23:14:32.989Z",
+              "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
+              "updated": true
             }
           ],
-          "count": 33
+          "count": 35
         }
       },
       "WEAO28fj47ht": {
