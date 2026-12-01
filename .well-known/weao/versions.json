@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-01T00:08:58.258Z",
+  "fetchedAt": "2026-12-01T01:08:54.968Z",
   "data": {
     "current": {
       "Windows": "version-2c6fd5e09aaf4cfa",
@@ -34,19 +34,19 @@
       }
     },
     "future": {
-      "Windows": "version-hidden",
+      "Windows": "version-a6be0dc9d0dd480e",
       "WindowsDate": "11/30/2026, 3:00:40 PM UTC",
       "WindowsResponse": {
         "version": "0.749.0.7491426",
-        "clientVersionUpload": "version-hidden",
+        "clientVersionUpload": "version-a6be0dc9d0dd480e",
         "bootstrapperVersion": "0, 749, 0, 7491426",
         "timestamp": 1796050840
       },
-      "Mac": "version-hidden",
+      "Mac": "version-b1d67a8b6a484cff",
       "MacDate": "11/30/2026, 3:36:54 PM UTC",
       "MacResponse": {
         "version": "0.749.0.7491426",
-        "clientVersionUpload": "version-hidden",
+        "clientVersionUpload": "version-b1d67a8b6a484cff",
         "bootstrapperVersion": "0,749,0,7491426",
         "timestamp": 1796053014
       }
