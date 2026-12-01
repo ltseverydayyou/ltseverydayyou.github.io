@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-01T02:08:34.271Z",
+  "fetchedAt": "2026-12-01T17:09:37.047Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -471,8 +471,8 @@
         "title": "SirHurt",
         "trackerId": "WEAO5caeb4a7",
         "_id": "67c8a2cb376f9e598b466705",
-        "version": "V5.482",
-        "updatedDate": "11/19/2026 at 11:32 PM UTC",
+        "version": "V5.483",
+        "updatedDate": "12/01/2026 at 5:04 PM UTC",
         "changelogs": {
           "trackerId": "WEAO5caeb4a7",
           "name": "sirhurt",
@@ -34573,8 +34573,8 @@
         "title": "Athena",
         "trackerId": "WEAO34bkf821",
         "_id": "6ae948e0af01819b3a1c0b5c",
-        "version": "1.0.6",
-        "updatedDate": "11/27/2026 at 4:01 PM UTC",
+        "version": "1.0.7",
+        "updatedDate": "12/01/2026 at 5:01 PM UTC",
         "changelogs": {
           "trackerId": "WEAO34bkf821",
           "name": "athena",
