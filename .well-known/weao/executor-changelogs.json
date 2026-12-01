@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-01T19:08:01.400Z",
+  "fetchedAt": "2026-12-01T20:07:57.825Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -810,8 +810,8 @@
         "title": "Lynx",
         "trackerId": "WEAOmhg67xtg",
         "_id": "69cace8670a25244103ea819",
-        "version": "1.748",
-        "updatedDate": "11/23/2026 at 12:28 AM UTC",
+        "version": "0.749",
+        "updatedDate": "12/01/2026 at 7:30 PM UTC",
         "changelogs": {
           "trackerId": "WEAOmhg67xtg",
           "name": "lynx",
@@ -920,9 +920,17 @@
               "date": "2026-11-23T00:28:50.764Z",
               "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
               "updated": true
+            },
+            {
+              "version": "0.749",
+              "changelog": "Module:\n```\nAdded cool animation with dockable windows thank you atlas.\nAdded option to toggle saveinstance completion messagebox\nAdded DELETE to request as option\nAdded table and metatable inspecting inside console toggleable\nAdded DirectoryWatcher\nAdded Regex\nAdded MessageBox\nAdded getobjects\nAdded game:HttpPost\nAdded isstackhidden\nAdded comparefunctions\nAdded getfunctionreferences\nAdded getobjectreferences\nAdded create_comm_channel and get_comm_channel aliases\nAdded more blocked vulnerabilities\nRemade Settings of Internal menu\nFixed saveinstance status UI not having any animations or effects\nFixed a crash with the Lynx TextEditor\nFixed ImGui button callbacks not throwing errors\nFixed connection:Disable() making IsConnected false\nFixed edge case with oth.hook\nFixed gethui detections\nFixed Input Library not being absolute\nFixed filesystem \"regression\" 🤓\nFixed Drawing Library eating errors\nFixed edge case with crypt.encrypt & decrypt\nFixed LogService.error & info & warn not being redirected.....\nFixed detection from roblox that i forgot about\nFixed AFK crash hopefully\nRemoved useless options from UI\n```\nUI:\n```\nAdded Scriptblox back\nAdded more theme builder options that were missing before\nAdded so you can click on themes in the gallery to view them big\nAdded accounts page to gallery\nAdded data-layout for main areas (workspace,editor,editor-column,explorer,action-row,pages,settings)\nAdded so you can style pretty much everything now before you were unable to modify the galley, window controls, notifications, login and boot screens, the title bar drag area\nFixed custom background's not being screenshotted when uploading a theme to the gallery\nFixed custom css editor being sometimes just white\nFixed for some users being the WebView path blocked now just picks one that works\nFixed few animations not showing\n```",
+              "timestamp": 1796153414741,
+              "date": "2026-12-01T19:30:14.741Z",
+              "supportedRobloxVersion": "version-a6be0dc9d0dd480e",
+              "updated": true
             }
           ],
-          "count": 13
+          "count": 14
         }
       },
       "WEAO4a1f93j6": {
