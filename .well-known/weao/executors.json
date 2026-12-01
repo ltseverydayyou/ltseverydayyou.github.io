@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-30T12:23:56.979Z",
+  "fetchedAt": "2026-12-01T00:08:58.258Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -1126,8 +1126,8 @@
     {
       "_id": "6a97a0b604f7721eb84803fd",
       "title": "Isaeva",
-      "version": "2.7.3",
-      "updatedDate": "11/27/2026 at 10:18 AM UTC",
+      "version": "2.7.4",
+      "updatedDate": "11/30/2026 at 12:55 PM UTC",
       "uncStatus": true,
       "free": false,
       "detected": true,
