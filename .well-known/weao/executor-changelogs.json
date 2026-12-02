@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-02T04:08:50.346Z",
+  "fetchedAt": "2026-12-02T09:08:42.748Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -3202,8 +3202,8 @@
         "title": "Velocity",
         "trackerId": "WEAO4a1e0747",
         "_id": "680eaddf8b44717c060fcf8d",
-        "version": "1.6.7",
-        "updatedDate": "11/27/2026 at 11:19 AM UTC",
+        "version": "1.6.8",
+        "updatedDate": "12/02/2026 at 8:54 AM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1e0747",
           "name": "velocity",
@@ -29152,9 +29152,17 @@
               "date": "2026-11-27T11:19:58.597Z",
               "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
               "updated": true
+            },
+            {
+              "version": "1.6.8",
+              "changelog": "Updated to the latest Roblox version\n[!] Arm64 support coming soon\n---------\nVelocity is now version 1.6.8\nClose the UI and reopen to apply the update.",
+              "timestamp": 1796201670144,
+              "date": "2026-12-02T08:54:30.144Z",
+              "supportedRobloxVersion": "version-a6be0dc9d0dd480e",
+              "updated": true
             }
           ],
-          "count": 3243
+          "count": 3244
         }
       },
       "WEAO74bee327": {
