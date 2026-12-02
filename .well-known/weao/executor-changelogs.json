@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-02T20:07:47.140Z",
+  "fetchedAt": "2026-12-02T21:08:21.437Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -32064,8 +32064,8 @@
         "title": "Madium",
         "trackerId": "WEAO4a1j38nv",
         "_id": "69f25c438d1db84cb50c8cfe",
-        "version": "3.0.4",
-        "updatedDate": "12/01/2026 at 5:56 PM UTC",
+        "version": "3.0.5",
+        "updatedDate": "12/02/2026 at 8:35 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1j38nv",
           "name": "madium",
@@ -32896,9 +32896,17 @@
               "date": "2026-12-01T17:56:09.246Z",
               "supportedRobloxVersion": "version-a6be0dc9d0dd480e",
               "updated": true
+            },
+            {
+              "version": "3.0.5",
+              "changelog": " - Fixed severe lag after Fast Flag was enabled or whatever SYBAU SYBAU SYBAU GTA 6 LUCIA YAMS R34",
+              "timestamp": 1796243710388,
+              "date": "2026-12-02T20:35:10.388Z",
+              "supportedRobloxVersion": "version-a6be0dc9d0dd480e",
+              "updated": true
             }
           ],
-          "count": 103
+          "count": 104
         }
       },
       "WEAO4ef9k768": {
