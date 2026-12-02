@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-02T19:08:14.196Z",
+  "fetchedAt": "2026-12-02T20:07:47.140Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -937,8 +937,8 @@
         "title": "Real",
         "trackerId": "WEAO4a1f93j6",
         "_id": "6a5095abbb457d55d62f8061",
-        "version": "3.3.0",
-        "updatedDate": "12/02/2026 at 6:36 PM UTC",
+        "version": "3.3.1",
+        "updatedDate": "12/02/2026 at 7:48 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1f93j6",
           "name": "real",
@@ -1575,9 +1575,17 @@
               "date": "2026-12-02T18:36:53.635Z",
               "supportedRobloxVersion": "version-a6be0dc9d0dd480e",
               "updated": true
+            },
+            {
+              "version": "3.3.1",
+              "changelog": "- Added GTA VI Mode\r\n- Added a option to add new Script Hub tabs with custom filters",
+              "timestamp": 1796240934058,
+              "date": "2026-12-02T19:48:54.058Z",
+              "supportedRobloxVersion": "version-a6be0dc9d0dd480e",
+              "updated": true
             }
           ],
-          "count": 79
+          "count": 80
         }
       },
       "WEAO1af938a2": {
