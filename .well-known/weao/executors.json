@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-02T02:08:12.273Z",
+  "fetchedAt": "2026-12-02T04:08:50.346Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -466,13 +466,13 @@
     {
       "_id": "67576d22d9181811c292bb79",
       "title": "Volt",
-      "version": "1.3.23.4",
-      "updatedDate": "11/20/2026 at 11:20 PM UTC",
+      "version": "1.3.24.1",
+      "updatedDate": "12/02/2026 at 3:37 AM UTC",
       "uncStatus": true,
       "free": false,
       "detected": true,
-      "rbxversion": "version-2c6fd5e09aaf4cfa",
-      "updateStatus": false,
+      "rbxversion": "version-a6be0dc9d0dd480e",
+      "updateStatus": true,
       "websitelink": "https://volt.rs/",
       "discordlink": "https://discord.com/invite/voltbz",
       "beta": false,
