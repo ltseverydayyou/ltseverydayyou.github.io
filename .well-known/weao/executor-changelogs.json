@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-01T22:07:42.572Z",
+  "fetchedAt": "2026-12-02T02:08:12.273Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -30233,7 +30233,7 @@
         "trackerId": "WEAO76ngr5y7",
         "_id": "6a0ea99cfd26ad90bea624eb",
         "version": "1.0.9",
-        "updatedDate": "11/17/2026 at 10:56 PM UTC",
+        "updatedDate": "12/02/2026 at 1:38 AM UTC",
         "changelogs": {
           "trackerId": "WEAO76ngr5y7",
           "name": "lumen",
