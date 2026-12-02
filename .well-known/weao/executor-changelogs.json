@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-02T18:08:54.004Z",
+  "fetchedAt": "2026-12-02T19:08:14.196Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -937,8 +937,8 @@
         "title": "Real",
         "trackerId": "WEAO4a1f93j6",
         "_id": "6a5095abbb457d55d62f8061",
-        "version": "3.2.3",
-        "updatedDate": "11/22/2026 at 3:36 AM UTC",
+        "version": "3.3.0",
+        "updatedDate": "12/02/2026 at 6:36 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1f93j6",
           "name": "real",
@@ -1567,9 +1567,17 @@
               "date": "2026-11-22T03:36:31.432Z",
               "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
               "updated": true
+            },
+            {
+              "version": "3.3.0",
+              "changelog": "* Added Regex lib\r\n* Added oth lib\r\n* Added iscorescript, getmodules, getobjectreferences, getclipboard,  getfilesize, renamefile, movefile\r\n* Added DirectoryWatcher and MessageBox.new\r\n* Added zstdcompress, zstddecompress\r\n* Added trampoline_call\r\n* Added raknet.receive / raknet.receive(packet)\r\n* Added issignalhooked and restoresignal\r\n* Added getfunctionbytecode, getfunctionreferences, getobjects, getobjectreferences\r\n* Added debug.setinfo\r\n* Added decompileasync\r\n* Added `IsClosed` to WebSocket connection objects\r\n* Added 4 new function blacklists: NoPromptApplyProfileConfiguration, PromptNativePurchaseWithContext, PromptNativePurchaseWithLocalPlayerWithPaymentSessionId and PromptNativePurchaseWithPaymentSessionId\r\n* Added alias runfile/runfileasync to dofile\r\n* Added string support to setfpscap and added an error for negative caps\r\n* Added currentline to debug.getcallstack and fixed args to 1 optional thread\r\n* Added thread support to debug.getcallstack, debug.getstack and debug.setstack\r\n* Added .IsActor, .Actor, .Script/.OwnerScript, .IsCore, .Source, .Line and .Name to getconnections information\r\n* Added serialization {[key] = json string} for AssetContentMap in gethiddenproperty\r\n* Added Drawing.new(\"GIF\") lol\r\n* Added .Function and .Thread for foreign connections / states\r\n* Added alias isexecutorthread\r\n* Rewrote getmenv and fixed it not finding specific threads\r\n* Fixed dofile not running the file\r\n* Fixed loadfile not using the file name as the chunk name\r\n* Fixed base64decode returning a value for non-base64 input\r\n* Fixed AES-GCM mode for crypt.encrypt/crypt.decrypt\r\n* Fixed input functions not working when roblox is not focused\r\n* Fixed getscripthash not hashing the decompressed bytecode\r\n* Fixed binary data sending for WebSocket connections\r\n* Fixed Drawing's OutlineOpacity, Centered and Outlined alias\r\n* Fixed Drawing objects accepting invalid property types\r\n* Fixed setrenderproperty not erroring on plain tables and properties that don't exist\r\n* Fixed setnamecallmethod not working\r\n* Fixed setrawmetatable not working on read-only tables\r\n* Fixed reflection not working on Object types (like EditableImage)\r\n* Fixed gethiddenproperty not returning NetworkOwnerV3 as a number\r\n* Fixed ForeignState not returning true for native C connections\r\n* Fixed PreloadAsync detection for gethui\r\n* Fixed getinstances not returning unreferenced instances\r\n* Fixed hooked functions not properly catching pcall errors\r\n* Fixed a reflection lib crash\r\n* Fixed hooks being detected by debug.info\r\n* Fixed cloneref not preserving metadata\r\n* Fixed restorefunction not erroring on non-hooked functions\r\n* Fixed write-only properties returning the wrong error for gethiddenproperty\r\n* Fixed Color3uint8 not returning a Color3 value in gethiddenproperty\r\n* Fixed RakNet callbacks slowing down the game\r\n* Fixed a RakNet related crash\r\n* Fixed newcclosure adding line numbers to errors\r\n* Fixed a rendering related crash\r\n* Fixed a reflection related crash\r\n* Fixed hooksignal not working\r\n* Fixed a hookmetamethod stack overflow crash\r\n* Fixed SaveInstanceOptions bypassing the file extension blocklist\r\n* Fixed saveinstance leaking the full path (which included the windows username)\r\n* Fixed debug.setstack crash for threads\r\n* Fixed a debug.getconstant crash\r\n* Fixed a hooksignal crash\r\n* Fixed a signal :Fire crash\r\n* Fixed getactorfromthread not working properly\r\n* Fixed Drawing.new not erroring when setting Thickness to a string\r\n* Fixed getcallbackvalue not erroring on non-callback properties\r\n* Fixed Actor and script thread cache not cleaning up\r\n* Purchase prompts are now disabled by default if not set by the ui",
+              "timestamp": 1796236613635,
+              "date": "2026-12-02T18:36:53.635Z",
+              "supportedRobloxVersion": "version-a6be0dc9d0dd480e",
+              "updated": true
             }
           ],
-          "count": 78
+          "count": 79
         }
       },
       "WEAO1af938a2": {
