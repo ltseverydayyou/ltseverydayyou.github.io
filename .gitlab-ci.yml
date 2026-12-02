@@ -74,7 +74,7 @@ refresh-buildericons:
     - python scripts/buildericons-cache.py
     - sh scripts/gitlab-push-generated.sh .well-known/buildericons/icons.json
     - mkdir -p public
-    - cp index.html site.css site-motion.js .nojekyll ServiceResolver.luau UIprotector.luau game_checker.luau stuffs.luau public/
+    - cp index.html site.css site-motion.js robots.txt .nojekyll ServiceResolver.luau UIprotector.luau game_checker.luau stuffs.luau public/
     - cp -R .well-known images SFX scripts tools public/
     - test -s public/index.html
   pages: true
@@ -105,7 +105,7 @@ refresh-weao:
     - node scripts/weao-cache.js
     - sh scripts/gitlab-push-generated.sh index.html .well-known/weao/versions.json .well-known/weao/executors.json .well-known/weao/executor-changelogs.json
     - mkdir -p public
-    - cp index.html site.css site-motion.js .nojekyll ServiceResolver.luau UIprotector.luau game_checker.luau stuffs.luau public/
+    - cp index.html site.css site-motion.js robots.txt .nojekyll ServiceResolver.luau UIprotector.luau game_checker.luau stuffs.luau public/
     - cp -R .well-known images SFX scripts tools public/
     - test -s public/index.html
   pages: true
@@ -149,7 +149,7 @@ deploy-pages:
   image: alpine:3.20
   script:
     - mkdir -p public
-    - cp index.html site.css site-motion.js .nojekyll ServiceResolver.luau UIprotector.luau game_checker.luau stuffs.luau public/
+    - cp index.html site.css site-motion.js robots.txt .nojekyll ServiceResolver.luau UIprotector.luau game_checker.luau stuffs.luau public/
     - cp -R .well-known images SFX scripts tools public/
     - test -s public/index.html
   pages: true

@@ -1,0 +1,9 @@
+# Nameless Admin: AI crawler restrictions; other projects remain unaffected.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+Disallow: /Nameless-Admin/
+Disallow: /Nameless-Admin$
