@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-02T21:08:21.437Z",
+  "fetchedAt": "2026-12-03T00:08:13.813Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -32913,8 +32913,8 @@
         "title": "Axis",
         "trackerId": "WEAO4ef9k768",
         "_id": "6a8fee3adb361db6523cd934",
-        "version": "0.5.7-fc9668eef5799a35",
-        "updatedDate": "12/01/2026 at 6:01 PM UTC",
+        "version": "0.5.8-32853806f5799a35",
+        "updatedDate": "12/02/2026 at 11:36 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4ef9k768",
           "name": "axis",
@@ -33207,9 +33207,17 @@
               "date": "2026-12-01T18:01:41.301Z",
               "supportedRobloxVersion": "version-a6be0dc9d0dd480e",
               "updated": true
+            },
+            {
+              "version": "0.5.8-32853806f5799a35",
+              "changelog": "- Axis Update\n\n- AI Assistant\n * You can now browse thru thousands of characters of any type, femboys, anime any sort of character and add it directly to your characters\n* Choose between voices\n* Import your own characters\n* Make your own personalities of characters that are 100% unrestricted alongside any sort of tone.\n\n- Security\n* Auth hardened \n\n- Aimbot\n* Fixed it not working\n\n- triggerbot, silentaim\n* fixed it not working\n\n",
+              "timestamp": 1796254587691,
+              "date": "2026-12-02T23:36:27.691Z",
+              "supportedRobloxVersion": "version-a6be0dc9d0dd480e",
+              "updated": true
             }
           ],
-          "count": 36
+          "count": 37
         }
       },
       "WEAO28fj47ht": {
