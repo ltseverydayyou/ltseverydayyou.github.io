@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-03T00:08:13.813Z",
+  "fetchedAt": "2026-12-03T03:08:37.696Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -33639,8 +33639,8 @@
         "title": "Madius",
         "trackerId": "WEAO957nhh9s",
         "_id": "6aa12a9285a6e208beacc14b",
-        "version": "1.11.9-beta",
-        "updatedDate": "11/20/2026 at 3:04 PM UTC",
+        "version": "1.11.11-beta",
+        "updatedDate": "12/03/2026 at 2:11 AM UTC",
         "changelogs": {
           "trackerId": "WEAO957nhh9s",
           "name": "rbxcli",
@@ -34613,9 +34613,17 @@
               "date": "2026-11-20T15:04:48.292Z",
               "supportedRobloxVersion": "version-2c6fd5e09aaf4cfa",
               "updated": true
+            },
+            {
+              "version": "1.11.11-beta",
+              "changelog": "- Updated to latest.\n- Fixed Attributes.\n- Fixed gc.getgc.\n- Improved Fission (more to come, currently working on improving Rosetta score).\n- Updated to latest Luau.",
+              "timestamp": 1796263871828,
+              "date": "2026-12-03T02:11:11.828Z",
+              "supportedRobloxVersion": "version-a6be0dc9d0dd480e",
+              "updated": true
             }
           ],
-          "count": 121
+          "count": 122
         }
       },
       "WEAO97bjy744": {
