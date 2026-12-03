@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-03T07:08:37.250Z",
+  "fetchedAt": "2026-12-03T14:08:47.955Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -1126,13 +1126,13 @@
     {
       "_id": "6a97a0b604f7721eb84803fd",
       "title": "Isaeva",
-      "version": "2.7.4",
-      "updatedDate": "11/30/2026 at 12:55 PM UTC",
+      "version": "2.7.5",
+      "updatedDate": "12/03/2026 at 1:52 PM UTC",
       "uncStatus": true,
       "free": false,
       "detected": true,
-      "rbxversion": "version-2c6fd5e09aaf4cfa",
-      "updateStatus": false,
+      "rbxversion": "version-a6be0dc9d0dd480e",
+      "updateStatus": true,
       "websitelink": "https://isaeva.xyz/",
       "discordlink": "https://discord.gg/6xFWKd4Qcr",
       "beta": false,
