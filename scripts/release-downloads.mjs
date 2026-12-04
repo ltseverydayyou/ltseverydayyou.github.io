@@ -34,6 +34,14 @@ const projects = {
         id: 89206236, slug: "vyperia-git",
         files: { android: /^VyperiaGit-v\d+\.\d+\.\d+\.apk$/ },
     },
+    sourcegit: {
+        id: 89860076, slug: "sourcegit",
+        tags: /^android-v(\d+\.\d+\.\d+)$/i,
+        files: { android: /^SourceGit-[\w.-]+-arm64(?:-v8a)?\.apk$/i },
+        version(asset, file, platform) {
+            return /\/releases\/android-v(\d+\.\d+\.\d+)\/downloads\//i.exec(asset.direct_asset_url || "")?.[1] || "";
+        },
+    },
     rpc: {
         id: 89062021, slug: "vyperia-rpc",
         files: { android: /^Vyperia-RPC-v\d+\.\d+\.\d+\.apk$/ },
