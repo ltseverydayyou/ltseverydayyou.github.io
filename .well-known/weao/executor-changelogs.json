@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-03T07:08:37.250Z",
+  "fetchedAt": "2026-12-04T00:09:01.155Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -32072,8 +32072,8 @@
         "title": "Madium",
         "trackerId": "WEAO4a1j38nv",
         "_id": "69f25c438d1db84cb50c8cfe",
-        "version": "3.0.5",
-        "updatedDate": "12/02/2026 at 8:35 PM UTC",
+        "version": "3.0.6",
+        "updatedDate": "12/03/2026 at 8:19 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1j38nv",
           "name": "madium",
@@ -32912,9 +32912,17 @@
               "date": "2026-12-02T20:35:10.388Z",
               "supportedRobloxVersion": "version-a6be0dc9d0dd480e",
               "updated": true
+            },
+            {
+              "version": "3.0.6",
+              "changelog": "- Removed Anti-AFK FUCK ANTI AFK PMO PMO PMO GTA 6 JASON DUVAL R34 YAMS\n- Fixed a renderer memory leak when initialization fails.",
+              "timestamp": 1796329159638,
+              "date": "2026-12-03T20:19:19.638Z",
+              "supportedRobloxVersion": "version-a6be0dc9d0dd480e",
+              "updated": true
             }
           ],
-          "count": 104
+          "count": 105
         }
       },
       "WEAO4ef9k768": {
