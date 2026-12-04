@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-04T01:09:08.318Z",
+  "fetchedAt": "2026-12-04T23:08:05.845Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -31625,8 +31625,8 @@
         "title": "MacSploit",
         "trackerId": "WEAO10179289",
         "_id": "692794d789eb1e034ad699c3",
-        "version": "748.1",
-        "updatedDate": "11/28/2026 at 12:17 PM UTC",
+        "version": "749.1",
+        "updatedDate": "12/04/2026 at 11:15 AM UTC",
         "changelogs": {
           "trackerId": "WEAO10179289",
           "name": "macsploit",
@@ -32063,9 +32063,17 @@
               "date": "2026-11-28T12:17:14.640Z",
               "supportedRobloxVersion": "version-445548190fe44ee2",
               "updated": true
+            },
+            {
+              "version": "749.1",
+              "changelog": "- updated macsploit to latest roblox version",
+              "timestamp": 1796382955362,
+              "date": "2026-12-04T11:15:55.362Z",
+              "supportedRobloxVersion": "version-b1d67a8b6a484cff",
+              "updated": true
             }
           ],
-          "count": 54
+          "count": 55
         }
       },
       "WEAO4a1j38nv": {
