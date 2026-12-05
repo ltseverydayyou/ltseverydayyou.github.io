@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-04T18:07:59.198Z",
+  "fetchedAt": "2026-12-05T12:07:37.430Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -323,7 +323,7 @@
       "keysystem": true,
       "hidden": false,
       "slug": {
-        "fullDescription": "No description available. Check back soon!",
+        "fullDescription": "Real is a freemium Windows script executor with weekly keys costing only $2.99, featuring:\n\n* 100% sUNC\n* Clean and modern user interface\n* Multi-Instance support\n* Cloud script support\n* Alt Generator built in\n* Integrated Account Manager\n* Customizable themes and presets\n* Fast updates under normal Roblox update conditions",
         "logo": "https://cdn.weao.gg/slug/real/logo.png",
         "owner": "Bytecode, marko, 0x108",
         "screenshots": [
