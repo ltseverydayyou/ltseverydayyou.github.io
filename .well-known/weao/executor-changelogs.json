@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-05T00:08:52.940Z",
+  "fetchedAt": "2026-12-05T19:07:34.722Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -3218,8 +3218,8 @@
         "title": "Velocity",
         "trackerId": "WEAO4a1e0747",
         "_id": "680eaddf8b44717c060fcf8d",
-        "version": "1.7.0",
-        "updatedDate": "12/04/2026 at 5:17 PM UTC",
+        "version": "1.7.1",
+        "updatedDate": "12/05/2026 at 3:59 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1e0747",
           "name": "velocity",
@@ -29192,9 +29192,17 @@
               "date": "2026-12-04T17:17:43.067Z",
               "supportedRobloxVersion": "version-a6be0dc9d0dd480e",
               "updated": true
+            },
+            {
+              "version": "1.7.1",
+              "changelog": "Updated luau source to luau 0.749\nRe-resynced all fast flags to match Roblox\n---------\nVelocity is now version 1.7.1\nClose the UI and reopen to apply the update.",
+              "timestamp": 1796486383318,
+              "date": "2026-12-05T15:59:43.318Z",
+              "supportedRobloxVersion": "version-a6be0dc9d0dd480e",
+              "updated": true
             }
           ],
-          "count": 3246
+          "count": 3247
         }
       },
       "WEAO74bee327": {
