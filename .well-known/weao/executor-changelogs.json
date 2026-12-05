@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-05T19:07:34.722Z",
+  "fetchedAt": "2026-12-05T22:07:33.381Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -32096,8 +32096,8 @@
         "title": "Madium",
         "trackerId": "WEAO4a1j38nv",
         "_id": "69f25c438d1db84cb50c8cfe",
-        "version": "3.0.6",
-        "updatedDate": "12/03/2026 at 8:19 PM UTC",
+        "version": "3.0.7",
+        "updatedDate": "12/05/2026 at 9:29 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1j38nv",
           "name": "madium",
@@ -32944,9 +32944,17 @@
               "date": "2026-12-03T20:19:19.638Z",
               "supportedRobloxVersion": "version-a6be0dc9d0dd480e",
               "updated": true
+            },
+            {
+              "version": "3.0.7",
+              "changelog": "- Fixed Madium Getting Detected on Bloxstrike &  Fust Survival on join\n- Updated to Luau 0.749",
+              "timestamp": 1796506161361,
+              "date": "2026-12-05T21:29:21.361Z",
+              "supportedRobloxVersion": "version-a6be0dc9d0dd480e",
+              "updated": true
             }
           ],
-          "count": 105
+          "count": 106
         }
       },
       "WEAO4ef9k768": {
