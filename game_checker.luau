@@ -921,6 +921,7 @@ caller(function()
 				if cfg.pryBase ~= base then
 					cfg.pryRemote = nil
 					cfg.pryProtocol = nil
+					cfg.pryFormat = nil
 					cfg.remote = nil
 					cfg.remoteArgs = nil
 				end
@@ -1032,13 +1033,22 @@ caller(function()
 				local oldFire
 				oldFire = hookfunction(base.FireServer, function(self, ...)
 					local args = table.pack(...)
-					if args.n == 9
-						and self.Parent == net
+					local hex64 = args.n == 9
+						and typeof(args[1]) == "string" and #args[1] == 64
+						and not string.find(args[1], "[^%x]")
+						and typeof(args[2]) == "number"
+						and typeof(args[3]) == "number"
+						and typeof(args[4]) == "string"
+						and typeof(args[5]) == "number"
+					local old9 = args.n == 9
 						and typeof(args[1]) == "number"
 						and typeof(args[2]) == "string" and #args[2] == 48
 						and typeof(args[3]) == "string"
 						and typeof(args[4]) == "number"
 						and typeof(args[5]) == "number"
+					if args.n == 9
+						and self.Parent == net
+						and (hex64 or old9)
 						and typeof(args[6]) == "CFrame"
 						and typeof(args[7]) == "table"
 						and typeof(args[8]) == "table"
@@ -1046,6 +1056,7 @@ caller(function()
 						and not (typeof(checkcaller) == "function" and checkcaller()) then
 						cfg.pryRemote = self
 						cfg.pryProtocol = 9
+						cfg.pryFormat = hex64 and "hex64" or "legacy9"
 						cfg.remote = nil
 						cfg.remoteArgs = nil
 					elseif cfg.pryProtocol ~= 9 and args.n == 8 and args[1] == hash then
