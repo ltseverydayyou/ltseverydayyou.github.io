@@ -1030,9 +1030,171 @@ caller(function()
 					end
 				end
 
+				local function hex(buf)
+					local out = table.create(buffer.len(buf))
+					for i = 0, buffer.len(buf) - 1 do
+						out[i + 1] = string.format("%02x", buffer.readu8(buf, i))
+					end
+					return table.concat(out)
+				end
+
+				local function unhex(str)
+					if type(str) ~= "string" or #str ~= 64 or str:find("[^%x]") then
+						return nil
+					end
+					local buf = buffer.create(32)
+					for i = 0, 31 do
+						buffer.writeu8(buf, i, tonumber(str:sub(2 * i + 1, 2 * i + 2), 16))
+					end
+					return buf
+				end
+
+				local function counterCell(value)
+					if typeof(getgc) ~= "function" or typeof(debug) ~= "table" then
+						return nil
+					end
+					local found
+					for _, fn in ipairs(getgc(false)) do
+						if type(fn) == "function" then
+							local info = debug.getinfo(fn)
+							if tostring(info.source):find("SwordsController \f.PRY", 1, true) then
+								local ok, up = pcall(debug.getupvalues, fn)
+								if ok and type(up) == "table" and #up == 37
+									and type(up[32]) == "table" and #up[32] == 14 then
+									local cell = rawget(up[32], 1)
+									if type(cell) == "table" and rawget(cell, 4) == value
+										and rawget(cell, 5) == 4 then
+										if found and found ~= cell then
+											return nil
+										end
+										found = cell
+									end
+								end
+							end
+						end
+					end
+					return found
+				end
+
+				local function installDigest()
+					if cfg.pryDigestHook then
+						return true
+					end
+					if typeof(getgc) ~= "function" or typeof(debug) ~= "table"
+						or typeof(debug.getinfo) ~= "function"
+						or typeof(debug.getupvalues) ~= "function" then
+						return false
+					end
+					for _, fn in ipairs(getgc(false)) do
+						if type(fn) == "function" then
+							local info = debug.getinfo(fn)
+							if tostring(info.source):find("SwordsController \f.PRY", 1, true) then
+								local ok, up = pcall(debug.getupvalues, fn)
+								if ok and type(up) == "table" and #up == 4
+									and type(up[3]) == "table" and #up[3] == 8
+									and type(up[4]) == "table" and #up[4] == 8 then
+									local oldDigest
+									local hooked, original = pcall(hookfunction, fn, function(prefix, payload)
+										local result = oldDigest(prefix, payload)
+										if not cfg.prySigning then
+											local valid, pre, hash = pcall(function()
+												return hex(prefix), hex(result)
+											end)
+											if valid then
+												cfg.pryDigestLast = {prefix = pre, payload = payload, hash = hash}
+											end
+										end
+										return result
+									end)
+									if hooked and type(original) == "function" then
+										oldDigest = original
+										cfg.pryDigest = fn
+										cfg.pryDigestHook = true
+										return true
+									end
+								end
+							end
+						end
+					end
+					return false
+				end
+
+				local function pryArgs(rem)
+					local snap = cfg.pryNative
+					if cfg.pryPending and os.clock() - cfg.pryPending.at > 1 then
+						cfg.pryPending = nil
+					end
+					if not snap or rem ~= snap.remote or rem.Parent ~= net
+						or not cfg.pryDigest or cfg.pryPending then
+						return nil
+					end
+					local age = os.clock() - snap.at
+					if age < 0.65 or age > 2
+						or os.clock() - (cfg.pryLastDirectAt or 0) < 0.75 then
+						return nil
+					end
+					local args, signed = snap.args, snap.digest
+					local cell = cfg.pryCell
+					if not cell or rawget(cell, 4) ~= args[2] then
+						cell = counterCell(args[2])
+						cfg.pryCell = cell
+					end
+					local prefix = unhex(signed.prefix)
+					if not cell or not prefix then
+						return nil
+					end
+					cfg.prySigning = true
+					local ok, data = pcall(function()
+						if hex(cfg.pryDigest(prefix, signed.payload)) ~= args[1] then
+							return nil
+						end
+						local count = args[2] + 1
+						local stamp = math.floor(workspaceService:GetServerTimeNow() * 100)
+						local payload = "\5" .. tostring(count) .. "\0" .. tostring(stamp) .. "\0OK\0" .. args[4]
+						local token = hex(cfg.pryDigest(prefix, payload))
+						if token == args[1] or rawget(cell, 4) ~= args[2] then
+							return nil
+						end
+						return {token = token, count = count, stamp = stamp}
+					end)
+					cfg.prySigning = false
+					if not ok or not data then
+						return nil
+					end
+					cfg.pryPending = {
+						remote = rem,
+						token = data.token,
+						count = data.count,
+						cell = cell,
+						native = args[2],
+						at = os.clock()
+					}
+					return table.pack(data.token, data.count, data.stamp, args[4],
+						args[5], args[6], args[7], args[8], args[9])
+				end
+
+				installDigest()
+
 				local oldFire
 				oldFire = hookfunction(base.FireServer, function(self, ...)
 					local args = table.pack(...)
+					local pending = cfg.pryPending
+					if pending and self == pending.remote and args.n == 9
+						and args[1] == pending.token and args[2] == pending.count then
+						cfg.pryPending = nil
+						local ok, err = pcall(oldFire, self, ...)
+						if not ok then
+							error(err)
+						end
+						if rawget(pending.cell, 4) == pending.native then
+							rawset(pending.cell, 4, pending.count)
+							cfg.pryLastDirectAt = os.clock()
+							cfg.pryLastDirectSynced = true
+						else
+							cfg.pryLastDirectSynced = false
+						end
+						return
+					end
 					local hex64 = args.n == 9
 						and typeof(args[1]) == "string" and #args[1] == 64
 						and not string.find(args[1], "[^%x]")
@@ -1057,8 +1219,24 @@ caller(function()
 						cfg.pryRemote = self
 						cfg.pryProtocol = 9
 						cfg.pryFormat = hex64 and "hex64" or "legacy9"
-						cfg.remote = nil
-						cfg.remoteArgs = nil
+						if hex64 then
+							installDigest()
+							local signed = cfg.pryDigestLast
+							if signed and signed.hash == args[1] then
+								cfg.pryNative = {remote = self, args = args, digest = signed, at = os.clock()}
+								cfg.pryCell = nil
+								cfg.remote = self
+								cfg.remoteArgs = pryArgs
+							else
+								cfg.pryNative = nil
+								cfg.remote = nil
+								cfg.remoteArgs = nil
+							end
+						else
+							cfg.pryNative = nil
+							cfg.remote = nil
+							cfg.remoteArgs = nil
+						end
 					elseif cfg.pryProtocol ~= 9 and args.n == 8 and args[1] == hash then
 						local callerOwned = typeof(checkcaller) == "function" and checkcaller()
 						local changed = self ~= remote or args[2] ~= session
