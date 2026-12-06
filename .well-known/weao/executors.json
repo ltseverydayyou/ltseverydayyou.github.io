@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-06T19:07:22.821Z",
+  "fetchedAt": "2026-12-06T21:07:43.752Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -236,8 +236,8 @@
     {
       "_id": "69cace8670a25244103ea819",
       "title": "Lynx",
-      "version": "0.749",
-      "updatedDate": "12/01/2026 at 7:30 PM UTC",
+      "version": "1.749",
+      "updatedDate": "12/06/2026 at 8:50 PM UTC",
       "uncStatus": true,
       "free": false,
       "detected": true,
