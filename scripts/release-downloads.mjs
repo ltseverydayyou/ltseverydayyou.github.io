@@ -1,11 +1,11 @@
 const GITLAB = "https://gitlab.com";
 const OWNER = "ltseverydayyou";
 const GITHUB = "https://github.com/pass-with-high-score/blockads-android";
-const VERSION = /^v(\d+\.\d+\.\d+)$/i;
+const VERSION = /^v(\d+\.\d+\.\d+)(?:-(?:windows|android|portable|win|win64|win-x64|arm64))?$/i;
 const OPTIMIZER_PACKAGE = /^https:\/\/gitlab\.com\/api\/v4\/projects\/88913030\/packages\/generic\/(vyperia-optimizer(?:-android|-windows)?)\/(\d+\.\d+\.\d+)(?:-r\d+(?:-[a-z0-9]+)?)?\/(Vyperia-Optimizer\.(?:exe|apk))$/i;
 const formats = { android: "APK", portable: "ZIP", windows: "EXE" };
 
-const projects = {
+export const projects = {
     mcp: {
         id: 87649006, slug: "roblox-mcp-bridge",
         files: {
@@ -38,8 +38,8 @@ const projects = {
         id: 89860076, slug: "sourcegit",
         tags: /^android-v(\d+\.\d+\.\d+)$/i,
         files: { android: /^SourceGit-[\w.-]+-arm64(?:-v8a)?\.apk$/i },
-        version(asset, file, platform) {
-            return /\/releases\/android-v(\d+\.\d+\.\d+)\/downloads\//i.exec(asset.direct_asset_url || "")?.[1] || "";
+        version(asset, file, platform, tagVersion) {
+            return tagVersion;
         },
     },
     rpc: {
@@ -87,12 +87,25 @@ function compare(left, right) {
     return 0;
 }
 
-function fileName(link, page) {
-    const prefix = page + "/downloads/";
-    const url = link.direct_asset_url;
-    if (typeof url !== "string" || !url.startsWith(prefix)) return "";
-    const name = url.slice(prefix.length);
-    return /^[\w.-]+$/.test(name) ? name : "";
+function assetFile(value, config, page) {
+    try {
+        const url = new URL(value);
+        if (url.origin !== GITLAB || url.username || url.password) return "";
+        const path = decodeURIComponent(url.pathname);
+        const prefix = new URL(page).pathname + "/downloads/";
+        const ownerPath = OWNER + "/" + config.slug;
+        const pkg = /^\/api\/v4\/projects\/(.+?)\/packages\/generic\/[^/]+\/[^/]+\/([^/]+)$/.exec(path);
+        const upload = /^\/-\/project\/(\d+)\/uploads\/[^/]+\/([^/]+)$/.exec(path);
+        const projectUpload = "/" + ownerPath + "/uploads/";
+        let name = "";
+        if (path.toLowerCase().startsWith(prefix.toLowerCase())) name = path.slice(prefix.length);
+        else if (pkg && (pkg[1] === String(config.id) || pkg[1].toLowerCase() === ownerPath.toLowerCase())) name = pkg[2];
+        else if (upload && upload[1] === String(config.id)) name = upload[2];
+        else if (path.toLowerCase().startsWith(projectUpload.toLowerCase())) name = path.slice(projectUpload.length).split("/").at(-1);
+        return /^[\w.-]+$/.test(name) ? name : "";
+    } catch {
+        return "";
+    }
 }
 
 export function selectReleaseAssets(releases, kind) {
@@ -106,13 +119,17 @@ export function selectReleaseAssets(releases, kind) {
         if (!tagVersion || !Array.isArray(release.assets?.links)) continue;
         const page = `${GITLAB}/${OWNER}/${config.slug}/-/releases/${tag}`;
         for (const asset of release.assets.links) {
-            const name = fileName(asset, page);
+            const directName = assetFile(asset.direct_asset_url, config, page);
+            const sourceName = assetFile(asset.url, config, page);
             for (const [platform, pattern] of Object.entries(config.files)) {
-                if (!pattern.test(name)) continue;
-                const version = config.version?.(asset, name, platform)
+                const name = pattern.test(sourceName) ? sourceName : pattern.test(directName) ? directName : "";
+                if (!name) continue;
+                const url = directName === name ? asset.direct_asset_url : sourceName === name ? asset.url : "";
+                if (!url) continue;
+                const version = config.version?.(asset, name, platform, tagVersion)
                     ?? (/v(\d+\.\d+\.\d+)/i.exec(name)?.[1] || tagVersion);
                 if (!version || found[platform] && compare(version, found[platform].version) <= 0) continue;
-                found[platform] = { name, url: asset.direct_asset_url, version, tag, page };
+                found[platform] = { name, url, version, tag, page };
             }
         }
     }
@@ -138,10 +155,23 @@ export function blockAdsAndroid(releases) {
     }).sort((a, b) => compare(b.version, a.version));
 }
 
-async function fetchReleases(url, accept = "application/json") {
-    const response = await fetch(url, { headers: { Accept: accept }, signal: AbortSignal.timeout(10000) });
-    if (!response.ok) throw new Error(`Release lookup returned HTTP ${response.status}.`);
-    return response.json();
+export async function fetchReleases(url, accept = "application/json") {
+    let error;
+    for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+            const response = await fetch(url, { cache: "no-store", headers: { Accept: accept }, signal: AbortSignal.timeout(15000) });
+            if (!response.ok) {
+                if (response.status < 500 && response.status !== 429) throw Object.assign(new Error(`Release lookup returned HTTP ${response.status}.`), { permanent: true });
+                throw new Error(`Release lookup returned HTTP ${response.status}.`);
+            }
+            return await response.json();
+        } catch (err) {
+            if (err.permanent) throw err;
+            error = err;
+            if (!attempt) await new Promise(resolve => setTimeout(resolve, 750));
+        }
+    }
+    throw error;
 }
 
 async function syncDownloads(kind) {
@@ -156,7 +186,7 @@ async function syncDownloads(kind) {
         const label = link.querySelector(`[data-${kind}-asset-version]`);
         if (label) label.textContent = `${formats[platform]} · v${asset.version}`;
     });
-    const release = selected.windows || selected.android;
+    const release = selected.windows || selected.android || selected.portable;
     if (!release) return;
     document.querySelectorAll(`[data-${kind}-release-version]`).forEach(label => { label.textContent = release.tag; });
     document.querySelectorAll(`[data-${kind}-release-link]`).forEach(link => { link.href = release.page; });
