@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\PC-Admin\\Documents\\GitHub\\ltseverydayyou.github.io\\windows\\ltseverydayyou.Hub.csproj": {}
+    "C:\\Users\\PC-Admin\\Documents\\GitLab\\ltseverydayyou.gitlab.io\\windows\\ltseverydayyou.Hub.csproj": {}
   },
   "projects": {
-    "C:\\Users\\PC-Admin\\Documents\\GitHub\\ltseverydayyou.github.io\\windows\\ltseverydayyou.Hub.csproj": {
-      "version": "1.1.1",
+    "C:\\Users\\PC-Admin\\Documents\\GitLab\\ltseverydayyou.gitlab.io\\windows\\ltseverydayyou.Hub.csproj": {
+      "version": "1.1.2",
       "restore": {
-        "projectUniqueName": "C:\\Users\\PC-Admin\\Documents\\GitHub\\ltseverydayyou.github.io\\windows\\ltseverydayyou.Hub.csproj",
+        "projectUniqueName": "C:\\Users\\PC-Admin\\Documents\\GitLab\\ltseverydayyou.gitlab.io\\windows\\ltseverydayyou.Hub.csproj",
         "projectName": "ltseverydayyou Hub",
-        "projectPath": "C:\\Users\\PC-Admin\\Documents\\GitHub\\ltseverydayyou.github.io\\windows\\ltseverydayyou.Hub.csproj",
+        "projectPath": "C:\\Users\\PC-Admin\\Documents\\GitLab\\ltseverydayyou.gitlab.io\\windows\\ltseverydayyou.Hub.csproj",
         "packagesPath": "C:\\Users\\PC-Admin\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\PC-Admin\\Documents\\GitHub\\ltseverydayyou.github.io\\windows\\obj\\",
+        "outputPath": "C:\\Users\\PC-Admin\\Documents\\GitLab\\ltseverydayyou.gitlab.io\\windows\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -27,7 +27,8 @@
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
-          "net8.0-windows7.0": {
+          "net8.0-windows": {
+            "framework": "net8.0-windows7.0",
             "targetAlias": "net8.0-windows",
             "projectReferences": {}
           }
@@ -42,10 +43,11 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "10.0.200"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
-        "net8.0-windows7.0": {
+        "net8.0-windows": {
+          "framework": "net8.0-windows7.0",
           "targetAlias": "net8.0-windows",
           "dependencies": {
             "Microsoft.Web.WebView2": {
@@ -64,24 +66,6 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
-          "downloadDependencies": [
-            {
-              "name": "Microsoft.AspNetCore.App.Ref",
-              "version": "[8.0.27, 8.0.27]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Host.win-x64",
-              "version": "[8.0.27, 8.0.27]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Ref",
-              "version": "[8.0.27, 8.0.27]"
-            },
-            {
-              "name": "Microsoft.WindowsDesktop.App.Ref",
-              "version": "[8.0.27, 8.0.27]"
-            }
-          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
@@ -90,7 +74,7 @@
               "privateAssets": "none"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.204/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
