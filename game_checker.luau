@@ -917,7 +917,13 @@ caller(function()
 			end
 
 			local cfg = gv.visualizer
-			if base and typeof(hookfunction) == "function" and not cfg.pryHook then
+			if base and typeof(hookfunction) == "function" and (not cfg.pryHook or cfg.pryBase ~= base) then
+				if cfg.pryBase ~= base then
+					cfg.pryRemote = nil
+					cfg.pryProtocol = nil
+					cfg.remote = nil
+					cfg.remoteArgs = nil
+				end
 				local remote
 				local session
 				local key
@@ -1064,6 +1070,7 @@ caller(function()
 					return oldFire(self, ...)
 				end)
 				cfg.pryHook = true
+				cfg.pryBase = base
 			end
 
 			runRemote("https://ltseverydayyou.gitlab.io/uuuuuuu/AutoParry.lua")
