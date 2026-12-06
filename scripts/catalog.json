@@ -274,6 +274,18 @@
       "status": "supported"
     },
     {
+      "id": "arhythmgame",
+      "name": "A Rhythm Autoplayer",
+      "scriptUrl": "https://ltseverydayyou.gitlab.io/uuuuuuu/ARhythmGameAutoplayer.luau",
+      "placeIds": [
+        "99478661441431"
+      ],
+      "universeIds": [
+        "10768160184"
+      ],
+      "status": "supported"
+    },
+    {
       "id": "fnp-autoplayer",
       "name": "FNP Autoplayer",
       "scriptUrl": "https://ltseverydayyou.gitlab.io/uuuuuuu/FNP%20Autoplayer.luau",
