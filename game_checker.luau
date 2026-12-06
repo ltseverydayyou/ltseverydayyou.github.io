@@ -1129,18 +1129,19 @@ caller(function()
 						return nil
 					end
 					local age = os.clock() - snap.at
-					if age < 0.65 or age > 2
-						or os.clock() - (cfg.pryLastDirectAt or 0) < 0.75 then
+					if age < 0.65 or age > 5
+						or os.clock() - (cfg.pryLastDirectAt or 0) < 0.9 then
 						return nil
 					end
 					local args, signed = snap.args, snap.digest
 					local cell = cfg.pryCell
-					if not cell or rawget(cell, 4) ~= args[2] then
+					if not cell then
 						cell = counterCell(args[2])
 						cfg.pryCell = cell
 					end
 					local prefix = unhex(signed.prefix)
-					if not cell or not prefix then
+					local current = cell and rawget(cell, 4)
+					if type(current) ~= "number" or current < args[2] or not prefix then
 						return nil
 					end
 					cfg.prySigning = true
@@ -1148,11 +1149,11 @@ caller(function()
 						if hex(cfg.pryDigest(prefix, signed.payload)) ~= args[1] then
 							return nil
 						end
-						local count = args[2] + 1
+						local count = current + 1
 						local stamp = math.floor(workspaceService:GetServerTimeNow() * 100)
 						local payload = "\5" .. tostring(count) .. "\0" .. tostring(stamp) .. "\0OK\0" .. args[4]
 						local token = hex(cfg.pryDigest(prefix, payload))
-						if token == args[1] or rawget(cell, 4) ~= args[2] then
+						if token == args[1] or rawget(cell, 4) ~= current then
 							return nil
 						end
 						return {token = token, count = count, stamp = stamp}
@@ -1166,7 +1167,7 @@ caller(function()
 						token = data.token,
 						count = data.count,
 						cell = cell,
-						native = args[2],
+						native = current,
 						at = os.clock()
 					}
 					return table.pack(data.token, data.count, data.stamp, args[4],
@@ -1190,6 +1191,9 @@ caller(function()
 							rawset(pending.cell, 4, pending.count)
 							cfg.pryLastDirectAt = os.clock()
 							cfg.pryLastDirectSynced = true
+							if cfg.pryNative and cfg.pryNative.remote == self then
+								cfg.pryNative.at = cfg.pryLastDirectAt
+							end
 						else
 							cfg.pryLastDirectSynced = false
 						end
@@ -1225,8 +1229,8 @@ caller(function()
 							if signed and signed.hash == args[1] then
 								cfg.pryNative = {remote = self, args = args, digest = signed, at = os.clock()}
 								cfg.pryCell = nil
-								cfg.remote = self
-								cfg.remoteArgs = pryArgs
+								cfg.remote = nil
+								cfg.remoteArgs = nil
 							else
 								cfg.pryNative = nil
 								cfg.remote = nil
