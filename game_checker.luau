@@ -916,7 +916,8 @@ caller(function()
 				end
 			end
 
-			if base and typeof(hookfunction) == "function" then
+			local cfg = gv.visualizer
+			if base and typeof(hookfunction) == "function" and not cfg.pryHook then
 				local remote
 				local session
 				local key
@@ -1025,7 +1026,23 @@ caller(function()
 				local oldFire
 				oldFire = hookfunction(base.FireServer, function(self, ...)
 					local args = table.pack(...)
-					if args.n == 8 and args[1] == hash then
+					if args.n == 9
+						and self.Parent == net
+						and typeof(args[1]) == "number"
+						and typeof(args[2]) == "string" and #args[2] == 48
+						and typeof(args[3]) == "string"
+						and typeof(args[4]) == "number"
+						and typeof(args[5]) == "number"
+						and typeof(args[6]) == "CFrame"
+						and typeof(args[7]) == "table"
+						and typeof(args[8]) == "table"
+						and typeof(args[9]) == "boolean"
+						and not (typeof(checkcaller) == "function" and checkcaller()) then
+						cfg.pryRemote = self
+						cfg.pryProtocol = 9
+						cfg.remote = nil
+						cfg.remoteArgs = nil
+					elseif cfg.pryProtocol ~= 9 and args.n == 8 and args[1] == hash then
 						local callerOwned = typeof(checkcaller) == "function" and checkcaller()
 						local changed = self ~= remote or args[2] ~= session
 						if not callerOwned or changed then
@@ -1046,6 +1063,7 @@ caller(function()
 					end
 					return oldFire(self, ...)
 				end)
+				cfg.pryHook = true
 			end
 
 			runRemote("https://ltseverydayyou.gitlab.io/uuuuuuu/AutoParry.lua")
