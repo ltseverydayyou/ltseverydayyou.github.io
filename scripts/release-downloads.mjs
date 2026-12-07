@@ -46,6 +46,14 @@ export const projects = {
         id: 89062021, slug: "vyperia-rpc",
         files: { android: /^Vyperia-RPC-v\d+\.\d+\.\d+\.apk$/ },
     },
+    lag: {
+        id: 87649096, slug: "Lag-Switcher",
+        tags: /^(?:android-v|windows-v|v)(\d+\.\d+\.\d+)$/i,
+        files: {
+            android: /^VyperiaLagSwitch-Android(?:-v\d+\.\d+\.\d+)?\.apk$/i,
+            windows: /^VyperiaLagSwitch(?:-Windows)?(?:-v\d+\.\d+\.\d+)?\.exe$/i,
+        },
+    },
     optimizer: {
         id: 88913030, slug: "vyperia-optimizer",
         files: { windows: /^Vyperia-Optimizer\.exe$/, android: /^Vyperia-Optimizer\.apk$/ },
