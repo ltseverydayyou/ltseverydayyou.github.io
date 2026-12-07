@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-05T22:07:33.381Z",
+  "fetchedAt": "2026-12-07T02:08:36.373Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -32977,14 +32977,6 @@
               "updated": false
             },
             {
-              "version": "0.4.0-38be179b",
-              "changelog": "- Fixed ignore fov if locked for client",
-              "timestamp": 1787818932408,
-              "date": "2026-08-27T08:22:12.408Z",
-              "supportedRobloxVersion": "version-17d504d2c9544583",
-              "updated": true
-            },
-            {
               "version": "0.4.1-1ec19187",
               "changelog": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n AXIS UPDATE\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nSILENT AIM\n • Raycast silent aim now survives Roblox updates,  fully on auto-update\n • Stability pass across the silent aim path\n • Mouse lock no longer jitters on low smoothness\n\nVOICE ASSISTANT\n • Configs actually apply now\n • Character rendering fixed (again)\n • Lag spikes from the assistant are gone\n\nLUA — FIRESERVER (Also auto-updated)\n Fire a remote:\n\n    local rs     = game.get_replicated_storage()\n    local remote = rs:FindFirstChild(\"MainEvent\")\n    local ws     = game.get_workspace()\n    local part   = ws:FindFirstChild(\"SomePart\")\n\n    remote:FireServer(\n        \"ShootGun\",\n        part,\n        part:GetPosition(),\n        Vector3.new(0, 0, -1),\n        true,\n        1.5,\n        nil\n    )\n\n Probe every remote:\n\n    print(\"resolved remotes:\", fireserver.probe())\n\n Resolve a specific one:\n\n    local remote = game.get_replicated_storage():FindFirstChild(\"MainEvent\")\n    print(\"resolve ok:\", fireserver.resolve(remote))\n\nEXPLORER\n • Decompiler on any script you pick\n • Example: https://www.youtube.com/watch?v=Hg1B3L3Eg3A\n\nSTABILITY\n • Music player crashes\n • Hitsound crashes\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n Thanks for your patience.\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
               "timestamp": 1787874156680,
@@ -33265,7 +33257,7 @@
               "updated": true
             }
           ],
-          "count": 37
+          "count": 36
         }
       },
       "WEAO28fj47ht": {
