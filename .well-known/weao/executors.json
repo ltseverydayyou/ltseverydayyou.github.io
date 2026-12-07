@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-06T21:07:43.752Z",
+  "fetchedAt": "2026-12-07T15:12:01.477Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -269,7 +269,7 @@
       "trackerId": "WEAOmhg67xtg",
       "hidden": false,
       "slug": {
-        "fullDescription": "Lynx is a budget-friendly premium Windows script executor priced at $14.99 lifetime, featuring:\n\n* Working Multi-Instance\n* Custom Decompiler\n* Full RakNet library\n* 100% sUNC\n* Fast updates under normal Roblox update conditions\n\n! Things to keep in mind:\n\n! Lynx has quickly gained attention in the exploiting community, with some users claiming it performs better than Potassium while being about $8 cheaper, making it an obvious great choice for newer exploiters on a budget and experienced script developers, thanks to its good environment.\n\n! Lynx is a rebrand of Cosmic, continuing its development under a new executor name.",
+        "fullDescription": "Lynx is a budget-friendly premium Windows script executor priced at $14.99 lifetime, featuring:\n\n* Working Multi-Instance\n* Custom Decompiler\n* Full RakNet library support\n* 100% sUNC\n* Fast updates under normal Roblox update conditions\n\n! Things to keep in mind:\n\n! Lynx has quickly gained attention in the exploiting community, with some users claiming it performs better than Potassium while being about $8 cheaper, making it an obvious great choice for newer exploiters on a budget and experienced script developers, thanks to its good environment.\n\n! Lynx is a rebrand of Cosmic, continuing its development under a new executor name.",
         "logo": "https://cdn.weao.gg/slug/lynx/logo.png",
         "owner": "savage",
         "screenshots": [
@@ -1045,8 +1045,8 @@
     {
       "_id": "69f25c438d1db84cb50c8cfe",
       "title": "Madium",
-      "version": "3.0.7",
-      "updatedDate": "12/05/2026 at 9:29 PM UTC",
+      "version": "3.0.8",
+      "updatedDate": "12/07/2026 at 2:44 PM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
@@ -1220,7 +1220,7 @@
       "updateStatus": true,
       "websitelink": "https://getlucid.gg/",
       "discordlink": "https://discord.gg/Jup2CS3nE8",
-      "purchaselink": "https://rcheatz.com/product?id=lucid&ref=weao",
+      "purchaselink": "https://bloxproducts.com/?affiliate_key=weao#Lucid",
       "platform": "Windows",
       "extype": "wexecutor",
       "roleId": "1565152522140778506",
@@ -1244,7 +1244,7 @@
       "hasIssues": false,
       "raknet": true,
       "slug": {
-        "fullDescription": "Lucid is a premium paid Windows script executor costing $5.99 weekly, featuring:\n\n* 100% sUNC\n* Built-in Decompiler and Multi-Instance\n* Has RakNet library support\n* Integrated Account Manager\n* Great executor interface with customisable themes\n* Built-in Drawing Library\n* Fast updates under normal Roblox update conditions\n\n! Things to keep in mind:\n\n! Lucid is owned and developed by Ethan and Zayn, both were previously owners and developers of Fusion, an executor that was eventually sold to [Wave](https://weao.xyz/Wave/Windows).",
+        "fullDescription": "Lucid is a premium paid Windows script executor costing $5.99 weekly, featuring:\n\n* 100% sUNC\n* Built-in Decompiler and Multi-Instance\n* Full RakNet library support\n* Integrated Account Manager\n* Great executor interface with customisable themes\n* Built-in Drawing Library\n* Fast updates under normal Roblox update conditions\n\n! Things to keep in mind:\n\n! Lucid is owned and developed by Ethan and Zayn, both were previously owners and developers of Fusion, an executor that was eventually sold to [Wave](https://weao.xyz/Wave/Windows).",
         "logo": "https://cdn.weao.gg/slug/lucid/logo.png",
         "owner": "Ethan, Zayn",
         "screenshots": [
