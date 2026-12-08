@@ -1,23 +1,23 @@
 {
-  "fetchedAt": "2026-12-08T00:09:40.925Z",
+  "fetchedAt": "2026-12-08T17:08:08.552Z",
   "data": {
     "current": {
-      "Windows": "version-a6be0dc9d0dd480e",
-      "WindowsDate": "12/1/2026, 5:01:24 PM UTC",
+      "Windows": "version-70bb79661b974de9",
+      "WindowsDate": "12/8/2026, 5:00:13 PM UTC",
       "WindowsResponse": {
-        "version": "0.749.0.7491426",
-        "clientVersionUpload": "version-a6be0dc9d0dd480e",
+        "version": "0.750.0.7502041",
+        "clientVersionUpload": "version-70bb79661b974de9",
         "bootstrapperVersion": "",
-        "timestamp": 1796144484,
+        "timestamp": 1796749213,
         "type": "new"
       },
-      "Mac": "version-b1d67a8b6a484cff",
-      "MacDate": "12/1/2026, 5:01:09 PM UTC",
+      "Mac": "version-9dfb6a41b3924b16",
+      "MacDate": "12/8/2026, 5:00:25 PM UTC",
       "MacResponse": {
-        "version": "0.749.0.7491426",
-        "clientVersionUpload": "version-b1d67a8b6a484cff",
+        "version": "0.750.0.7502041",
+        "clientVersionUpload": "version-9dfb6a41b3924b16",
         "bootstrapperVersion": "",
-        "timestamp": 1796144469,
+        "timestamp": 1796749225,
         "type": "new"
       },
       "Android": "2.744.1081",
@@ -52,22 +52,22 @@
       }
     },
     "past": {
-      "Windows": "version-2c6fd5e09aaf4cfa",
-      "WindowsDate": "11/17/2026, 5:00:15 PM UTC",
+      "Windows": "version-a6be0dc9d0dd480e",
+      "WindowsDate": "12/1/2026, 5:01:24 PM UTC",
       "WindowsResponse": {
-        "version": "0.748.0.7481526",
-        "clientVersionUpload": "version-2c6fd5e09aaf4cfa",
+        "version": "0.749.0.7491426",
+        "clientVersionUpload": "version-a6be0dc9d0dd480e",
         "bootstrapperVersion": "",
-        "timestamp": 1794934815,
+        "timestamp": 1796144484,
         "type": "new"
       },
-      "Mac": "version-445548190fe44ee2",
-      "MacDate": "11/17/2026, 5:00:43 PM UTC",
+      "Mac": "version-b1d67a8b6a484cff",
+      "MacDate": "12/1/2026, 5:01:09 PM UTC",
       "MacResponse": {
-        "version": "0.748.0.7481526",
-        "clientVersionUpload": "version-445548190fe44ee2",
+        "version": "0.749.0.7491426",
+        "clientVersionUpload": "version-b1d67a8b6a484cff",
         "bootstrapperVersion": "",
-        "timestamp": 1794934843,
+        "timestamp": 1796144469,
         "type": "new"
       }
     }
