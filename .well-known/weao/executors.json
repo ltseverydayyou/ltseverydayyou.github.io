@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-08T20:08:26.159Z",
+  "fetchedAt": "2026-12-08T23:07:54.030Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -1094,8 +1094,8 @@
     {
       "_id": "6a8fee3adb361db6523cd934",
       "title": "Axis",
-      "version": "0.5.8-32853806f3052d8c",
-      "updatedDate": "12/08/2026 at 5:00 PM UTC",
+      "version": "0.5.9-9d6d11adf3052d8c",
+      "updatedDate": "12/08/2026 at 10:43 PM UTC",
       "uncStatus": false,
       "free": false,
       "detected": false,
@@ -1123,13 +1123,13 @@
     {
       "_id": "6a97a0b604f7721eb84803fd",
       "title": "Isaeva",
-      "version": "2.7.6",
-      "updatedDate": "12/08/2026 at 4:01 AM UTC",
+      "version": "2.7.7",
+      "updatedDate": "12/08/2026 at 10:26 PM UTC",
       "uncStatus": true,
       "free": false,
       "detected": true,
-      "rbxversion": "version-a6be0dc9d0dd480e",
-      "updateStatus": false,
+      "rbxversion": "version-70bb79661b974de9",
+      "updateStatus": true,
       "websitelink": "https://isaeva.xyz/",
       "discordlink": "https://discord.gg/6xFWKd4Qcr",
       "beta": false,

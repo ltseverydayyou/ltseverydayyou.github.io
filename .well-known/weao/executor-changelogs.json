@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-08T20:08:26.159Z",
+  "fetchedAt": "2026-12-08T23:07:54.030Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -32896,8 +32896,8 @@
         "title": "Axis",
         "trackerId": "WEAO4ef9k768",
         "_id": "6a8fee3adb361db6523cd934",
-        "version": "0.5.8-32853806f3052d8c",
-        "updatedDate": "12/08/2026 at 5:00 PM UTC",
+        "version": "0.5.9-9d6d11adf3052d8c",
+        "updatedDate": "12/08/2026 at 10:43 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4ef9k768",
           "name": "axis",
@@ -33198,17 +33198,25 @@
               "date": "2026-12-08T17:00:51.510Z",
               "supportedRobloxVersion": "version-70bb79661b974de9",
               "updated": true
+            },
+            {
+              "version": "0.5.9-9d6d11adf3052d8c",
+              "changelog": "Axis Update\n\n- Auth\n* Changes in relation of security\n* More stable, and faster.\n\n- Rivals\n* Fixed skin changer\n* Added Wrap Changer (Premium)\n\n- Startup\n* Used to take up to 20 seconds to load, now under 1 second to load axis and get straight to playing.\n* More things are being cached now, means it will run better and more client dependant.\n* Fixed crashes in relation of auth.\n\n- MCP\n* Fixed crashes related to it and added 20+ more tools.\n\n- Lua\n* Completely rewrote the lua vm, now super stable alongside a very nice ui library directly within SecUI \n* Rewrote the documentation completely alongside a Context provided for you to give to your AIs and for it to automatically understand how to make things happen\n* AI can now write scripts perfectly without breaking them\n* Added a 3 Phase system, Write, Verify, Finish, This AI system now writes your script then runs several tests making sure it has no errors and runs perfectly fine and optimized before giving you the script.\n* Fixed all exception crashes\n* Access the documentation at https://useaxis.cc/docs (For script makers, even if you use AI, DM Blizex for a paid position to make scripts)\n\n- Optimization\n* Several optimization changes\n\n- Overlay\n* Fixed overlay crashes, aka of axis crashing every 10 minutes to certain users.\n\n- Ragebot\n* Fixed ragebot\n\n- Alot more, my hands are tired, next update will be even juicier",
+              "timestamp": 1796769795390,
+              "date": "2026-12-08T22:43:15.390Z",
+              "supportedRobloxVersion": "version-70bb79661b974de9",
+              "updated": true
             }
           ],
-          "count": 37
+          "count": 38
         }
       },
       "WEAO28fj47ht": {
         "title": "Isaeva",
         "trackerId": "WEAO28fj47ht",
         "_id": "6a97a0b604f7721eb84803fd",
-        "version": "2.7.6",
-        "updatedDate": "12/08/2026 at 4:01 AM UTC",
+        "version": "2.7.7",
+        "updatedDate": "12/08/2026 at 10:26 PM UTC",
         "changelogs": {
           "trackerId": "WEAO28fj47ht",
           "name": "isaeva",
@@ -33629,9 +33637,17 @@
               "date": "2026-12-08T04:01:46.891Z",
               "supportedRobloxVersion": "version-a6be0dc9d0dd480e",
               "updated": true
+            },
+            {
+              "version": "2.7.7",
+              "changelog": "\u001b[2;32m[+]\u001b[0m Updated to version-70bb79661b974de9",
+              "timestamp": 1796768805636,
+              "date": "2026-12-08T22:26:45.636Z",
+              "supportedRobloxVersion": "version-70bb79661b974de9",
+              "updated": true
             }
           ],
-          "count": 52
+          "count": 53
         }
       },
       "WEAO957nhh9s": {
