@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-08T19:07:44.655Z",
+  "fetchedAt": "2026-12-08T20:08:26.159Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -31404,8 +31404,8 @@
         "title": "Madium",
         "trackerId": "WEAO4a1j38nv",
         "_id": "69f25c438d1db84cb50c8cfe",
-        "version": "3.0.9",
-        "updatedDate": "12/08/2026 at 5:08 PM UTC",
+        "version": "3.1.0",
+        "updatedDate": "12/08/2026 at 7:42 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1j38nv",
           "name": "madium",
@@ -32266,9 +32266,17 @@
               "date": "2026-12-08T17:08:38.118Z",
               "supportedRobloxVersion": "version-70bb79661b974de9",
               "updated": true
+            },
+            {
+              "version": "3.1.0",
+              "changelog": "- Fixed Parenting.\n- Fixed BSS Atlas UI rendering. ( Should fix other scripts aswell crashing)",
+              "timestamp": 1796758958361,
+              "date": "2026-12-08T19:42:38.361Z",
+              "supportedRobloxVersion": "version-70bb79661b974de9",
+              "updated": true
             }
           ],
-          "count": 107
+          "count": 108
         }
       },
       "WEAO76ngr5y7": {

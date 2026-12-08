@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-08T19:07:44.655Z",
+  "fetchedAt": "2026-12-08T20:08:26.159Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -964,8 +964,8 @@
     {
       "_id": "69f25c438d1db84cb50c8cfe",
       "title": "Madium",
-      "version": "3.0.9",
-      "updatedDate": "12/08/2026 at 5:08 PM UTC",
+      "version": "3.1.0",
+      "updatedDate": "12/08/2026 at 7:42 PM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
@@ -1159,7 +1159,7 @@
       "possibleBanwave": false,
       "hidden": false,
       "slug": {
-        "fullDescription": "",
+        "fullDescription": "Isaeva is a premium Windows script executor costing $3.99 weekly, featuring:\n\n* 100% sUNC\n* Built-in Decompiler and Multi-Instance\n* Full RakNet library support\n* Custom Save Instance\n* Built-In Spoofer\n* Integrated Account Manager\n* Built-in Account Generator\n\n! Things to keep in mind:\n\n! Isaeva was founded by the same owners and developers of Nihon, who decided to discontinue the project before shortly creating Isaeva.",
         "logo": "https://cdn.weao.gg/slug/isaeva/logo.png",
         "owner": "Immune, vac",
         "screenshots": [
