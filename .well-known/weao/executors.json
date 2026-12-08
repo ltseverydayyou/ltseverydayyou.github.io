@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-08T04:08:48.679Z",
+  "fetchedAt": "2026-12-08T16:10:19.220Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -711,13 +711,13 @@
     {
       "_id": "66a679cc5b36b46c9327b0a7",
       "title": "Synapse Z",
-      "version": "1.0.4.0",
-      "updatedDate": "11/07/2026 at 10:52 PM UTC",
+      "version": "1.0.4.1",
+      "updatedDate": "12/08/2026 at 3:16 PM UTC",
       "uncStatus": true,
       "free": false,
       "detected": true,
-      "rbxversion": "version-f0ea5da9412f4e35",
-      "updateStatus": false,
+      "rbxversion": "version-a6be0dc9d0dd480e",
+      "updateStatus": true,
       "websitelink": "https://z.synapse.do",
       "discordlink": "https://discord.gg/synz",
       "beta": false,
