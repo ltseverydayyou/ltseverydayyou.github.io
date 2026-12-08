@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-07T22:07:44.768Z",
+  "fetchedAt": "2026-12-08T06:08:58.566Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -29433,14 +29433,6 @@
               "updated": true
             },
             {
-              "version": "v3.1.4",
-              "changelog": "[>] Fixed Teleporting Crashes/Errors\n[>] Fixed game detection\n[>] Fixed HttpGet, etc on runonactor",
-              "timestamp": 1753828516008,
-              "date": "2025-07-29T22:35:16.008Z",
-              "supportedRobloxVersion": "version-2a06298afe3947ab",
-              "updated": true
-            },
-            {
               "version": "v3.1.5",
               "changelog": "[>] Updated for version-3f74e22590714de4",
               "timestamp": 1754540071712,
@@ -30057,7 +30049,7 @@
               "updated": true
             }
           ],
-          "count": 79
+          "count": 78
         }
       },
       "WEAO719ba76e": {
@@ -32664,14 +32656,6 @@
               "updated": true
             },
             {
-              "version": "2.6.2",
-              "changelog": "* Updated Dependencies (curl)\r\n* Added getpid\r\n* Reverted local register limit to 200\r\n* Changed Compiler options (reduced UNC)\r\n\r\nUI:\r\n* Added a character limit to the LSP to improve performance with large scripts\r\n* Improved Monaco IntelliSense visibility across different themes\r\n* Improved Script Hub loading \r\n* Added Roblox game information to editor scripts in Script History\r\n* Fixed an issue where some Account Gen credentials were not  blurred while Streamer Mode was enabled",
-              "timestamp": 1789540422747,
-              "date": "2026-09-16T06:33:42.747Z",
-              "supportedRobloxVersion": "version-c5aecda2245e4fae",
-              "updated": false
-            },
-            {
               "version": "2.6.3",
               "changelog": "* Updated for version-4310300497aa4917 (ultra slowed)\r\nsorry for the late update",
               "timestamp": 1789570000651,
@@ -32694,14 +32678,6 @@
               "date": "2026-09-21T21:03:46.856Z",
               "supportedRobloxVersion": "version-4310300497aa4917",
               "updated": true
-            },
-            {
-              "version": "2.7.0",
-              "changelog": "bass boosted update\n* Luau 0.738 -> 0.739\n* Real now initializes Pre-ReplicatedFirst\n* Internal Luau lib changes to improve stability and prevent specific crashes\n* Added run_on_actor support for actors without a thread\n* Fully rewrote vulnerability mitigation and fixed a stack overflow attack\n* Added writecustomasset\n* Added lots of aliases\n* Optimized Hooks\n* Reduced execute interval to 1ms\n* Fixed hiddenstack issues (fixed a lot of hookfunction detections)\n* Fixed a lot of hookfunction detections\n* Fixed getfenv/setfenv leaking the function environment\n* Fixed type checks / possible env leaks (fixed many possible crashes)\n* Fixed a stack corruption for hasmetatable\n* Fixed not cleaning up everything properly on game leave\n* Fixed getconnections not working for non-scriptable signals\n* Fixed an issue with C operands being decoded incorrectly\n* Fixed typechecking issues with hooks\nDecompiler:\n* Added bytecode v12-14 support\n* A lot of other optimizations, smaller error messages and even faster decompilation speed (sped up welly well)",
-              "timestamp": 1790355086480,
-              "date": "2026-09-25T16:51:26.480Z",
-              "supportedRobloxVersion": "version-4310300497aa4917",
-              "updated": false
             },
             {
               "version": "2.7.1",
@@ -32736,14 +32712,6 @@
               "updated": true
             },
             {
-              "version": "2.7.4",
-              "changelog": "* Fixed a restorefunction crash issue\r\n* Fixed filtergc object lifetime issues\r\n* Fixed hookfunction not hooking closures that are currently active\r\n* Improved decompiler (better cflow flattening, inlining and constant folding)\r\n* Improved replicatesignal and fixed a possible crash",
-              "timestamp": 1791310293111,
-              "date": "2026-10-06T18:11:33.111Z",
-              "supportedRobloxVersion": "version-02c37bc51a384b8f",
-              "updated": true
-            },
-            {
               "version": "2.7.5",
               "changelog": "* Updated for version-cec3ad5889b447cf\r\n* Luau 0.740 -> 0.741\r\n* Fixed performance issues after injecting / mouse flickering / internal ui issues\r\n* Fixed an actor error issue\r\n* Fixed a loadstring issue",
               "timestamp": 1791392585609,
@@ -32758,14 +32726,6 @@
               "date": "2026-10-11T03:03:58.472Z",
               "supportedRobloxVersion": "version-cec3ad5889b447cf",
               "updated": true
-            },
-            {
-              "version": "2.7.6",
-              "changelog": "Sync to upstream/release/742 (#3038)\r\nDing, dong, 🚪 🔔 , what's that, another Luau release???\r\n\r\n* Luau 0.741 -> 0.742\r\n* Added support for RBXTransport (fixed raknet) and added RakNet.TransportChannel)\r\n* Removed hyperion's page encryption to make roblox faster\r\n* Fixed a cleanup issue\r\n* Fixed internal ui not being toggleable\r\n* Fixed Taskscheduler pointer offset being wrong 💔 (fixed getfpscap, setfpscap and Drawing)\r\n* Fixed Drawing images not working (fixed unnamed esp's color picker)\r\n* Fixed an issue with return values from debug.getproto\r\n* Fixed a rare delay crash",
-              "timestamp": 1791967961914,
-              "date": "2026-10-14T08:52:41.914Z",
-              "supportedRobloxVersion": "version-cec3ad5889b447cf",
-              "updated": false
             },
             {
               "version": "2.7.7",
@@ -32792,36 +32752,12 @@
               "updated": true
             },
             {
-              "version": "2.7.9",
-              "changelog": "fixed \"version not supported\" because the injector was not injectoring yes",
-              "timestamp": 1792437978720,
-              "date": "2026-10-19T19:26:18.720Z",
-              "supportedRobloxVersion": "version-11f155f3450f4c8e",
-              "updated": true
-            },
-            {
-              "version": "2.7.9",
-              "changelog": "fixed \"version not supported\" because the injector was not injectoring yes",
-              "timestamp": 1792438587140,
-              "date": "2026-10-19T19:36:27.140Z",
-              "supportedRobloxVersion": "version-11f155f3450f4c8e",
-              "updated": true
-            },
-            {
               "version": "2.7.10",
               "changelog": "* Updated for version-9ac8595712b447a7\r\nbig things soon trust",
               "timestamp": 1792615419598,
               "date": "2026-10-21T20:43:39.598Z",
               "supportedRobloxVersion": "version-9ac8595712b447a7",
               "updated": true
-            },
-            {
-              "version": "2.7.10",
-              "changelog": "* Updated for version-9ac8595712b447a7\r\nbig things soon trust",
-              "timestamp": 1793125833979,
-              "date": "2026-10-27T18:30:33.979Z",
-              "supportedRobloxVersion": "version-9ac8595712b447a7",
-              "updated": false
             },
             {
               "version": "3.0.0",
@@ -32904,7 +32840,7 @@
               "updated": true
             }
           ],
-          "count": 80
+          "count": 73
         }
       },
       "WEAO4ef9k768": {
@@ -33214,8 +33150,8 @@
         "title": "Isaeva",
         "trackerId": "WEAO28fj47ht",
         "_id": "6a97a0b604f7721eb84803fd",
-        "version": "2.7.5",
-        "updatedDate": "12/03/2026 at 1:52 PM UTC",
+        "version": "2.7.6",
+        "updatedDate": "12/08/2026 at 4:01 AM UTC",
         "changelogs": {
           "trackerId": "WEAO28fj47ht",
           "name": "isaeva",
@@ -33628,9 +33564,17 @@
               "date": "2026-12-03T13:52:37.193Z",
               "supportedRobloxVersion": "version-a6be0dc9d0dd480e",
               "updated": true
+            },
+            {
+              "version": "2.7.6",
+              "changelog": "\u001b[2;34m[*]\u001b[0m Improved Christmas Theme\n\u001b[2;34m[*]\u001b[0m Improved Auto Attach\n\u001b[2;33m[!]\u001b[0m Fixed Auto Execute\n\u001b[2;33m[!]\u001b[0m Fixed Relay Initialization Retries\n\u001b[2;33m[!]\u001b[0m Fixed Runtime Installation",
+              "timestamp": 1796702506891,
+              "date": "2026-12-08T04:01:46.891Z",
+              "supportedRobloxVersion": "version-a6be0dc9d0dd480e",
+              "updated": true
             }
           ],
-          "count": 51
+          "count": 52
         }
       },
       "WEAO957nhh9s": {
@@ -33644,14 +33588,6 @@
           "name": "rbxcli",
           "displayName": "RbxCli",
           "changelogs": [
-            {
-              "version": "0.5.0-alpha",
-              "changelog": "- Fixed an issue where lighting was not restored after lighting modifications were disabled.\r\n- Fixed Silent Aim continuing to aim when there was no target present.\r\n- Reduced penalties\r\n- Fall Part Height modification now properly detects if it can be overriden or not.\r\n- Removed Chameleon's Glow, Wireframe and Point Cloud settings, as they're no longer supported on the new renderer.\r\n- Humanoid modifications (JumpPower, JumpHeight, WalkSpeed, …) will be applied upon modification on the UI.\r\n- Fixed a bug where lighting modifications broke after using them and disabling them.\r\n- Optimized Lighting modifications internally.\r\n- Decreased precision of latency text on watermark, leaving only one digit of precision. \r\n- Added label to Search Bar to reduce confusion on Entity List section under Entity List Tab.",
-              "timestamp": 1766456669024,
-              "date": "2025-12-23T02:24:29.024Z",
-              "supportedRobloxVersion": "version-5b077c09380f4fe6",
-              "updated": true
-            },
             {
               "version": "0.5.1-alpha",
               "changelog": "- Fixed an issue where lighting was not restored after lighting modifications were disabled.\r\n- Fixed Silent Aim continuing to aim when there was no target present.\r\n- Reduced penalties\r\n- Fall Part Height modification now properly detects if it can be overriden or not.\r\n- Removed Chameleon's Glow, Wireframe and Point Cloud settings, as they're no longer supported on the new renderer.\r\n- Humanoid modifications (JumpPower, JumpHeight, WalkSpeed, …) will be applied upon modification on the UI.\r\n- Fixed a bug where lighting modifications broke after using them and disabling them.\r\n- Optimized Lighting modifications internally.\r\n- Decreased precision of latency text on watermark, leaving only one digit of precision. \r\n- Added label to Search Bar to reduce confusion on Entity List section under Entity List Tab.",
@@ -34621,7 +34557,7 @@
               "updated": true
             }
           ],
-          "count": 122
+          "count": 121
         }
       },
       "WEAO97bjy744": {
