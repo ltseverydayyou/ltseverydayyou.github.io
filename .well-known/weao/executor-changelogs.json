@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-08T17:08:08.552Z",
+  "fetchedAt": "2026-12-08T18:08:09.229Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -225,7 +225,7 @@
         "trackerId": "WEAO7650fcf2",
         "_id": "67e0d0d87d091e8f8b6d2a35",
         "version": "v2",
-        "updatedDate": "12/01/2026 at 5:52 PM UTC",
+        "updatedDate": "12/08/2026 at 5:03 PM UTC",
         "changelogs": {
           "trackerId": "WEAO7650fcf2",
           "name": "matcha",
@@ -1125,8 +1125,8 @@
         "title": "DX9WARE V2",
         "trackerId": "WEAO1181f437",
         "_id": "66837bf003fe5828bec91bc5",
-        "version": "1.1.230",
-        "updatedDate": "12/01/2026 at 5:39 PM UTC",
+        "version": "1.1.231",
+        "updatedDate": "12/08/2026 at 5:48 PM UTC",
         "changelogs": {
           "trackerId": "WEAO1181f437",
           "name": "dx9ware",
@@ -1716,8 +1716,8 @@
         "title": "SirHurt",
         "trackerId": "WEAO5caeb4a7",
         "_id": "67c8a2cb376f9e598b466705",
-        "version": "V5.483",
-        "updatedDate": "12/01/2026 at 5:04 PM UTC",
+        "version": "V5.484",
+        "updatedDate": "12/08/2026 at 5:01 PM UTC",
         "changelogs": {
           "trackerId": "WEAO5caeb4a7",
           "name": "sirhurt",
@@ -29390,7 +29390,7 @@
         "trackerId": "WEAO2c8e5827",
         "_id": "662ae7576238b7f2082f253b",
         "version": "NEW-1.6.5",
-        "updatedDate": "12/08/2026 at 4:51 PM UTC",
+        "updatedDate": "12/08/2026 at 5:18 PM UTC",
         "changelogs": {
           "trackerId": "WEAO2c8e5827",
           "name": "wave",
@@ -29426,8 +29426,8 @@
         "title": "Volcano",
         "trackerId": "WEAO57c866d0",
         "_id": "681baa53ab565e11d3feba0e",
-        "version": "v3.2.12.5",
-        "updatedDate": "12/01/2026 at 5:02 PM UTC",
+        "version": "v3.2.13.5",
+        "updatedDate": "12/08/2026 at 5:01 PM UTC",
         "changelogs": {
           "trackerId": "WEAO57c866d0",
           "name": "volcano",
@@ -30056,9 +30056,17 @@
               "date": "2026-12-01T17:02:05.520Z",
               "supportedRobloxVersion": "version-a6be0dc9d0dd480e",
               "updated": true
+            },
+            {
+              "version": "v3.2.13.5",
+              "changelog": "[>] Updated for version-70bb79661b974de9",
+              "timestamp": 1796749264280,
+              "date": "2026-12-08T17:01:04.280Z",
+              "supportedRobloxVersion": "version-70bb79661b974de9",
+              "updated": true
             }
           ],
-          "count": 78
+          "count": 79
         }
       },
       "WEAO719ba76e": {
@@ -30080,7 +30088,7 @@
         "trackerId": "WEAO30580ddb",
         "_id": "688c1b3ccc42af0ea95977e3",
         "version": "v2",
-        "updatedDate": "12/01/2026 at 5:02 PM UTC",
+        "updatedDate": "12/08/2026 at 5:00 PM UTC",
         "changelogs": {
           "trackerId": "WEAO30580ddb",
           "name": "serotonin",
@@ -30228,8 +30236,8 @@
         "title": "Synapse Z",
         "trackerId": "WEAO228206d0",
         "_id": "66a679cc5b36b46c9327b0a7",
-        "version": "1.0.4.0",
-        "updatedDate": "11/07/2026 at 10:52 PM UTC",
+        "version": "1.0.4.1",
+        "updatedDate": "12/08/2026 at 3:16 PM UTC",
         "changelogs": {
           "trackerId": "WEAO228206d0",
           "name": "synapsez",
@@ -30466,9 +30474,17 @@
               "date": "2026-11-07T22:52:32.858Z",
               "supportedRobloxVersion": "version-f0ea5da9412f4e35",
               "updated": true
+            },
+            {
+              "version": "1.0.4.1",
+              "changelog": "+ create_comm_channel now returns a number instead of a string for channel id\r\n+ getfenv hook improved\r\n+ game.HttpGet can now cache responses\r\n+ request can now cache GET responses\r\n* game.HttpGet & request use proper http caching, however game.HttpGet can be configured to a dumb cache which will cache absolutely everything unless nocache is true\r\n+ crypt is now based on UNC, syn.crypt stays the V3 form\r\n* the following env behaviours are now configurable:\r\n+ cloneref instances equal original (default: true)\r\n+ getscripts return only loaded scripts (default: true)\r\n* the options above and the unsafe function options can be get/set/requested by the new functions:\r\n+ syn.options.get(option: string?): {value: any, unsafe: bool} | {[option_name]: {value: any, unsafe: bool}}\r\n+ syn.options.set(option: string, value: any): bool\r\n+ syn.options.request(option: string, value: any): bool",
+              "timestamp": 1796742969681,
+              "date": "2026-12-08T15:16:09.681Z",
+              "supportedRobloxVersion": "version-a6be0dc9d0dd480e",
+              "updated": true
             }
           ],
-          "count": 29
+          "count": 30
         }
       },
       "WEAO4ef92j18": {
@@ -31380,8 +31396,8 @@
         "title": "Madium",
         "trackerId": "WEAO4a1j38nv",
         "_id": "69f25c438d1db84cb50c8cfe",
-        "version": "3.0.8",
-        "updatedDate": "12/07/2026 at 2:44 PM UTC",
+        "version": "3.0.9",
+        "updatedDate": "12/08/2026 at 5:08 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1j38nv",
           "name": "madium",
@@ -32234,9 +32250,17 @@
               "date": "2026-12-07T14:44:56.942Z",
               "supportedRobloxVersion": "version-a6be0dc9d0dd480e",
               "updated": true
+            },
+            {
+              "version": "3.0.9",
+              "changelog": "- version-70bb79661b974de9\n- Fixed `getinstances` coverage and `getscripthash` behavior.",
+              "timestamp": 1796749718118,
+              "date": "2026-12-08T17:08:38.118Z",
+              "supportedRobloxVersion": "version-70bb79661b974de9",
+              "updated": true
             }
           ],
-          "count": 106
+          "count": 107
         }
       },
       "WEAO76ngr5y7": {
