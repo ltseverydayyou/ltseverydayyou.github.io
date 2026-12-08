@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-08T18:08:09.229Z",
+  "fetchedAt": "2026-12-08T19:07:44.655Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -879,7 +879,7 @@
         "trackerId": "WEAO6c35cab4",
         "_id": "680ab721b50548f01fd62715",
         "version": "7.1",
-        "updatedDate": "12/01/2026 at 5:10 PM UTC",
+        "updatedDate": "12/08/2026 at 6:28 PM UTC",
         "changelogs": {
           "trackerId": "WEAO6c35cab4",
           "name": "photon",
@@ -31269,8 +31269,8 @@
         "title": "Lynx",
         "trackerId": "WEAOmhg67xtg",
         "_id": "69cace8670a25244103ea819",
-        "version": "1.749",
-        "updatedDate": "12/06/2026 at 8:50 PM UTC",
+        "version": "0.750",
+        "updatedDate": "12/08/2026 at 6:18 PM UTC",
         "changelogs": {
           "trackerId": "WEAOmhg67xtg",
           "name": "lynx",
@@ -31387,9 +31387,17 @@
               "date": "2026-12-06T20:50:03.636Z",
               "supportedRobloxVersion": "version-a6be0dc9d0dd480e",
               "updated": true
+            },
+            {
+              "version": "0.750",
+              "changelog": "Module:\n```\nUpdated to latest game version\n```\nUI:\n```\nAdded so the roblox installer will get deleted when installing lynx files in case the user gets moved to a different channel\n```",
+              "timestamp": 1796753897733,
+              "date": "2026-12-08T18:18:17.733Z",
+              "supportedRobloxVersion": "version-70bb79661b974de9",
+              "updated": true
             }
           ],
-          "count": 14
+          "count": 15
         }
       },
       "WEAO4a1j38nv": {
@@ -34606,7 +34614,7 @@
         "trackerId": "WEAO97bjy744",
         "_id": "6ae3b3eb42f3bd8b198f1484",
         "version": "1.0.4",
-        "updatedDate": "12/01/2026 at 5:02 PM UTC",
+        "updatedDate": "12/08/2026 at 5:01 PM UTC",
         "changelogs": {
           "trackerId": "WEAO97bjy744",
           "name": "lucid",
@@ -34628,8 +34636,8 @@
         "title": "Athena",
         "trackerId": "WEAO34bkf821",
         "_id": "6ae948e0af01819b3a1c0b5c",
-        "version": "1.0.7",
-        "updatedDate": "12/01/2026 at 5:01 PM UTC",
+        "version": "1.0.8",
+        "updatedDate": "12/08/2026 at 5:00 PM UTC",
         "changelogs": {
           "trackerId": "WEAO34bkf821",
           "name": "athena",
