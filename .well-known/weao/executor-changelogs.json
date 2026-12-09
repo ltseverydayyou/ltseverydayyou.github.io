@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-09T09:09:15.752Z",
+  "fetchedAt": "2026-12-09T19:08:17.583Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -30982,14 +30982,6 @@
               "updated": true
             },
             {
-              "version": "v2.2.1",
-              "changelog": "- Drawing lib is now fully in C! there may be bugs initially i did test though\n- autoexecute fixes\n- clonefunction env fixes\n- firetouchinterest now accepts booleans and numbers\n- other function improvements\n- decompiler improvements (removed partial usage of goto statements and fixed a bug where medal could not decompile a specific loop)\n- Yielding requests have been fixed\n- Added crypt.hmac and crypt.random\n- Fixed run_on_actor comm channel error\n- Added back rconsole lib\n- Various UI improvements\n- Auto Update will no longer prompt if you are using silicon vers\n- Fixed codesign issues i think",
-              "timestamp": 1772400230324,
-              "date": "2026-03-01T21:23:50.324Z",
-              "supportedRobloxVersion": "version-99769ee4146d4ccf",
-              "updated": true
-            },
-            {
               "version": "v2.2.2",
               "changelog": "- Drawing lib is now fully in C! there may be bugs initially i did test though\n- autoexecute fixes\n- clonefunction env fixes\n- firetouchinterest now accepts booleans and numbers\n- other function improvements\n- decompiler improvements (removed partial usage of goto statements and fixed a bug where medal could not decompile a specific loop)\n- Yielding requests have been fixed\n- Added crypt.hmac and crypt.random\n- Fixed run_on_actor comm channel error\n- Added back rconsole lib\n- Various UI improvements\n- Auto Update will no longer prompt if you are using silicon vers\n- Fixed codesign issues i think",
               "timestamp": 1772400278901,
@@ -31254,7 +31246,7 @@
               "updated": false
             }
           ],
-          "count": 35
+          "count": 34
         }
       },
       "WEAOmhg67xtg": {
