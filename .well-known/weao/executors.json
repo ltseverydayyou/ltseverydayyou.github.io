@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-09T03:08:38.023Z",
+  "fetchedAt": "2026-12-09T16:09:24.289Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -290,7 +290,7 @@
       "free": false,
       "detected": true,
       "rbxversion": "version-a6be0dc9d0dd480e",
-      "updateStatus": false,
+      "updateStatus": true,
       "websitelink": "https://volt.rs/",
       "discordlink": "https://discord.com/invite/voltbz",
       "beta": false,
