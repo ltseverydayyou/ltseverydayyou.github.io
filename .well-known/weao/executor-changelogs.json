@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-08T23:07:54.030Z",
+  "fetchedAt": "2026-12-09T00:08:38.590Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -9,8 +9,8 @@
         "title": "Potassium",
         "trackerId": "WEAO00393718",
         "_id": "67d6005efa8c791236079278",
-        "version": "2.7.1",
-        "updatedDate": "12/02/2026 at 5:31 PM UTC",
+        "version": "2.7.2",
+        "updatedDate": "12/08/2026 at 11:43 PM UTC",
         "changelogs": {
           "trackerId": "WEAO00393718",
           "name": "potassium",

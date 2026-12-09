@@ -1,16 +1,16 @@
 {
-  "fetchedAt": "2026-12-08T23:07:54.030Z",
+  "fetchedAt": "2026-12-09T00:08:38.590Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
       "title": "Potassium",
-      "version": "2.7.1",
-      "updatedDate": "12/02/2026 at 5:31 PM UTC",
+      "version": "2.7.2",
+      "updatedDate": "12/08/2026 at 11:43 PM UTC",
       "uncStatus": true,
       "free": false,
       "detected": true,
-      "rbxversion": "version-a6be0dc9d0dd480e",
-      "updateStatus": false,
+      "rbxversion": "version-70bb79661b974de9",
+      "updateStatus": true,
       "websitelink": "https://www.potassium.pro/",
       "discordlink": "https://discord.com/invite/potassium",
       "beta": false,
