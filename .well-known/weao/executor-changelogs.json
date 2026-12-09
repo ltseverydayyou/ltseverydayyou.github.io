@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-09T03:08:38.023Z",
+  "fetchedAt": "2026-12-09T09:09:15.752Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -1938,14 +1938,6 @@
               "updated": true
             },
             {
-              "version": "destructivo-1.2.9.2",
-              "changelog": "[~] Updated for the latest Roblox version\r\n[~] Minor injection bugs have been fixed",
-              "timestamp": 1758803797138,
-              "date": "2025-09-25T12:36:37.138Z",
-              "supportedRobloxVersion": "version-f6cd26d0e71b47c9",
-              "updated": true
-            },
-            {
               "version": "destructivo-1.2.9.3",
               "changelog": "_____________\r\n( upd upd moo )\r\n -------------\r\n        o   ^__^\r\n         o  (OO)\\_______\r\n            (__)\\       )\\/\\\r\n             U  ||----w |\r\n                ||     ||",
               "timestamp": 1759165467959,
@@ -2386,7 +2378,7 @@
               "updated": true
             }
           ],
-          "count": 81
+          "count": 80
         }
       },
       "WEAO0fc0936f": {
