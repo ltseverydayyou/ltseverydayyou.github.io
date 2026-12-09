@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-09T00:08:38.590Z",
+  "fetchedAt": "2026-12-09T01:08:40.409Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -28399,7 +28399,7 @@
         "trackerId": "WEAO1af938a2",
         "_id": "66633ac4b29bacaa7a568fdc",
         "version": "0.1.9a",
-        "updatedDate": "12/01/2026 at 9:17 PM UTC",
+        "updatedDate": "12/09/2026 at 12:21 AM UTC",
         "changelogs": {
           "trackerId": "WEAO1af938a2",
           "name": "solara",
@@ -33654,8 +33654,8 @@
         "title": "Madius",
         "trackerId": "WEAO957nhh9s",
         "_id": "6aa12a9285a6e208beacc14b",
-        "version": "1.11.11-beta",
-        "updatedDate": "12/03/2026 at 2:11 AM UTC",
+        "version": "1.11.12-beta",
+        "updatedDate": "12/09/2026 at 12:23 AM UTC",
         "changelogs": {
           "trackerId": "WEAO957nhh9s",
           "name": "rbxcli",
@@ -34628,9 +34628,17 @@
               "date": "2026-12-03T02:11:11.828Z",
               "supportedRobloxVersion": "version-a6be0dc9d0dd480e",
               "updated": true
+            },
+            {
+              "version": "1.11.12-beta",
+              "changelog": "- Updated to latest.\n- Improved decompiler drastically (updated from 1.0.6-beta to private-dev)\n- Fixed Mouse Aimbot behaving impossibly erratically in third person when shake is on.\n- Fixed Mouse Aimbot not moving when smoothing was 1,1.\n",
+              "timestamp": 1796775815943,
+              "date": "2026-12-09T00:23:35.943Z",
+              "supportedRobloxVersion": "version-70bb79661b974de9",
+              "updated": true
             }
           ],
-          "count": 121
+          "count": 122
         }
       },
       "WEAO97bjy744": {
