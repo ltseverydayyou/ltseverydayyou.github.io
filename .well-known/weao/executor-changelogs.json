@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-12T14:07:32.409Z",
+  "fetchedAt": "2026-12-12T15:07:30.673Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -937,8 +937,8 @@
         "title": "Real",
         "trackerId": "WEAO4a1f93j6",
         "_id": "6a5095abbb457d55d62f8061",
-        "version": "3.3.1",
-        "updatedDate": "12/02/2026 at 7:48 PM UTC",
+        "version": "3.4.0",
+        "updatedDate": "12/12/2026 at 1:26 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1f93j6",
           "name": "real",
@@ -1527,9 +1527,25 @@
               "date": "2026-12-02T19:48:54.058Z",
               "supportedRobloxVersion": "version-a6be0dc9d0dd480e",
               "updated": true
+            },
+            {
+              "version": "3.3.2",
+              "changelog": "- Removed GTA VI Theme / Mode\r\n\r\nBytecode pls update real wallahi its been 91h 🙏",
+              "timestamp": 1797078975385,
+              "date": "2026-12-12T12:36:15.385Z",
+              "supportedRobloxVersion": "version-70bb79661b974de9",
+              "updated": true
+            },
+            {
+              "version": "3.4.0",
+              "changelog": "0 wallahis left marko.\r\n\r\narr\r\naye aye captain\r\nsei leise\r\naye aye captain\r\nruhe\r\naye aye captain\r\n\r\nHALT DEINE SCHNAUZE\r\n\r\n7 mann aufm boot fahr'n nach westen oder osten\r\n\r\nhttps://open.fxspotify.com/track/1KGQmd5UoLQ8ami2RyNFJJ\r\n\r\n* Updated for version-70bb79661b974de9\r\n* Added more blocked extensions to the filesystem lib\r\n* New internal ui style👀\r\n* Fixed newcclosures not having the lua call stack limit\r\n* Fixed getactors including threads (FUCK YOU GITHUB PLEASE INCLUDE MY CHANGE)\r\n* Fixed a lot of rendering issues and crashes\r\n* Fixed drawing cleanup for GIFs and images\r\n* Fixed possible lz4decompress crashes\r\n* Fixed a HttpGet crash when the game global was overwritten",
+              "timestamp": 1797081964348,
+              "date": "2026-12-12T13:26:04.348Z",
+              "supportedRobloxVersion": "version-70bb79661b974de9",
+              "updated": true
             }
           ],
-          "count": 73
+          "count": 75
         }
       },
       "WEAO1af938a2": {
@@ -3147,8 +3163,8 @@
         "title": "Velocity",
         "trackerId": "WEAO4a1e0747",
         "_id": "680eaddf8b44717c060fcf8d",
-        "version": "1.7.2",
-        "updatedDate": "12/09/2026 at 9:19 PM UTC",
+        "version": "1.7.3",
+        "updatedDate": "12/12/2026 at 2:02 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1e0747",
           "name": "velocity",
@@ -4337,9 +4353,17 @@
               "date": "2026-12-09T21:19:58.750Z",
               "supportedRobloxVersion": "version-70bb79661b974de9",
               "updated": true
+            },
+            {
+              "version": "1.7.3",
+              "changelog": "Updated luau to luau 0.750\nResynced all fast flags\nResetted all HWIDs on workink generated keys\nExperimental fix for the HWID changing when a user reboots their pc causing them to get a HWID Mismatch error on authentication\nif you're a paid key user and need HWID resetting make a ticket or contact CG personally\n---------\nVelocity is now version 1.7.3\nClose the UI and reopen to apply the update.",
+              "timestamp": 1797084166100,
+              "date": "2026-12-12T14:02:46.100Z",
+              "supportedRobloxVersion": "version-70bb79661b974de9",
+              "updated": true
             }
           ],
-          "count": 148
+          "count": 149
         }
       },
       "WEAO74bee327": {
@@ -7209,8 +7233,8 @@
         "title": "Madium",
         "trackerId": "WEAO4a1j38nv",
         "_id": "69f25c438d1db84cb50c8cfe",
-        "version": "3.1.1",
-        "updatedDate": "12/12/2026 at 5:20 AM UTC",
+        "version": "3.1.2",
+        "updatedDate": "12/12/2026 at 2:31 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1j38nv",
           "name": "madium",
@@ -8087,9 +8111,17 @@
               "date": "2026-12-12T05:20:09.591Z",
               "supportedRobloxVersion": "version-70bb79661b974de9",
               "updated": true
+            },
+            {
+              "version": "3.1.2",
+              "changelog": "- Fixed Infinite Yield not working.\n- Fixed GUIs not accepting typing or paste.\n- Fixed legacy GUI tweens.",
+              "timestamp": 1797085870013,
+              "date": "2026-12-12T14:31:10.013Z",
+              "supportedRobloxVersion": "version-70bb79661b974de9",
+              "updated": true
             }
           ],
-          "count": 109
+          "count": 110
         }
       },
       "WEAO4ef9k768": {
