@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-12T15:07:30.673Z",
+  "fetchedAt": "2026-12-12T18:07:24.271Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -7233,8 +7233,8 @@
         "title": "Madium",
         "trackerId": "WEAO4a1j38nv",
         "_id": "69f25c438d1db84cb50c8cfe",
-        "version": "3.1.2",
-        "updatedDate": "12/12/2026 at 2:31 PM UTC",
+        "version": "3.1.3",
+        "updatedDate": "12/12/2026 at 5:39 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1j38nv",
           "name": "madium",
@@ -8119,9 +8119,17 @@
               "date": "2026-12-12T14:31:10.013Z",
               "supportedRobloxVersion": "version-70bb79661b974de9",
               "updated": true
+            },
+            {
+              "version": "3.1.3",
+              "changelog": "- Fixed FUST Survival kicking when running scripts.",
+              "timestamp": 1797097150133,
+              "date": "2026-12-12T17:39:10.133Z",
+              "supportedRobloxVersion": "version-70bb79661b974de9",
+              "updated": true
             }
           ],
-          "count": 110
+          "count": 111
         }
       },
       "WEAO4ef9k768": {
