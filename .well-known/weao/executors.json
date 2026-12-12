@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-12T13:07:36.059Z",
+  "fetchedAt": "2026-12-12T14:07:32.409Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -289,8 +289,8 @@
     {
       "_id": "6a5095abbb457d55d62f8061",
       "title": "Real",
-      "version": "3.3.2",
-      "updatedDate": "12/12/2026 at 12:36 PM UTC",
+      "version": "3.4.0",
+      "updatedDate": "12/12/2026 at 1:26 PM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
@@ -515,8 +515,8 @@
     {
       "_id": "680eaddf8b44717c060fcf8d",
       "title": "Velocity",
-      "version": "1.7.2",
-      "updatedDate": "12/09/2026 at 9:19 PM UTC",
+      "version": "1.7.3",
+      "updatedDate": "12/12/2026 at 2:02 PM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,

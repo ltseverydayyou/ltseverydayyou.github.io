@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-10T13:09:05.514Z",
+  "fetchedAt": "2026-12-12T14:07:32.409Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -7209,8 +7209,8 @@
         "title": "Madium",
         "trackerId": "WEAO4a1j38nv",
         "_id": "69f25c438d1db84cb50c8cfe",
-        "version": "3.1.0",
-        "updatedDate": "12/08/2026 at 7:42 PM UTC",
+        "version": "3.1.1",
+        "updatedDate": "12/12/2026 at 5:20 AM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1j38nv",
           "name": "madium",
@@ -8079,9 +8079,17 @@
               "date": "2026-12-08T19:42:38.361Z",
               "supportedRobloxVersion": "version-70bb79661b974de9",
               "updated": true
+            },
+            {
+              "version": "3.1.1",
+              "changelog": "- Updated Luau to 0.750\n- Fixed `gethui()`\n- Fixed hidden UI\n- Updated `debug.getproto` and `debug.getprotos`",
+              "timestamp": 1797052809591,
+              "date": "2026-12-12T05:20:09.591Z",
+              "supportedRobloxVersion": "version-70bb79661b974de9",
+              "updated": true
             }
           ],
-          "count": 108
+          "count": 109
         }
       },
       "WEAO4ef9k768": {
