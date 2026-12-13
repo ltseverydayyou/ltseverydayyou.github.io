@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-12T18:07:24.271Z",
+  "fetchedAt": "2026-12-13T14:22:44.230Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -1256,7 +1256,7 @@
       "_id": "6ae948e0af01819b3a1c0b5c",
       "title": "Athena",
       "version": "1.0.9",
-      "updatedDate": "12/10/2026 at 11:02 AM UTC",
+      "updatedDate": "12/13/2026 at 2:15 PM UTC",
       "uncStatus": true,
       "free": true,
       "cost": "$4.99 Weekly",
