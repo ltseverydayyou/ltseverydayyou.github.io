@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-18T00:05:57.610Z",
+  "fetchedAt": "2026-12-19T15:14:58.686Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -9,8 +9,8 @@
         "title": "Potassium",
         "trackerId": "WEAO00393718",
         "_id": "67d6005efa8c791236079278",
-        "version": "2.7.3",
-        "updatedDate": "12/16/2026 at 1:53 PM UTC",
+        "version": "2.7.4",
+        "updatedDate": "12/18/2026 at 3:10 PM UTC",
         "changelogs": {
           "trackerId": "WEAO00393718",
           "name": "potassium",
@@ -224,8 +224,8 @@
         "title": "Photon",
         "trackerId": "WEAO6c35cab4",
         "_id": "680ab721b50548f01fd62715",
-        "version": "7.1",
-        "updatedDate": "12/16/2026 at 12:14 AM UTC",
+        "version": "7.6",
+        "updatedDate": "12/19/2026 at 12:56 AM UTC",
         "changelogs": {
           "trackerId": "WEAO6c35cab4",
           "name": "photon",
@@ -462,17 +462,25 @@
               "date": "2026-10-15T20:02:31.625Z",
               "supportedRobloxVersion": "version-11f155f3450f4c8e",
               "updated": true
+            },
+            {
+              "version": "7.6",
+              "changelog": "[+] updated to version-c1f9d027352b4852",
+              "timestamp": 1797641764244,
+              "date": "2026-12-19T00:56:04.244Z",
+              "supportedRobloxVersion": "version-c1f9d027352b4852",
+              "updated": true
             }
           ],
-          "count": 29
+          "count": 30
         }
       },
       "WEAO5caeb4a7": {
         "title": "SirHurt",
         "trackerId": "WEAO5caeb4a7",
         "_id": "67c8a2cb376f9e598b466705",
-        "version": "V5.486",
-        "updatedDate": "12/17/2026 at 11:49 PM UTC",
+        "version": "V5.487",
+        "updatedDate": "12/19/2026 at 1:14 AM UTC",
         "changelogs": {
           "trackerId": "WEAO5caeb4a7",
           "name": "sirhurt",

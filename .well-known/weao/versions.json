@@ -1,14 +1,14 @@
 {
-  "fetchedAt": "2026-12-18T00:05:57.610Z",
+  "fetchedAt": "2026-12-19T15:14:58.686Z",
   "data": {
     "current": {
-      "Windows": "version-43c2aca1168645f1",
-      "WindowsDate": "12/17/2026, 11:48:22 PM UTC",
+      "Windows": "version-c1f9d027352b4852",
+      "WindowsDate": "12/19/2026, 12:47:33 AM UTC",
       "WindowsResponse": {
-        "version": "0.751.0.7511594",
-        "clientVersionUpload": "version-43c2aca1168645f1",
+        "version": "0.751.0.7511602",
+        "clientVersionUpload": "version-c1f9d027352b4852",
         "bootstrapperVersion": "",
-        "timestamp": 1797551302,
+        "timestamp": 1797641253,
         "type": "new"
       },
       "Mac": "version-946bb971ab374656",
@@ -34,13 +34,13 @@
       }
     },
     "future": {
-      "Windows": "version-43c2aca1168645f1",
-      "WindowsDate": "12/17/2026, 2:34:49 PM UTC",
+      "Windows": "version-c1f9d027352b4852",
+      "WindowsDate": "12/18/2026, 4:16:11 PM UTC",
       "WindowsResponse": {
-        "version": "0.751.0.7511594",
-        "clientVersionUpload": "version-43c2aca1168645f1",
-        "bootstrapperVersion": "0, 751, 0, 7511594",
-        "timestamp": 1797518089
+        "version": "0.751.0.7511602",
+        "clientVersionUpload": "version-c1f9d027352b4852",
+        "bootstrapperVersion": "0, 751, 0, 7511602",
+        "timestamp": 1797610571
       },
       "Mac": "version-946bb971ab374656",
       "MacDate": "12/14/2026, 1:44:18 PM UTC",
@@ -52,13 +52,13 @@
       }
     },
     "past": {
-      "Windows": "version-dd5930ab197f4590",
-      "WindowsDate": "12/15/2026, 11:55:52 PM UTC",
+      "Windows": "version-43c2aca1168645f1",
+      "WindowsDate": "12/17/2026, 11:48:22 PM UTC",
       "WindowsResponse": {
-        "version": "0.751.0.7511591",
-        "clientVersionUpload": "version-dd5930ab197f4590",
+        "version": "0.751.0.7511594",
+        "clientVersionUpload": "version-43c2aca1168645f1",
         "bootstrapperVersion": "",
-        "timestamp": 1797378952,
+        "timestamp": 1797551302,
         "type": "new"
       },
       "Mac": "version-9dfb6a41b3924b16",
