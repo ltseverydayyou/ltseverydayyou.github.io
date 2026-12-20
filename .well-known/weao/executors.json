@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-19T21:38:25.862Z",
+  "fetchedAt": "2026-12-20T16:33:16.408Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -17,7 +17,7 @@
       "platform": "Windows",
       "extype": "wexecutor",
       "roleId": "1350595821728698388",
-      "purchaselink": "https://stealthpay.io/grand/potassium-lifetime?r=weao",
+      "purchaselink": "https://bloxproducts.com/?affiliate_key=weao#Potassium",
       "index": 2,
       "cost": "$22.99 Lifetime",
       "decompiler": true,
@@ -417,7 +417,7 @@
       "trackerId": "WEAO2c8e5827",
       "hidden": false,
       "slug": {
-        "fullDescription": "Wave is a premium Windows script executor, costing $4.99 weekly, featuring: \n\n* Nice executor interface \n* 100% sUNC, Decompiler, Multi-Instance support\n* Decent reputation\n\nWave is one of the oldest premium exploits still available on the market (dating back to KRAMPUS.GG), although a different team now develops Wave.\n\n! Things to keep in mind: \n\n! The experience of using this executor may not be as great due to the **new developers** working on it (not the same developers from 2025), but they have at least proven they are able to keep updating",
+        "fullDescription": "Wave is a premium Windows script executor costing **$4.99 weekly**, featuring:\n\n* Clean and modern executor interface\n* 100% sUNC\n* Built-in Decompiler\n* Built-in Multi-Instance\n* Full RakNet library support\n* Wave MCP integration (Connects AI clients such as Claude, Cursor, Codex, and Wave AI)\n* Decent reputation\n* Fast updates under normal Roblox update conditions\n\nWave is one of the oldest premium exploits still available on the market (dating back to KRAMPUS.GG), although a different team now develops Wave.\n\n! Things to keep in mind: \n\n! The experience of using this executor has significantly improved due to the **new developers** working on it (not the same developers from 2025), they have proven to be able to consistently update fast under normal Roblox update conditions along with adding new features.",
         "logo": "https://cdn.weao.gg/slug/wave/logo.png",
         "owner": "Wave Team",
         "screenshots": [
@@ -608,8 +608,8 @@
     {
       "_id": "681baa53ab565e11d3feba0e",
       "title": "Volcano",
-      "version": "v3.2.15.2",
-      "updatedDate": "12/19/2026 at 2:35 AM UTC",
+      "version": "v3.2.15.3",
+      "updatedDate": "12/20/2026 at 4:54 AM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
@@ -1042,8 +1042,8 @@
     {
       "_id": "69f25c438d1db84cb50c8cfe",
       "title": "Madium",
-      "version": "3.1.8",
-      "updatedDate": "12/19/2026 at 1:21 AM UTC",
+      "version": "4.0.2",
+      "updatedDate": "12/20/2026 at 4:24 PM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
