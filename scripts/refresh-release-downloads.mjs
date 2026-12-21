@@ -4,7 +4,7 @@ import { projects, selectReleaseAssets, fetchReleases, blockAdsAndroid } from ".
 const file = new URL("../index.html", import.meta.url);
 const formats = { android: "APK", windows: "EXE", portable: "ZIP" };
 const results = await Promise.all(Object.entries(projects).map(async ([kind, config]) => {
-    const releases = await fetchReleases("https://gitlab.com/api/v4/projects/" + config.id + "/releases?per_page=100");
+    const releases = await fetchReleases("https://api.github.com/repos/ltseverydayyou/" + config.slug + "/releases?per_page=100");
     return [kind, selectReleaseAssets(releases, kind)];
 }));
 const upstream = blockAdsAndroid(await fetchReleases("https://api.github.com/repos/pass-with-high-score/blockads-android/releases?per_page=100", "application/vnd.github+json"))[0];

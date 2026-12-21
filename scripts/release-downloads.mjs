@@ -1,8 +1,8 @@
-const GITLAB = "https://gitlab.com";
+const SITE = "https://github.com";
 const OWNER = "ltseverydayyou";
 const GITHUB = "https://github.com/pass-with-high-score/blockads-android";
 const VERSION = /^v(\d+\.\d+\.\d+)(?:-(?:windows|android|portable|win|win64|win-x64|arm64))?$/i;
-const OPTIMIZER_PACKAGE = /^https:\/\/gitlab\.com\/api\/v4\/projects\/88913030\/packages\/generic\/(vyperia-optimizer(?:-android|-windows)?)\/(\d+\.\d+\.\d+)(?:-r\d+(?:-[a-z0-9]+)?)?\/(Vyperia-Optimizer\.(?:exe|apk))$/i;
+
 const formats = { android: "APK", portable: "ZIP", windows: "EXE" };
 
 export const projects = {
@@ -14,7 +14,7 @@ export const projects = {
         },
     },
     hub: {
-        id: 87649078, slug: "ltseverydayyou.gitlab.io",
+        id: 87649078, slug: "ltseverydayyou.github.io",
         tags: /^(?:dungeon-windows-v|dungeon-)(\d+\.\d+(?:\.\d+)?)$/,
         files: { windows: /^ltseverydayyou-Hub-Windows\.exe$/, android: /^ltseverydayyou-Hub\.apk$/ },
     },
@@ -57,12 +57,7 @@ export const projects = {
     optimizer: {
         id: 88913030, slug: "vyperia-optimizer",
         files: { windows: /^Vyperia-Optimizer\.exe$/, android: /^Vyperia-Optimizer\.apk$/ },
-        version(asset, file, platform) {
-            const match = OPTIMIZER_PACKAGE.exec(asset.url || "");
-            if (!match || match[3] !== file) return "";
-            const covered = platform === "windows" ? ["vyperia-optimizer-windows", "vyperia-optimizer"] : ["vyperia-optimizer-android"];
-            return covered.includes(match[1].toLowerCase()) ? match[2] : "";
-        },
+
     },
     blockads: {
         id: 87649496, slug: "blockads-android",
@@ -95,49 +90,28 @@ function compare(left, right) {
     return 0;
 }
 
-function assetFile(value, config, page) {
-    try {
-        const url = new URL(value);
-        if (url.origin !== GITLAB || url.username || url.password) return "";
-        const path = decodeURIComponent(url.pathname);
-        const prefix = new URL(page).pathname + "/downloads/";
-        const ownerPath = OWNER + "/" + config.slug;
-        const pkg = /^\/api\/v4\/projects\/(.+?)\/packages\/generic\/[^/]+\/[^/]+\/([^/]+)$/.exec(path);
-        const upload = /^\/-\/project\/(\d+)\/uploads\/[^/]+\/([^/]+)$/.exec(path);
-        const projectUpload = "/" + ownerPath + "/uploads/";
-        let name = "";
-        if (path.toLowerCase().startsWith(prefix.toLowerCase())) name = path.slice(prefix.length);
-        else if (pkg && (pkg[1] === String(config.id) || pkg[1].toLowerCase() === ownerPath.toLowerCase())) name = pkg[2];
-        else if (upload && upload[1] === String(config.id)) name = upload[2];
-        else if (path.toLowerCase().startsWith(projectUpload.toLowerCase())) name = path.slice(projectUpload.length).split("/").at(-1);
-        return /^[\w.-]+$/.test(name) ? name : "";
-    } catch {
-        return "";
-    }
-}
-
 export function selectReleaseAssets(releases, kind) {
     const config = projects[kind];
     const found = {};
     if (!config || !Array.isArray(releases)) return found;
     for (const release of releases) {
-        if (release.upcoming_release) continue;
         const tag = release.tag_name || "";
-        const tagVersion = (config.tags || VERSION).exec(tag)?.[1];
-        if (!tagVersion || !Array.isArray(release.assets?.links)) continue;
-        const page = `${GITLAB}/${OWNER}/${config.slug}/-/releases/${tag}`;
-        for (const asset of release.assets.links) {
-            const directName = assetFile(asset.direct_asset_url, config, page);
-            const sourceName = assetFile(asset.url, config, page);
+        const v = (config.tags || VERSION).exec(tag)?.[1];
+        if (!v || release.draft || release.prerelease || !Array.isArray(release.assets)) continue;
+        const root = SITE + "/" + OWNER + "/" + config.slug + "/releases/";
+        const page = root + "tag/" + encodeURIComponent(tag);
+        for (const asset of release.assets) {
+            const name = asset.name || "";
+            if (asset.browser_download_url !== root + "download/" + encodeURIComponent(tag) + "/" + encodeURIComponent(name)) continue;
             for (const [platform, pattern] of Object.entries(config.files)) {
-                const name = pattern.test(sourceName) ? sourceName : pattern.test(directName) ? directName : "";
-                if (!name) continue;
-                const url = directName === name ? asset.direct_asset_url : sourceName === name ? asset.url : "";
-                if (!url) continue;
-                const version = config.version?.(asset, name, platform, tagVersion)
-                    ?? (/v(\d+\.\d+\.\d+)/i.exec(name)?.[1] || tagVersion);
-                if (!version || found[platform] && compare(version, found[platform].version) <= 0) continue;
-                found[platform] = { name, url, version, tag, page };
+                if (!pattern.test(name)) continue;
+                const version = config.version?.(asset, name, platform, v) || /v(\d+\.\d+\.\d+)/i.exec(name)?.[1] || v;
+                const old = found[platform];
+                if (old) {
+                    const order = compare(version, old.version);
+                    if (order < 0 || (order === 0 && !tag.endsWith("-" + platform))) continue;
+                }
+                found[platform] = {name, url: asset.browser_download_url, version, tag, page};
             }
         }
     }
@@ -185,7 +159,7 @@ export async function fetchReleases(url, accept = "application/json") {
 async function syncDownloads(kind) {
     const links = document.querySelectorAll(`[data-${kind}-platform]`);
     if (!links.length) return;
-    const selected = selectReleaseAssets(await fetchReleases(`${GITLAB}/api/v4/projects/${projects[kind].id}/releases?per_page=100`), kind);
+    const selected = selectReleaseAssets(await fetchReleases("https://api.github.com/repos/" + OWNER + "/" + projects[kind].slug + "/releases?per_page=100"), kind);
     links.forEach(link => {
         const platform = link.getAttribute(`data-${kind}-platform`);
         const asset = selected[platform];
