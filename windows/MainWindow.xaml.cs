@@ -33,7 +33,7 @@ public partial class MainWindow : Window
     private static HttpClient CreateHttpClient()
     {
         var client = new HttpClient { Timeout = TimeSpan.FromSeconds(8) };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("ltseverydayyou-Hub-Windows/1.1.2");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("ltseverydayyou-Hub-Windows/1.1.3");
         client.DefaultRequestHeaders.Accept.ParseAdd("application/json");
         return client;
     }

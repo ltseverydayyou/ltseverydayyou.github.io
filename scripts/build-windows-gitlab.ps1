@@ -52,6 +52,6 @@ $exe = Join-Path $release "ltseverydayyou-Hub-Windows.exe"
 Copy-Item -LiteralPath (Join-Path $repo "dist\windows\ltseverydayyou Hub.exe") -Destination $exe -Force
 $bytes = [IO.File]::ReadAllBytes($exe)
 if ($bytes.Length -lt 1000000 -or $bytes[0] -ne 0x4d -or $bytes[1] -ne 0x5a) { throw "The Windows release executable is invalid." }
-if (-not [Diagnostics.FileVersionInfo]::GetVersionInfo($exe).ProductVersion.StartsWith("1.1.2")) { throw "The Windows release version is invalid." }
+if (-not [Diagnostics.FileVersionInfo]::GetVersionInfo($exe).ProductVersion.StartsWith("1.1.3")) { throw "The Windows release version is invalid." }
 Get-Item -LiteralPath $exe | Select-Object Name, Length
 Get-FileHash -LiteralPath $exe -Algorithm SHA256
