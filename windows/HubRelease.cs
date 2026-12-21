@@ -4,11 +4,11 @@ using System.Text.RegularExpressions;
 
 namespace LtseverydayyouHub;
 
-internal sealed record HubRelease(Version Version, string Tag, string Download)
+internal sealed record HubRelease(Version Version, string Tag, string Download, string Digest)
 {
     internal const string FileName = "ltseverydayyou-Hub-Windows.exe";
-    internal const string Project = "https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io";
-    internal string Page => Project + "/-/releases/" + Tag;
+    internal const string Project = "https://github.com/ltseverydayyou/ltseverydayyou.github.io";
+    internal string Page => Project + "/releases/tag/" + Tag;
 
     internal static HubRelease? FindLatest(JsonElement releases, Version current)
     {
@@ -17,18 +17,20 @@ internal sealed record HubRelease(Version Version, string Tag, string Download)
         HubRelease? best = null;
         foreach (var release in releases.EnumerateArray())
         {
-            if (release.TryGetProperty("upcoming_release", out var upcoming) && upcoming.ValueKind == JsonValueKind.True) continue;
+            if (release.TryGetProperty("draft", out var draft) && draft.ValueKind == JsonValueKind.True) continue;
+            if (release.TryGetProperty("prerelease", out var preview) && preview.ValueKind == JsonValueKind.True) continue;
             if (!release.TryGetProperty("tag_name", out var tagValue)) continue;
             var tag = tagValue.GetString() ?? "";
             if (!Regex.IsMatch(tag, @"^dungeon-windows-v\d+\.\d+\.\d+$")) continue;
             if (!Version.TryParse(tag[17..], out var version) || version < installed || best is not null && version <= best.Version) continue;
-            if (!release.TryGetProperty("assets", out var assets) || !assets.TryGetProperty("links", out var links) || links.ValueKind != JsonValueKind.Array) continue;
-            var expected = Project + "/-/releases/" + tag + "/downloads/" + FileName;
+            if (!release.TryGetProperty("assets", out var links) || links.ValueKind != JsonValueKind.Array) continue;
+            var expected = Project + "/releases/download/" + tag + "/" + FileName;
             foreach (var link in links.EnumerateArray())
             {
                 if (!link.TryGetProperty("name", out var name) || name.GetString() != FileName) continue;
-                if (!link.TryGetProperty("direct_asset_url", out var url) || url.GetString() != expected) continue;
-                best = new HubRelease(version, tag, expected);
+                if (!link.TryGetProperty("browser_download_url", out var url) || url.GetString() != expected) continue;
+                if (!link.TryGetProperty("state", out var state) || state.GetString() != "uploaded") continue;
+                best = new HubRelease(version, tag, expected, ReadDigest(link));
                 break;
             }
         }
@@ -37,12 +39,11 @@ internal sealed record HubRelease(Version Version, string Tag, string Download)
 
     internal static string ReadDigest(JsonElement metadata)
     {
-        if (!metadata.TryGetProperty("schema", out var schema) || schema.GetInt32() != 1
-            || !metadata.TryGetProperty("name", out var name) || name.GetString() != FileName
+        if (!metadata.TryGetProperty("name", out var name) || name.GetString() != FileName
             || !metadata.TryGetProperty("size", out var size) || !size.TryGetInt64(out var length) || length <= 0 || length > 200L * 1024L * 1024L
-            || !metadata.TryGetProperty("digest", out var value)) throw new InvalidDataException("The GitLab release metadata is invalid.");
+            || !metadata.TryGetProperty("digest", out var value)) throw new InvalidDataException("The GitHub release metadata is invalid.");
         var digest = value.GetString() ?? "";
-        if (!Regex.IsMatch(digest, "^sha256:[0-9a-f]{64}$", RegexOptions.IgnoreCase)) throw new InvalidDataException("The GitLab release has no usable SHA-256 checksum.");
+        if (!Regex.IsMatch(digest, "^sha256:[0-9a-f]{64}$", RegexOptions.IgnoreCase)) throw new InvalidDataException("The GitHub release has no usable SHA-256 checksum.");
         return digest.ToLowerInvariant();
     }
 }

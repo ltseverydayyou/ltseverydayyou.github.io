@@ -11,7 +11,7 @@ namespace LtseverydayyouHub;
 public partial class MainWindow : Window
 {
     private const string HomeUrl = "https://ltseverydayyou.github.io/";
-    private const string ReleaseApi = "https://gitlab.com/api/v4/projects/87649078/releases?per_page=20";
+    private const string ReleaseApi = "https://api.github.com/repos/ltseverydayyou/ltseverydayyou.github.io/releases?per_page=100";
     private static readonly HttpClient Http = CreateHttpClient();
 
     public MainWindow()
@@ -109,9 +109,7 @@ public partial class MainWindow : Window
             var current = typeof(MainWindow).Assembly.GetName().Version ?? new Version(0, 0, 0);
             var release = HubRelease.FindLatest(doc.RootElement, current);
             if (release is null) return;
-            var metadata = await Http.GetStringAsync(release.Download + ".json");
-            using var checksum = JsonDocument.Parse(metadata);
-            var remoteDigest = HubRelease.ReadDigest(checksum.RootElement);
+            var remoteDigest = release.Digest;
             var executablePath = Environment.ProcessPath;
             if (string.IsNullOrWhiteSpace(executablePath) || !File.Exists(executablePath)) return;
             await using var stream = File.OpenRead(executablePath);
@@ -120,7 +118,7 @@ public partial class MainWindow : Window
             await Dispatcher.InvokeAsync(() =>
             {
                 var answer = MessageBox.Show(
-                    "A newer ltseverydayyou Hub Windows build is available.\n\nOpen the GitLab release page to update?",
+                    "A newer ltseverydayyou Hub Windows build is available.\n\nOpen the GitHub release page to update?",
                     "ltseverydayyou Hub update", MessageBoxButton.YesNo, MessageBoxImage.Information);
                 if (answer == MessageBoxResult.Yes) OpenExternal(release.Page);
             });
