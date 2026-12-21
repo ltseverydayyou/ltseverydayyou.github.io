@@ -222,7 +222,7 @@ local __lt = (function()
 	if typeof(loader) ~= "function" then
 		error("Service resolver loader unavailable")
 	end
-	local resolverSource, resolverFetchErr = httpGetText("https://ltseverydayyou.gitlab.io/ServiceResolver.luau")
+	local resolverSource, resolverFetchErr = httpGetText("https://ltseverydayyou.github.io/ServiceResolver.luau")
 	if not resolverSource then
 		error("Service resolver failed to fetch: " .. tostring(resolverFetchErr))
 	end
@@ -698,12 +698,12 @@ end);]]
 	end;
 end);]]
 safeCall(function()
-	runRemote("https://ltseverydayyou.gitlab.io/uuuuuuu/DeltaCustomizationModule.luau")
-	runRemote("https://ltseverydayyou.gitlab.io/uuuuuuu/ArceusCustomizationModule.luau")
+	runRemote("https://ltseverydayyou.github.io/uuuuuuu/DeltaCustomizationModule.luau")
+	runRemote("https://ltseverydayyou.github.io/uuuuuuu/ArceusCustomizationModule.luau")
 end)
 safeCall(function()
-	--(loadstring(game:HttpGet("https://ltseverydayyou.gitlab.io/Nameless-Admin/Source.lua")))();
-	runRemote("https://ltseverydayyou.gitlab.io/Nameless-Admin/NA%20testing.lua")
+	--(loadstring(game:HttpGet("https://ltseverydayyou.github.io/Nameless-Admin/Source.lua")))();
+	runRemote("https://ltseverydayyou.github.io/Nameless-Admin/NA%20testing.lua")
 end)
 safeCall(function()
 	local function setupCharacter(c)
@@ -888,6 +888,6 @@ safeCall(function()
 			IconsOff = Color3.fromRGB(100, 100, 100),
 			Fade = false,
 		}
-		runRemote("https://ltseverydayyou.gitlab.io/uuuuuuu/CodexClickbait.lua")
+		runRemote("https://ltseverydayyou.github.io/uuuuuuu/CodexClickbait.lua")
 	end
 end)]]

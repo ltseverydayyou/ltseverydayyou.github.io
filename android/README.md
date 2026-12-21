@@ -2,7 +2,7 @@
 
 Package/application ID: `ltseverydayyou.dungeon`
 
-The app is a WebView wrapper around `https://ltseverydayyou.gitlab.io/`. Because it loads the live GitLab Pages site, changes to the root `index.html` appear in the app without requiring users to reinstall the APK.
+The app is a WebView wrapper around `https://ltseverydayyou.github.io/`. Because it loads the live GitHub Pages site, changes to the root `index.html` appear in the app without requiring users to reinstall the APK.
 
 The GitHub Actions workflow also rebuilds and publishes an APK whenever `index.html`, the Android project, or the workflow itself changes.
 

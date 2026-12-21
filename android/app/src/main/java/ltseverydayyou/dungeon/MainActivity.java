@@ -27,9 +27,9 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public final class MainActivity extends Activity {
-    private static final String HOME_URL = "https://ltseverydayyou.gitlab.io/";
+    private static final String HOME_URL = "https://ltseverydayyou.github.io/";
     private static final String RELEASE_API = "https://api.github.com/repos/ltseverydayyou/ltseverydayyou.github.io/releases/tags/dungeon-1.1";
-    private static final String RELEASE_PAGE = "https://gitlab.com/ltseverydayyou/ltseverydayyou.gitlab.io/-/tags/dungeon-1.1";
+    private static final String RELEASE_PAGE = "https://github.com/ltseverydayyou/ltseverydayyou.github.io/releases/tag/dungeon-1.1";
     private static final String PROFILE_ALIAS = "ltseverydayyou.dungeon.ProfileIcon";
     private static final String DARK_ALIAS = "ltseverydayyou.dungeon.DarkIcon";
     private static final String LIGHT_ALIAS = "ltseverydayyou.dungeon.LightIcon";
