@@ -1,0 +1,1308 @@
+{
+  "fetchedAt": "2026-12-20T16:33:16.408Z",
+  "data": [
+    {
+      "_id": "67d6005efa8c791236079278",
+      "title": "Potassium",
+      "version": "2.7.5",
+      "updatedDate": "12/19/2026 at 5:31 PM UTC",
+      "uncStatus": true,
+      "free": false,
+      "detected": true,
+      "rbxversion": "version-c1f9d027352b4852",
+      "updateStatus": true,
+      "websitelink": "https://www.potassium.pro/",
+      "discordlink": "https://discord.com/invite/potassium",
+      "beta": false,
+      "platform": "Windows",
+      "extype": "wexecutor",
+      "roleId": "1350595821728698388",
+      "purchaselink": "https://bloxproducts.com/?affiliate_key=weao#Potassium",
+      "index": 2,
+      "cost": "$22.99 Lifetime",
+      "decompiler": true,
+      "multiInject": true,
+      "suncPercentage": 100,
+      "uncPercentage": 99,
+      "sunc": {
+        "suncScrap": "H6t0H3yvle51vF78",
+        "suncKey": "sR7wwmA8U3dNIiLGx1NBEaIPvEMUpJ43"
+      },
+      "__v": 1,
+      "recommendedReason": {
+        "features": []
+      },
+      "clientmods": true,
+      "trackerId": "WEAO00393718",
+      "slug": {
+        "fullDescription": "Potassium is a lifetime premium Windows script executor costing $22.99, featuring: \n\n* Simple, clean executor interface/internal executor\n* 100% sUNC\n* Fast updates under normal Roblox update conditions\n* Comes with a Decompiler built in and supports Multi-Instance\n\n! Things to keep in mind: \n\n! This exploit uses **kernel-level injection**, meaning that after using it, you will need to restart your PC to play games with kernel-level anticheats. This could also cause rare issues you wouldn’t normally see on a user-mode executor (BSODs, weird memory errors, etc.).\n\n! This exploit has been **detected** in the past due to certain exploit functions, but those functions have been fixed. You should still keep this in mind when testing sUNC scores.\n\nOtherwise, this exploit is a very good deal compared to other subscription-based exploits. A good exploit environment for developers on a budget. Offers decent stability for most users, but for the best experience, we recommend using [Windows 11](https://www.microsoft.com/en-us/software-download/windows11).",
+        "logo": "https://cdn.weao.gg/slug/potassium/logo.png",
+        "owner": "perm, v03",
+        "screenshots": [
+          "https://cdn.weao.gg/slug/potassium/screenshot1.png",
+          "https://cdn.weao.gg/slug/potassium/screenshot2.png",
+          "https://cdn.weao.gg/slug/potassium/screenshot3.png",
+          "https://cdn.weao.gg/slug/potassium/screenshot4.png",
+          "https://cdn.weao.gg/slug/potassium/screenshot5.png",
+          "https://cdn.weao.gg/slug/potassium/screenshot6.png"
+        ]
+      },
+      "hasIssues": false,
+      "detectionReason": "Last banwave: June 1st",
+      "raknet": true,
+      "unknown": false,
+      "possibleBanwave": false
+    },
+    {
+      "_id": "680ab721b50548f01fd62715",
+      "title": "Photon",
+      "version": "7.6",
+      "updatedDate": "12/19/2026 at 12:56 AM UTC",
+      "uncStatus": false,
+      "free": false,
+      "detected": false,
+      "rbxversion": "version-c1f9d027352b4852",
+      "updateStatus": true,
+      "websitelink": "https://photons.solutions/",
+      "discordlink": "https://discord.gg/vro",
+      "purchaselink": "https://photons.solutions/buy/photon-external/",
+      "beta": false,
+      "platform": "Windows",
+      "extype": "wexternal",
+      "roleId": "1365085484455428147",
+      "index": 7,
+      "elementCertified": true,
+      "cost": "$22.99 Lifetime",
+      "__v": 1,
+      "recommendedReason": {
+        "features": []
+      },
+      "trackerId": "WEAO6c35cab4",
+      "slug": {
+        "fullDescription": "No description currently available. Check back soon!"
+      }
+    },
+    {
+      "_id": "67c8a2cb376f9e598b466705",
+      "title": "SirHurt",
+      "version": "V5.487",
+      "updatedDate": "12/19/2026 at 1:14 AM UTC",
+      "uncStatus": true,
+      "free": false,
+      "detected": true,
+      "rbxversion": "version-c1f9d027352b4852",
+      "updateStatus": true,
+      "websitelink": "https://sirhurt.net",
+      "discordlink": "https://discord.gg/CPKvWTgFdV",
+      "purchaselink": "https://sirhurt.net/#purchase",
+      "beta": false,
+      "platform": "Windows",
+      "extype": "wexecutor",
+      "roleId": "1316611609988300860",
+      "index": 13,
+      "unlinked": false,
+      "elementCertified": true,
+      "cost": "$2.80 Weekly",
+      "decompiler": true,
+      "multiInject": true,
+      "suncPercentage": 100,
+      "uncPercentage": 99,
+      "sunc": {
+        "suncScrap": "VQZS8tU1Lh4wFmXZ",
+        "suncKey": "ujbP8LPdMQcaSKWCFeGw2u3HadpgAnOI"
+      },
+      "__v": 1,
+      "recommendedReason": {
+        "features": []
+      },
+      "clientmods": true,
+      "trackerId": "WEAO5caeb4a7",
+      "slug": {
+        "fullDescription": "No description currently available. Check back soon!",
+        "logo": "https://cdn.weao.gg/slug/sirhurt/logo.png",
+        "owner": "spook",
+        "screenshots": [
+          "https://cdn.weao.gg/slug/sirhurt/screenshot1.png",
+          "https://cdn.weao.gg/slug/sirhurt/screenshot2.png",
+          "https://cdn.weao.gg/slug/sirhurt/screenshot3.png",
+          "https://cdn.weao.gg/slug/sirhurt/screenshot4.png"
+        ]
+      },
+      "raknet": true
+    },
+    {
+      "_id": "6705f74ed02338b4f68f9c62",
+      "title": "Matrix Hub",
+      "version": "v3",
+      "updatedDate": "12/19/2026 at 2:21 AM UTC",
+      "uncStatus": false,
+      "free": false,
+      "detected": false,
+      "rbxversion": "version-c1f9d027352b4852",
+      "updateStatus": true,
+      "websitelink": "https://matrixhubs.shop/",
+      "discordlink": "https://matrixhub.xyz/discord.html",
+      "beta": false,
+      "platform": "Windows",
+      "extype": "wexternal",
+      "roleId": "1293413270388215879",
+      "index": 5,
+      "purchaselink": "https://rsware.store/products/matrix-hub-roblox-external-win-10--11?ref=weao",
+      "elementCertified": false,
+      "cost": "$4.99 Lifetime",
+      "__v": 1,
+      "recommendedReason": {
+        "features": []
+      },
+      "trackerId": "WEAO6ee0e3b5",
+      "slug": {
+        "fullDescription": "No description currently available. Check back soon!"
+      }
+    },
+    {
+      "_id": "6894154c96ca0886daa514bb",
+      "title": "Melatonin",
+      "version": "1.4.4l",
+      "updatedDate": "12/09/2025 at 12:05 AM UTC",
+      "uncStatus": false,
+      "free": false,
+      "detected": false,
+      "rbxversion": "version-5aed1822f52c4b03",
+      "updateStatus": false,
+      "websitelink": "https://melatonin.win/",
+      "discordlink": "https://discord.gg/rcTdg9wbVa",
+      "purchaselink": "https://melatonin.win/index.php?account/upgrades",
+      "beta": false,
+      "platform": "Windows",
+      "extype": "wexternal",
+      "roleId": "1402846882216149012",
+      "index": 5,
+      "elementCertified": true,
+      "cost": "$9.99 Monthly (Private)",
+      "__v": 1,
+      "private": true,
+      "recommendedReason": {
+        "features": []
+      },
+      "trackerId": "WEAO4e37a618",
+      "hidden": true,
+      "slug": {
+        "fullDescription": "No description currently available. Check back soon!"
+      }
+    },
+    {
+      "_id": "69a4acadfa8a3af13c8930a9",
+      "title": "Opiumware",
+      "version": "v3.0.0",
+      "updatedDate": "12/15/2026 at 5:40 AM UTC",
+      "uncStatus": true,
+      "free": true,
+      "detected": false,
+      "rbxversion": "version-b09c93298b5d4cd1",
+      "updateStatus": false,
+      "websitelink": "https://use.opiumware.today/",
+      "discordlink": "https://discord.gg/opiumware",
+      "beta": false,
+      "platform": "Mac",
+      "roleId": "1408520149325189140",
+      "index": 3,
+      "extype": "mexecutor",
+      "decompiler": true,
+      "multiInject": true,
+      "suncPercentage": 100,
+      "uncPercentage": 99,
+      "sunc": {
+        "suncScrap": "yLq8g5dWi6OModL6",
+        "suncKey": "Rjn069qzE2DALwiJFN82eTj3kn3JUmqs"
+      },
+      "__v": 1,
+      "recommendedReason": {
+        "features": []
+      },
+      "purchaselink": "",
+      "keysystem": false,
+      "trackerId": "WEAO442fb725",
+      "slug": {
+        "fullDescription": "",
+        "logo": "https://cdn.weao.gg/slug/opiumware/logo.png",
+        "owner": "norby",
+        "screenshots": [
+          "https://cdn.weao.gg/slug/opiumware/screenshot1.png"
+        ]
+      },
+      "hidden": false,
+      "raknet": true
+    },
+    {
+      "_id": "69cace8670a25244103ea819",
+      "title": "Lynx",
+      "version": "2.751",
+      "updatedDate": "12/19/2026 at 1:15 AM UTC",
+      "uncStatus": true,
+      "free": false,
+      "detected": true,
+      "rbxversion": "version-c1f9d027352b4852",
+      "updateStatus": true,
+      "discordlink": "https://discord.gg/getlynx",
+      "beta": false,
+      "platform": "Windows",
+      "extype": "wexecutor",
+      "roleId": "1484755192141578321",
+      "index": 6,
+      "unlinked": false,
+      "elementCertified": false,
+      "cost": "$14.99 Lifetime",
+      "decompiler": true,
+      "multiInject": true,
+      "suncPercentage": 100,
+      "uncPercentage": 99,
+      "sunc": {
+        "suncScrap": "NnqoAm6x2mMpwvyi",
+        "suncKey": "HQfS0tCjYBM0lpTacseWOQvmouTs8qWW"
+      },
+      "__v": 1,
+      "recommendedReason": {
+        "features": []
+      },
+      "longestRunning": true,
+      "clientmods": true,
+      "trackerId": "WEAOmhg67xtg",
+      "hidden": false,
+      "slug": {
+        "fullDescription": "Lynx is a budget-friendly premium Windows script executor priced at $14.99 lifetime, featuring:\n\n* Working Multi-Instance\n* Custom Decompiler\n* Full RakNet library support\n* 100% sUNC\n* Fast updates under normal Roblox update conditions\n\n! Things to keep in mind:\n\n! Lynx has quickly gained attention in the exploiting community, with some users claiming it performs better than Potassium while being about $8 cheaper, making it an obvious great choice for newer exploiters on a budget and experienced script developers, thanks to its good environment.\n\n! Lynx is a rebrand of Cosmic, continuing its development under a new executor name.",
+        "logo": "https://cdn.weao.gg/slug/lynx/logo.png",
+        "owner": "savage",
+        "screenshots": [
+          "https://cdn.weao.gg/slug/lynx/screenshot1.png",
+          "https://cdn.weao.gg/slug/lynx/screenshot2.png",
+          "https://cdn.weao.gg/slug/lynx/screenshot3.png",
+          "https://cdn.weao.gg/slug/lynx/screenshot4.png",
+          "https://cdn.weao.gg/slug/lynx/screenshot5.png",
+          "https://cdn.weao.gg/slug/lynx/screenshot6.png"
+        ]
+      },
+      "hasIssues": false,
+      "raknet": true,
+      "websitelink": "https://getlynx.gg",
+      "purchaselink": "https://lunor.wtf/product/lynx?a=weao"
+    },
+    {
+      "_id": "6a5095abbb457d55d62f8061",
+      "title": "Real",
+      "version": "3.4.3",
+      "updatedDate": "12/16/2026 at 5:55 PM UTC",
+      "uncStatus": true,
+      "free": true,
+      "detected": true,
+      "rbxversion": "version-dd5930ab197f4590",
+      "updateStatus": false,
+      "discordlink": "https://discord.gg/projectreal",
+      "beta": false,
+      "platform": "Windows",
+      "extype": "wexecutor",
+      "roleId": "1525024535924178964",
+      "index": 7,
+      "decompiler": true,
+      "multiInject": true,
+      "raknet": true,
+      "suncPercentage": 100,
+      "uncPercentage": 99,
+      "sunc": {
+        "suncScrap": "kYPeSWVI8fhm05fJ",
+        "suncKey": "R0izzkjobxJm7nKFUm5OrGFoplENSVJY"
+      },
+      "__v": 1,
+      "recommendedReason": {
+        "features": []
+      },
+      "clientmods": true,
+      "trackerId": "WEAO4a1f93j6",
+      "hasIssues": false,
+      "websitelink": "https://realest.gg",
+      "purchaselink": "https://rcheatz.com/product?id=real&ref=weao",
+      "keysystem": true,
+      "hidden": false,
+      "slug": {
+        "fullDescription": "Real is a freemium Windows script executor with weekly keys costing only $2.99, featuring:\n\n* 100% sUNC\n* Clean and modern user interface\n* Multi-Instance support\n* Cloud script support\n* Alt Generator built in\n* Integrated Account Manager\n* Customizable themes and presets\n* Fast updates under normal Roblox update conditions",
+        "logo": "https://cdn.weao.gg/slug/real/logo.png",
+        "owner": "Bytecode, marko, 0x108",
+        "screenshots": [
+          "https://cdn.weao.gg/slug/real/screenshot1.png",
+          "https://cdn.weao.gg/slug/real/screenshot2.png",
+          "https://cdn.weao.gg/slug/real/screenshot3.png",
+          "https://cdn.weao.gg/slug/real/screenshot4.png",
+          "https://cdn.weao.gg/slug/real/screenshot5.png"
+        ]
+      }
+    },
+    {
+      "_id": "66633ac4b29bacaa7a568fdc",
+      "title": "Solara",
+      "version": "0.1.9b",
+      "updatedDate": "12/19/2026 at 2:59 AM UTC",
+      "uncStatus": true,
+      "free": true,
+      "detected": true,
+      "rbxversion": "version-c1f9d027352b4852",
+      "updateStatus": true,
+      "websitelink": "https://getsolara.dev",
+      "discordlink": "https://getsolara.dev/discord",
+      "beta": false,
+      "platform": "Windows",
+      "extype": "wexecutor",
+      "roleId": "1247914099866603611",
+      "index": 14,
+      "elementCertified": true,
+      "decompiler": true,
+      "multiInject": true,
+      "suncPercentage": 59,
+      "uncPercentage": 66,
+      "__v": 1,
+      "recommendedReason": {
+        "features": []
+      },
+      "clientmods": true,
+      "sunc": {
+        "suncScrap": "SrFxKaJ6h4cLrJHp",
+        "suncKey": "B9Q5WC3qxlXPQ9wHov8TTBwqddwejbzt"
+      },
+      "trackerId": "WEAO1af938a2",
+      "slug": {
+        "logo": "https://cdn.weao.gg/slug/solara/logo.png",
+        "owner": "quivings",
+        "fullDescription": "Solara is a free external Windows script executor, featuring: \n\n* No key system, only advertisements to download the bootstrapper/portable download\n* 59% sUNC \n* Often, one of the first exploits to update under normal Roblox update conditions\n* Comes with [Konstant Decompiler](https://discord.com/invite/konstant-tm-tm-lykooking-tm-krack-tm-tm-tm-tm-1277806964356939837) and supports Multi-Instance\n* Easy-to-use interface for new exploiters\n\nSolara has built a great reputation since its release as one of the first external Roblox executors to hit the market, and has been steadily receiving updates for over a year!\n\n! Things to keep in mind: \n\n! Due to the nature of being an **external executor** (Doesn’t inject internally), Solara lacks exploit functions that many scripts use. If you are looking to develop scripts or use scripts with more advanced features, you’ll need to use another executor. But overall, for basic use, Solara serves its purpose very well.",
+        "screenshots": [
+          "https://cdn.weao.gg/slug/solara/screenshot1.png",
+          "https://cdn.weao.gg/slug/solara/screenshot2.png",
+          "https://cdn.weao.gg/slug/solara/screenshot3.png",
+          "https://cdn.weao.gg/slug/solara/screenshot4.png"
+        ]
+      }
+    },
+    {
+      "_id": "662ae7576238b7f2082f253b",
+      "title": "Wave",
+      "version": "NEW-1.6.6_RC4",
+      "updatedDate": "12/19/2026 at 6:21 PM UTC",
+      "uncStatus": true,
+      "free": false,
+      "detected": true,
+      "rbxversion": "version-c1f9d027352b4852",
+      "updateStatus": true,
+      "websitelink": "https://getwave.gg",
+      "discordlink": "https://discord.gg/rARhPpN7fY",
+      "beta": false,
+      "platform": "Windows",
+      "extype": "wexecutor",
+      "roleId": "1229897920673746974",
+      "index": 3,
+      "unlinked": false,
+      "purchaselink": "https://bloxproducts.com/?affiliate_key=weao#Wave",
+      "elementCertified": false,
+      "cost": "$4.99 Weekly",
+      "decompiler": true,
+      "multiInject": true,
+      "suncPercentage": 100,
+      "uncPercentage": 99,
+      "sunc": {
+        "suncScrap": "SMV0KdKTvhmLZuGi",
+        "suncKey": "s8i1132D4pfCFYCOHnUYRe0xBsQsiRop"
+      },
+      "__v": 1,
+      "recommendedReason": {
+        "features": []
+      },
+      "longestRunning": true,
+      "clientmods": true,
+      "trackerId": "WEAO2c8e5827",
+      "hidden": false,
+      "slug": {
+        "fullDescription": "Wave is a premium Windows script executor costing **$4.99 weekly**, featuring:\n\n* Clean and modern executor interface\n* 100% sUNC\n* Built-in Decompiler\n* Built-in Multi-Instance\n* Full RakNet library support\n* Wave MCP integration (Connects AI clients such as Claude, Cursor, Codex, and Wave AI)\n* Decent reputation\n* Fast updates under normal Roblox update conditions\n\nWave is one of the oldest premium exploits still available on the market (dating back to KRAMPUS.GG), although a different team now develops Wave.\n\n! Things to keep in mind: \n\n! The experience of using this executor has significantly improved due to the **new developers** working on it (not the same developers from 2025), they have proven to be able to consistently update fast under normal Roblox update conditions along with adding new features.",
+        "logo": "https://cdn.weao.gg/slug/wave/logo.png",
+        "owner": "Wave Team",
+        "screenshots": [
+          "https://cdn.weao.gg/slug/wave/screenshot1.png",
+          "https://cdn.weao.gg/slug/wave/screenshot2.png",
+          "https://cdn.weao.gg/slug/wave/screenshot3.png",
+          "https://cdn.weao.gg/slug/wave/screenshot4.png",
+          "https://cdn.weao.gg/slug/wave/screenshot5.png"
+        ]
+      },
+      "detectionReason": "Last banwave: May 26",
+      "raknet": true
+    },
+    {
+      "_id": "66837bf003fe5828bec91bc5",
+      "title": "DX9WARE V2",
+      "version": "1.1.234",
+      "updatedDate": "12/19/2026 at 1:11 AM UTC",
+      "uncStatus": false,
+      "free": false,
+      "detected": false,
+      "rbxversion": "version-c1f9d027352b4852",
+      "updateStatus": true,
+      "websitelink": "https://cultofintellect.com/",
+      "discordlink": "https://discord.gg/coi",
+      "purchaselink": "https://cultofintellect.com/dx9ware#pricing",
+      "beta": false,
+      "platform": "Windows",
+      "extype": "wexternal",
+      "roleId": "1257546124844208208",
+      "index": 9,
+      "elementCertified": true,
+      "cost": "$15 Lifetime",
+      "__v": 1,
+      "recommendedReason": {
+        "features": []
+      },
+      "trackerId": "WEAO1181f437",
+      "slug": {
+        "fullDescription": "No description currently available. Check back soon!"
+      }
+    },
+    {
+      "_id": "67576d22d9181811c292bb79",
+      "title": "Volt",
+      "version": "1.4.2.1",
+      "updatedDate": "12/19/2026 at 9:04 AM UTC",
+      "uncStatus": true,
+      "free": false,
+      "detected": true,
+      "rbxversion": "version-c1f9d027352b4852",
+      "updateStatus": true,
+      "websitelink": "https://volt.rs/",
+      "discordlink": "https://discord.com/invite/voltbz",
+      "beta": false,
+      "platform": "Windows",
+      "extype": "wexecutor",
+      "roleId": "1315805336732569670",
+      "purchaselink": "https://rcheatz.com/product?id=volt&ref=weao",
+      "index": 1,
+      "elementCertified": false,
+      "cost": "$5.99 Weekly",
+      "decompiler": true,
+      "multiInject": true,
+      "suncPercentage": 100,
+      "uncPercentage": 99,
+      "sunc": {
+        "suncScrap": "9X48vcVUIIuQ9uLZ",
+        "suncKey": "s80hJiPo3hUMKp4zhumXgjovxoBmi1DP"
+      },
+      "__v": 1,
+      "recommendedReason": {
+        "features": []
+      },
+      "hidden": false,
+      "trackerId": "WEAO0fc0936f",
+      "slug": {
+        "fullDescription": "Volt (previously AWP.GG) is a premium Windows script executor costing $5.99 weekly, featuring: \n\n* Working Hyperion Emulation\n* VSCode IDE Style UI\n* 100% sUNC\n* Optimized Multi-Instance (Be sure to check out Volt’s tiers or consider purchasing the farmer package directly on [VOLT.RS](https://volt.rs), as they have an instance cap on their normal tiers!)\n* Fast updates under normal Roblox update conditions\n* Comes with a Account Manager built in\n* Comes with a Decompiler built in\n\n! Things to keep in mind: \n\n! While under the AWP.GG name, this exploit had a **long downtime period**, but after rebranding (And possibly switching developers), all existing users were compensated, and it has been reliably updating ever since. ",
+        "logo": "https://cdn.weao.gg/slug/volt/logo.png",
+        "owner": "Volt Team",
+        "screenshots": [
+          "https://cdn.weao.gg/slug/volt/screenshot1.png",
+          "https://cdn.weao.gg/slug/volt/screenshot2.png",
+          "https://cdn.weao.gg/slug/volt/screenshot3.png",
+          "https://cdn.weao.gg/slug/volt/screenshot4.png",
+          "https://cdn.weao.gg/slug/volt/screenshot5.png"
+        ]
+      },
+      "clientmods": true,
+      "hasIssues": false,
+      "detectionReason": "Last banwave: March 6-18th",
+      "raknet": true,
+      "unknownDetection": false
+    },
+    {
+      "_id": "680eaddf8b44717c060fcf8d",
+      "title": "Velocity",
+      "version": "1.7.4",
+      "updatedDate": "12/16/2026 at 12:32 PM UTC",
+      "uncStatus": true,
+      "free": true,
+      "detected": true,
+      "rbxversion": "version-dd5930ab197f4590",
+      "updateStatus": false,
+      "discordlink": "https://discord.com/invite/velocityide",
+      "beta": false,
+      "platform": "Windows",
+      "extype": "wexecutor",
+      "roleId": "1366164709996363988",
+      "index": 12,
+      "elementCertified": true,
+      "decompiler": true,
+      "multiInject": true,
+      "suncPercentage": 100,
+      "uncPercentage": 99,
+      "sunc": {
+        "suncScrap": "yCeWcozoHLhM89G0",
+        "suncKey": "NsIbQGOwJFz7vyJRfy0cb3HDeattt0aT"
+      },
+      "__v": 1,
+      "recommendedReason": {
+        "features": []
+      },
+      "clientmods": true,
+      "trackerId": "WEAO4a1e0747",
+      "slug": {
+        "fullDescription": "",
+        "logo": "https://cdn.weao.gg/slug/velocity/logo.png",
+        "owner": "CG",
+        "screenshots": [
+          "https://cdn.weao.gg/slug/velocity/screenshot1.png",
+          "https://cdn.weao.gg/slug/velocity/screenshot2.png",
+          "https://cdn.weao.gg/slug/velocity/screenshot3.png",
+          "https://cdn.weao.gg/slug/velocity/screenshot4.png",
+          "https://cdn.weao.gg/slug/velocity/screenshot5.png"
+        ]
+      },
+      "hasIssues": false,
+      "websitelink": "https://realvelocity.xyz/",
+      "keysystem": true
+    },
+    {
+      "_id": "66ee1eafe70ddffe81ca0f0b",
+      "title": "Delta",
+      "version": "2.729.840",
+      "updatedDate": "06/08/2026 at 7:11 PM UTC",
+      "uncStatus": true,
+      "free": true,
+      "detected": true,
+      "rbxversion": "2.729.840",
+      "updateStatus": true,
+      "websitelink": "https://deltaexploits.gg/",
+      "discordlink": "https://discord.gg/deltax",
+      "beta": false,
+      "platform": "Android",
+      "extype": "aexecutor",
+      "roleId": "1233149769677930546",
+      "index": 1,
+      "unlinked": true,
+      "decompiler": true,
+      "suncPercentage": 100,
+      "uncPercentage": 99,
+      "sunc": {
+        "suncKey": "9BRz1IBo7t8vVBaHgnaOZ1xRDNNtdAF9",
+        "suncScrap": "ju715lqo46qpiR1c"
+      },
+      "__v": 1,
+      "recommendedReason": {
+        "features": []
+      },
+      "keysystem": true,
+      "trackerId": "WEAO74bee327",
+      "slug": {
+        "fullDescription": "No description currently available. Check back soon!",
+        "logo": "https://cdn.weao.gg/slug/delta/logo.png",
+        "owner": "lxnny, mlemix",
+        "screenshots": [
+          "https://cdn.weao.gg/slug/delta/screenshot1.png",
+          "https://cdn.weao.gg/slug/delta/screenshot2.png",
+          "https://cdn.weao.gg/slug/delta/screenshot3.png",
+          "https://cdn.weao.gg/slug/delta/screenshot4.png"
+        ]
+      },
+      "raknet": true,
+      "clientmods": true,
+      "purchaselink": "https://rcheatz.com/product?id=delta&ref=weao"
+    },
+    {
+      "_id": "681baa53ab565e11d3feba0e",
+      "title": "Volcano",
+      "version": "v3.2.15.3",
+      "updatedDate": "12/20/2026 at 4:54 AM UTC",
+      "uncStatus": true,
+      "free": true,
+      "detected": true,
+      "rbxversion": "version-c1f9d027352b4852",
+      "updateStatus": true,
+      "websitelink": "https://volcano.wtf",
+      "discordlink": "https://volcano.wtf/discord.html",
+      "beta": false,
+      "platform": "Windows",
+      "extype": "wexecutor",
+      "roleId": "1361806029255348224",
+      "index": 10,
+      "unlinked": false,
+      "decompiler": true,
+      "multiInject": true,
+      "suncPercentage": 96,
+      "uncPercentage": 99,
+      "sunc": {
+        "suncScrap": "Hi3PrRpwKCKQfSRI",
+        "suncKey": "zqg8jFsm4mqESnp6hvgSHw1MIrj2vOcT"
+      },
+      "__v": 1,
+      "recommendedReason": {
+        "features": []
+      },
+      "keysystem": true,
+      "clientmods": true,
+      "trackerId": "WEAO57c866d0",
+      "slug": {
+        "fullDescription": "Volcano is a free Windows script executor developed by Co, featuring:\n\n* Clean executor interface\n* 96% sUNC\n* Decent update speed under normal Roblox update conditions\n* Built-in Decompiler\n* Built-in Multi-Instance\n* Keysystem-based access\n\n! Things to keep in mind:\n\n! Previously, Volcano operated under the name **Electron** (the same one from **Pre-Hyperion/UWP**) before being rebranded. It went through multiple releases post-Hyperion and experienced several banwaves. Existing Electron customers were compensated with Lifetime Volcano keys. Since then, Volcano has continued consistent development.",
+        "logo": "https://cdn.weao.gg/slug/volcano/logo.png",
+        "owner": "(Co)",
+        "screenshots": [
+          "https://cdn.weao.gg/slug/volcano/screenshot1.png",
+          "https://cdn.weao.gg/slug/volcano/screenshot2.png",
+          "https://cdn.weao.gg/slug/volcano/screenshot3.png"
+        ]
+      },
+      "hidden": false,
+      "purcselink": "https://gckeys.cc/product?slug=volcano-executor&ref=weao"
+    },
+    {
+      "_id": "68899ac3e376f58c849e0e68",
+      "title": "Delta",
+      "version": "2.729.838",
+      "updatedDate": "06/17/2026 at 3:29 PM UTC",
+      "uncStatus": true,
+      "free": true,
+      "detected": true,
+      "rbxversion": "2.729.838",
+      "updateStatus": false,
+      "websitelink": "https://deltaexploits.gg/",
+      "discordlink": "https://discord.gg/deltax",
+      "beta": false,
+      "platform": "iOS",
+      "extype": "iexecutor",
+      "roleId": "1399967143814107177",
+      "index": 1,
+      "unlinked": true,
+      "decompiler": true,
+      "suncPercentage": 98,
+      "uncPercentage": 99,
+      "sunc": {
+        "suncKey": "h2S1OYbqEiXsRFP4aG8ZahcZnuUCnbRH",
+        "suncScrap": "Sto59GUbOXjdO1Je"
+      },
+      "__v": 1,
+      "recommendedReason": {
+        "features": []
+      },
+      "keysystem": true,
+      "trackerId": "WEAO719ba76e",
+      "slug": {
+        "fullDescription": "No description currently available. Check back soon!",
+        "logo": "https://cdn.weao.gg/slug/delta/logo.png",
+        "owner": "lxnny, mlemix",
+        "screenshots": [
+          "https://cdn.weao.gg/slug/delta/screenshot1.png",
+          "https://cdn.weao.gg/slug/delta/screenshot2.png",
+          "https://cdn.weao.gg/slug/delta/screenshot3.png",
+          "https://cdn.weao.gg/slug/delta/screenshot4.png"
+        ]
+      },
+      "raknet": true,
+      "clientmods": true,
+      "purchaselink": "https://rcheatz.com/product?id=delta&ref=weao"
+    },
+    {
+      "_id": "688c1b3ccc42af0ea95977e3",
+      "title": "Serotonin",
+      "version": "v2",
+      "updatedDate": "12/19/2026 at 12:47 AM UTC",
+      "uncStatus": false,
+      "free": false,
+      "detected": false,
+      "rbxversion": "version-c1f9d027352b4852",
+      "updateStatus": true,
+      "websitelink": "https://www.serotonin.win/",
+      "discordlink": "https://discord.com/invite/serotonin",
+      "purchaselink": "https://bloxproducts.com/r/weao#Serotonin",
+      "beta": false,
+      "platform": "Windows",
+      "extype": "wexternal",
+      "roleId": "1400651901103640576",
+      "index": 1,
+      "elementCertified": true,
+      "cost": "$9.49 Monthly",
+      "__v": 1,
+      "recommendedReason": {
+        "features": []
+      },
+      "trackerId": "WEAO30580ddb",
+      "slug": {
+        "fullDescription": "No description currently available. Check back soon!",
+        "logo": "https://cdn.weao.gg/slug/serotonin/logo.png",
+        "owner": "fope, Auti",
+        "screenshots": [
+          ""
+        ]
+      }
+    },
+    {
+      "_id": "66a679cc5b36b46c9327b0a7",
+      "title": "Synapse Z",
+      "version": "1.0.4.1",
+      "updatedDate": "12/08/2026 at 3:16 PM UTC",
+      "uncStatus": true,
+      "free": false,
+      "detected": true,
+      "rbxversion": "version-a6be0dc9d0dd480e",
+      "updateStatus": false,
+      "websitelink": "https://z.synapse.do",
+      "discordlink": "https://discord.gg/synz",
+      "beta": false,
+      "platform": "Windows",
+      "extype": "wexecutor",
+      "roleId": "1267164077503811686",
+      "purchaselink": "https://robloxcheatz.com/product?id=synapsez&ref=weao",
+      "index": 8,
+      "elementCertified": true,
+      "cost": "$3.99 Weekly",
+      "decompiler": true,
+      "multiInject": true,
+      "suncPercentage": 98,
+      "uncPercentage": 99,
+      "__v": 1,
+      "recommendedReason": {
+        "features": []
+      },
+      "slug": {
+        "fullDescription": "No description currently available. Check back soon!",
+        "logo": "https://cdn.weao.gg/slug/synapsez/logo.png",
+        "owner": "GRH",
+        "screenshots": [
+          "https://cdn.weao.gg/slug/synapsez/screenshot1.png",
+          "https://cdn.weao.gg/slug/synapsez/screenshot2.png",
+          "https://cdn.weao.gg/slug/synapsez/screenshot3.png",
+          "https://cdn.weao.gg/slug/synapsez/screenshot4.png",
+          "https://cdn.weao.gg/slug/synapsez/screenshot5.png",
+          "https://cdn.weao.gg/slug/synapsez/screenshot6.png"
+        ]
+      },
+      "hidden": false,
+      "trackerId": "WEAO228206d0",
+      "clientmods": true,
+      "sunc": {
+        "suncScrap": "8JTQe9A4s8f8h62r",
+        "suncKey": "MURIaZyu8xxsYhmVdK4i1kmnfTQofi3x"
+      },
+      "raknet": true,
+      "hasIssues": false
+    },
+    {
+      "_id": "6949f6f40260ad9e36c736ff",
+      "title": "Vega X",
+      "version": "2.734.917",
+      "updatedDate": "08/22/2026 at 4:53 PM UTC",
+      "uncStatus": true,
+      "free": true,
+      "detected": true,
+      "rbxversion": "2.734.917",
+      "updateStatus": false,
+      "websitelink": "https://www.vegax.gg",
+      "discordlink": "https://www.vegax.gg/discord.html",
+      "beta": false,
+      "platform": "Android",
+      "extype": "aexecutor",
+      "roleId": "1452841448084082930",
+      "index": 3,
+      "unlinked": true,
+      "purchaselink": "https://www.vegax.gg/sellix.html",
+      "uncPercentage": 98,
+      "decompiler": true,
+      "__v": 1,
+      "recommendedReason": {
+        "features": []
+      },
+      "keysystem": true,
+      "trackerId": "WEAO8c4f2b91",
+      "sunc": {
+        "suncScrap": "",
+        "suncKey": ""
+      },
+      "suncPercentage": 98,
+      "slug": {
+        "fullDescription": "No description currently available. Check back soon!"
+      },
+      "clientmods": true
+    },
+    {
+      "_id": "6a0ea99cfd26ad90bea624eb",
+      "title": "Lumen",
+      "version": "1.0.9",
+      "updatedDate": "12/16/2026 at 3:09 AM UTC",
+      "uncStatus": false,
+      "free": false,
+      "detected": false,
+      "rbxversion": "version-dd5930ab197f4590",
+      "updateStatus": false,
+      "websitelink": "https://getlumen.net/",
+      "discordlink": "https://discord.gg/U6RKvuEBDv",
+      "purchaselink": "https://bloxproducts.com/r/weao#Lumen",
+      "beta": false,
+      "platform": "Windows",
+      "extype": "wexternal",
+      "roleId": "1506909341410656376",
+      "index": 4,
+      "hidden": false,
+      "cost": "$9.99 Lifetime",
+      "__v": 1,
+      "recommendedReason": {
+        "features": []
+      },
+      "trackerId": "WEAO76ngr5y7",
+      "slug": {
+        "fullDescription": "No description currently available. Check back soon!"
+      }
+    },
+    {
+      "_id": "67e0d0d87d091e8f8b6d2a35",
+      "title": "Matcha",
+      "version": "v2",
+      "updatedDate": "12/19/2026 at 3:26 AM UTC",
+      "uncStatus": false,
+      "free": false,
+      "detected": false,
+      "rbxversion": "version-c1f9d027352b4852",
+      "updateStatus": true,
+      "websitelink": "https://matcha-latte.win/",
+      "discordlink": "https://discord.gg/VbJXKZmEw5",
+      "purchaselink": "https://bloxproducts.com/r/weao#Matcha",
+      "beta": false,
+      "platform": "Windows",
+      "extype": "wexternal",
+      "roleId": "1353570443461660693",
+      "index": 2,
+      "elementCertified": true,
+      "cost": "$9.99 Lifetime",
+      "__v": 1,
+      "recommendedReason": {
+        "features": []
+      },
+      "trackerId": "WEAO7650fcf2",
+      "slug": {
+        "fullDescription": "No description currently available. Check back soon!"
+      }
+    },
+    {
+      "_id": "679553cd2eea89d30d0dae57",
+      "title": "Xeno",
+      "version": "1.3.65",
+      "updatedDate": "12/19/2026 at 1:13 AM UTC",
+      "uncStatus": true,
+      "free": true,
+      "detected": true,
+      "rbxversion": "version-c1f9d027352b4852",
+      "updateStatus": true,
+      "websitelink": "https://www.xeno.onl/home",
+      "discordlink": "https://discord.gg/xe-no",
+      "platform": "Windows",
+      "extype": "wexecutor",
+      "roleId": "1332793088879497338",
+      "index": 15,
+      "decompiler": true,
+      "multiInject": true,
+      "suncPercentage": 40,
+      "uncPercentage": 84,
+      "__v": 1,
+      "recommendedReason": {
+        "features": []
+      },
+      "beta": false,
+      "clientmods": true,
+      "trackerId": "WEAO08b7927f",
+      "slug": {
+        "fullDescription": "Xeno is a free external Windows script executor, featuring: \n\n* No key system, only advertisements to download\n* 40% sUNC \n* Often, the **first** exploit to update under normal Roblox update conditions.\n* Comes with [Konstant Decompiler](https://discord.com/invite/konstant-tm-tm-lykooking-tm-krack-tm-tm-tm-tm-1277806964356939837) and supports Multi-Instance\n* Easy-to-use interface for new exploiters\n\nXeno has built a solid reputation, mostly blowing up for new exploit users. It does receive frequent updates, with new functions always being added, but, similarly to Solara, you’ll be limited in what you can use Xeno for.\n\n! Things to keep in mind: \n\n! Due to the nature of being an **external executor** (Doesn’t inject internally), Xeno lacks exploit functions that many scripts use. If you are looking to develop scripts or use scripts with more advanced features, you’ll need to use another executor. But overall, for basic use, Xeno serves its purpose very well.",
+        "logo": "https://cdn.weao.gg/slug/xeno/logo.png",
+        "owner": "Rizve",
+        "screenshots": [
+          "https://cdn.weao.gg/slug/xeno/screenshot1.png",
+          "https://cdn.weao.gg/slug/xeno/screenshot2.png",
+          "https://cdn.weao.gg/slug/xeno/screenshot3.png",
+          "https://cdn.weao.gg/slug/xeno/screenshot4.png",
+          "https://cdn.weao.gg/slug/xeno/screenshot5.png"
+        ]
+      },
+      "hidden": false,
+      "sunc": {
+        "suncScrap": "bHuVFBkI6jJaT0aX",
+        "suncKey": "c8yD77H6bDgnptRG0cX0kkVvNePVMBGO"
+      },
+      "hasIssues": false
+    },
+    {
+      "_id": "671411144ca6cb25603cc3b0",
+      "title": "Seliware",
+      "version": "2.4.9",
+      "updatedDate": "05/23/2026 at 8:21 AM UTC",
+      "uncStatus": true,
+      "free": false,
+      "detected": true,
+      "rbxversion": "version-4b6315bf1f0a4dbb",
+      "updateStatus": false,
+      "websitelink": "https://seliware.com",
+      "discordlink": "https://discord.com/invite/nzEggEE9vx",
+      "purchaselink": "https://robloxcheatz.com/product?id=51c9587f-4794-46ef-b6bf-2bd9f13c17d2&ref=weao",
+      "platform": "Windows",
+      "extype": "wexecutor",
+      "roleId": "1297289530361249945",
+      "index": 5,
+      "unlinked": false,
+      "elementCertified": true,
+      "cost": "$3.99 Weekly",
+      "decompiler": true,
+      "multiInject": true,
+      "suncPercentage": 100,
+      "uncPercentage": 99,
+      "sunc": {
+        "suncScrap": "xp0Bkq0p5udEX6Gr",
+        "suncKey": "sgj37rOugLaLg2Nqp1IHmdP2QYDZSW98"
+      },
+      "__v": 1,
+      "recommendedReason": {
+        "features": []
+      },
+      "clientmods": true,
+      "trackerId": "WEAO4916b797",
+      "slug": {
+        "fullDescription": "No description currently available. Check back soon!",
+        "logo": "https://cdn.weao.gg/slug/seliware/logo.png",
+        "owner": "Dx",
+        "screenshots": [
+          "https://cdn.weao.gg/slug/seliware/screenshot.png"
+        ]
+      },
+      "beta": false,
+      "raknet": true,
+      "detectionReason": "We have observed no bans after a weeks worth of testing.",
+      "hidden": true
+    },
+    {
+      "_id": "6907cafc4b9bde193883d902",
+      "title": "Severe",
+      "version": "v2",
+      "updatedDate": "11/13/2026 at 3:41 AM UTC",
+      "uncStatus": false,
+      "free": false,
+      "detected": false,
+      "rbxversion": "version-4ea8e85481e34f46",
+      "updateStatus": false,
+      "websitelink": "https://discord.gg/QaheZpKzsX",
+      "discordlink": "https://discord.gg/QaheZpKzsX",
+      "purchaselink": "https://bloxproducts.com/r/weao#Severe",
+      "beta": false,
+      "platform": "Windows",
+      "extype": "wexternal",
+      "roleId": "1434652536811556975",
+      "index": 3,
+      "elementCertified": true,
+      "cost": "$9.99 Lifetime",
+      "__v": 1,
+      "private": false,
+      "recommendedReason": {
+        "features": []
+      },
+      "trackerId": "WEAO4ef92j18",
+      "slug": {
+        "fullDescription": "No description currently available. Check back soon!"
+      }
+    },
+    {
+      "_id": "692794d789eb1e034ad699c3",
+      "title": "MacSploit",
+      "version": "749.1",
+      "updatedDate": "12/04/2026 at 11:15 AM UTC",
+      "uncStatus": true,
+      "free": false,
+      "detected": false,
+      "rbxversion": "version-b1d67a8b6a484cff",
+      "updateStatus": false,
+      "websitelink": "https://www.raptor.fun/",
+      "discordlink": "https://discord.gg/macsploit",
+      "beta": false,
+      "platform": "Mac",
+      "purchaselink": "https://bloxproducts.com/?affiliate_key=weao#MacSploit",
+      "extype": "mexecutor",
+      "roleId": "1233785272815194112",
+      "index": 2,
+      "elementCertified": true,
+      "cost": "$9.99 Lifetime",
+      "decompiler": true,
+      "multiInject": true,
+      "suncPercentage": 100,
+      "uncPercentage": 99,
+      "sunc": {
+        "suncScrap": "Ee3DrpP3KqoKtJg6",
+        "suncKey": "6arTEAXx9FPP17jQBmArBHRSn50AUEsh"
+      },
+      "__v": 1,
+      "recommendedReason": {
+        "features": []
+      },
+      "trackerId": "WEAO10179289",
+      "clientmods": true,
+      "slug": {
+        "fullDescription": "No description currently available. Check back soon!"
+      },
+      "raknet": true
+    },
+    {
+      "_id": "69f25c438d1db84cb50c8cfe",
+      "title": "Madium",
+      "version": "4.0.2",
+      "updatedDate": "12/20/2026 at 4:24 PM UTC",
+      "uncStatus": true,
+      "free": true,
+      "detected": true,
+      "rbxversion": "version-c1f9d027352b4852",
+      "updateStatus": true,
+      "discordlink": "https://discord.com/invite/olemad",
+      "beta": false,
+      "platform": "Windows",
+      "extype": "wexecutor",
+      "roleId": "1491890114723320098",
+      "index": 7,
+      "decompiler": true,
+      "multiInject": true,
+      "raknet": true,
+      "suncPercentage": 100,
+      "uncPercentage": 98,
+      "sunc": {
+        "suncScrap": "itclqwmStq450Yq6",
+        "suncKey": "u5sTWaLCPgSUsE6GV1b5kejBtX4Va6YF"
+      },
+      "__v": 1,
+      "recommendedReason": {
+        "features": []
+      },
+      "clientmods": true,
+      "trackerId": "WEAO4a1j38nv",
+      "hasIssues": false,
+      "hidden": false,
+      "websitelink": "https://getmadium.net/",
+      "detectionReason": "Last banwave: May 26",
+      "slug": {
+        "fullDescription": "Madium is a freemium Windows script executor with lifetime keys costing $19.99, featuring:\n\n* Working Hyperion Emulation\n* 100% sUNC\n* Custom Decompiler\n* Built-in Multi-Instance\n* Integrated Account Manager\n* AI MCP Integration (Controls the executor and Roblox, and can generate scripts for you)\n* Fast updates under normal Roblox update conditions",
+        "logo": "https://cdn.weao.gg/slug/madium/logo.png",
+        "owner": "Olemad",
+        "screenshots": [
+          "https://cdn.weao.gg/slug/madium/screenshot1.png",
+          "https://cdn.weao.gg/slug/madium/screenshot2.png",
+          "https://cdn.weao.gg/slug/madium/screenshot3.png",
+          "https://cdn.weao.gg/slug/madium/screenshot4.png",
+          "https://cdn.weao.gg/slug/madium/screenshot5.png",
+          "https://cdn.weao.gg/slug/madium/screenshot6.png",
+          "https://cdn.weao.gg/slug/madium/screenshot7.png"
+        ]
+      },
+      "keysystem": true,
+      "purchaselink": "http://wyv.gg/product/madium/ref/weao/"
+    },
+    {
+      "_id": "6a8fee3adb361db6523cd934",
+      "title": "Axis",
+      "version": "0.5.9-9d6d11ad6b3cfd06",
+      "updatedDate": "12/19/2026 at 12:47 AM UTC",
+      "uncStatus": false,
+      "free": false,
+      "detected": false,
+      "rbxversion": "version-c1f9d027352b4852",
+      "updateStatus": true,
+      "websitelink": "https://useaxis.cc/",
+      "discordlink": "https://discord.com/invite/universal",
+      "beta": false,
+      "platform": "Windows",
+      "extype": "wexternal",
+      "roleId": "1540452964395647008",
+      "index": 6,
+      "purchaselink": "https://useaxis.cc/plans?affiliate=bc8a41b77e6ef775800d31b39a362a3a",
+      "elementCertified": false,
+      "cost": "$8.99 Monthly",
+      "__v": 1,
+      "recommendedReason": {
+        "features": []
+      },
+      "trackerId": "WEAO4ef9k768",
+      "slug": {
+        "fullDescription": "No description currently available. Check back soon!"
+      }
+    },
+    {
+      "_id": "6a97a0b604f7721eb84803fd",
+      "title": "Isaeva",
+      "version": "2.7.9",
+      "updatedDate": "12/19/2026 at 3:43 PM UTC",
+      "uncStatus": true,
+      "free": false,
+      "detected": true,
+      "rbxversion": "version-c1f9d027352b4852",
+      "updateStatus": true,
+      "websitelink": "https://isaeva.xyz/",
+      "discordlink": "https://discord.gg/6xFWKd4Qcr",
+      "beta": false,
+      "platform": "Windows",
+      "extype": "wexecutor",
+      "roleId": "1479935012488085716",
+      "purchaselink": "https://j3ware.xyz/products/?name=Isaeva",
+      "index": 9,
+      "cost": "$3.99 Weekly",
+      "decompiler": true,
+      "multiInject": true,
+      "suncPercentage": 100,
+      "uncPercentage": 99,
+      "sunc": {
+        "suncScrap": "KzcMlWXke3SKPp0y",
+        "suncKey": "QU5nFiMj39Eug1weQMMlKUebJttDxhgm"
+      },
+      "__v": 1,
+      "recommendedReason": {
+        "features": []
+      },
+      "clientmods": true,
+      "trackerId": "WEAO28fj47ht",
+      "hasIssues": false,
+      "raknet": true,
+      "unknown": false,
+      "possibleBanwave": false,
+      "hidden": false,
+      "slug": {
+        "fullDescription": "Isaeva is a premium Windows script executor costing $3.99 weekly, featuring:\n\n* 100% sUNC\n* Built-in Decompiler and Multi-Instance\n* Full RakNet library support\n* Custom Save Instance\n* Built-In Spoofer\n* Integrated Account Manager\n* Built-in Account Generator\n\n! Things to keep in mind:\n\n! Isaeva was founded by the same owners and developers of Nihon, who decided to discontinue the project before shortly creating Isaeva.",
+        "logo": "https://cdn.weao.gg/slug/isaeva/logo.png",
+        "owner": "Immune, vac",
+        "screenshots": [
+          "https://cdn.weao.gg/slug/isaeva/screenshot1.png",
+          "https://cdn.weao.gg/slug/isaeva/screenshot2.png",
+          "https://cdn.weao.gg/slug/isaeva/screenshot3.png",
+          "https://cdn.weao.gg/slug/isaeva/screenshot4.png",
+          "https://cdn.weao.gg/slug/isaeva/screenshot5.png",
+          "https://cdn.weao.gg/slug/isaeva/screenshot6.png"
+        ]
+      }
+    },
+    {
+      "_id": "6aa12a9285a6e208beacc14b",
+      "title": "Madius",
+      "version": "1.11.12-beta",
+      "updatedDate": "12/09/2026 at 12:23 AM UTC",
+      "uncStatus": false,
+      "free": true,
+      "detected": false,
+      "rbxversion": "version-70bb79661b974de9",
+      "updateStatus": false,
+      "websitelink": "https://madius.dev/",
+      "discordlink": "https://discord.com/invite/olemad",
+      "beta": false,
+      "platform": "Windows",
+      "extype": "wexternal",
+      "roleId": "1452844812234391562",
+      "index": 5,
+      "elementCertified": true,
+      "__v": 1,
+      "keysystem": true,
+      "recommendedReason": {
+        "features": []
+      },
+      "trackerId": "WEAO957nhh9s",
+      "slug": {
+        "fullDescription": "No description currently available. Check back soon!",
+        "screenshots": [
+          ""
+        ]
+      },
+      "purchaselink": "http://wyv.gg/product/madius/ref/weao/"
+    },
+    {
+      "_id": "6ae3b3eb42f3bd8b198f1484",
+      "title": "Lucid",
+      "version": "1.0.4",
+      "updatedDate": "12/19/2026 at 4:01 AM UTC",
+      "uncStatus": true,
+      "free": false,
+      "cost": "$5.99 Weekly",
+      "detected": true,
+      "rbxversion": "version-c1f9d027352b4852",
+      "updateStatus": true,
+      "websitelink": "https://getlucid.gg/",
+      "discordlink": "https://discord.gg/Jup2CS3nE8",
+      "purchaselink": "https://bloxproducts.com/?affiliate_key=weao#Lucid",
+      "platform": "Windows",
+      "extype": "wexecutor",
+      "roleId": "1565152522140778506",
+      "index": 5,
+      "decompiler": true,
+      "multiInject": true,
+      "suncPercentage": 96,
+      "uncPercentage": 98,
+      "__v": 1,
+      "recommendedReason": {
+        "features": []
+      },
+      "beta": false,
+      "clientmods": true,
+      "trackerId": "WEAO97bjy744",
+      "hidden": false,
+      "sunc": {
+        "suncScrap": "oAtqUunWdFpMAjG3",
+        "suncKey": "2OI4rjOpKqi0HyO8bkuOxMdZcRNiBARJ"
+      },
+      "hasIssues": false,
+      "raknet": true,
+      "slug": {
+        "fullDescription": "Lucid is a premium paid Windows script executor costing $5.99 weekly, featuring:\n\n* 100% sUNC\n* Built-in Decompiler and Multi-Instance\n* Full RakNet library support\n* Integrated Account Manager\n* Great executor interface with customisable themes\n* Built-in Drawing Library\n* Fast updates under normal Roblox update conditions\n\n! Things to keep in mind:\n\n! Lucid is owned and developed by Ethan and Zayn, both were previously owners and developers of Fusion, an executor that was eventually sold to [Wave](https://weao.xyz/Wave/Windows).",
+        "logo": "https://cdn.weao.gg/slug/lucid/logo.png",
+        "owner": "Ethan, Zayn",
+        "screenshots": [
+          "https://cdn.weao.gg/slug/lucid/screenshot1.png",
+          "https://cdn.weao.gg/slug/lucid/screenshot2.png",
+          "https://cdn.weao.gg/slug/lucid/screenshot3.png",
+          "https://cdn.weao.gg/slug/lucid/screenshot4.png"
+        ]
+      }
+    },
+    {
+      "_id": "6ae948e0af01819b3a1c0b5c",
+      "title": "Athena",
+      "version": "1.1.2",
+      "updatedDate": "12/19/2026 at 7:09 AM UTC",
+      "uncStatus": true,
+      "free": true,
+      "cost": "$4.99 Weekly",
+      "detected": true,
+      "rbxversion": "version-c1f9d027352b4852",
+      "updateStatus": true,
+      "websitelink": "https://getathena.gg/",
+      "discordlink": "https://discord.gg/EWuswf5cK",
+      "purchaselink": "https://wyv.gg/product/athena-executor/ref/weao",
+      "platform": "Windows",
+      "extype": "wexecutor",
+      "roleId": "1567004331234951358",
+      "index": 11,
+      "decompiler": true,
+      "multiInject": true,
+      "suncPercentage": 100,
+      "uncPercentage": 96,
+      "__v": 1,
+      "recommendedReason": {
+        "features": []
+      },
+      "beta": false,
+      "clientmods": true,
+      "trackerId": "WEAO34bkf821",
+      "hidden": false,
+      "sunc": {
+        "suncScrap": "vEZlya3g8mzaklI3",
+        "suncKey": "PVzSa8tHNKmB3uuenWM3FULa4I9qBRe4"
+      },
+      "hasIssues": false,
+      "raknet": true,
+      "keysystem": true,
+      "slug": {
+        "fullDescription": "",
+        "logo": "https://cdn.weao.gg/slug/athena/logo.png",
+        "owner": "",
+        "screenshots": [
+          "https://cdn.weao.gg/slug/athena/screenshot1.png",
+          "https://cdn.weao.gg/slug/athena/screenshot2.png",
+          "https://cdn.weao.gg/slug/athena/screenshot3.png",
+          "https://cdn.weao.gg/slug/athena/screenshot4.png",
+          "https://cdn.weao.gg/slug/athena/screenshot5.png",
+          "https://cdn.weao.gg/slug/athena/screenshot6.png",
+          "https://cdn.weao.gg/slug/athena/screenshot7.png"
+        ]
+      }
+    }
+  ]
+}

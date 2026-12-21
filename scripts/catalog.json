@@ -1,0 +1,651 @@
+{
+  "schemaVersion": 1,
+  "_documentation": {
+    "note": "This object documents the catalog format. The website and Nameless Admin ignore it.",
+    "fields": {
+      "id": "Required. Unique lowercase kebab-case identifier, for example my-new-script.",
+      "name": "Required. Display name shown on the website and in Nameless Admin.",
+      "scriptUrl": "Required. HTTPS URL containing the raw Lua or Luau script.",
+      "status": "Required. Use supported, maintenance, or retired. Only supported entries trigger Nameless Admin alerts. Retired entries are hidden from the website.",
+      "placeIds": "Optional. Array of Roblox place ID strings. Used for website Play links and as a fallback when GameId matching finds nothing.",
+      "universeIds": "Optional for game scripts. Array of Roblox universe ID strings, which are the values returned by game.GameId. The sync workflow generates these from placeIds.",
+      "imageUrl": "Optional. HTTPS image URL used for the website card. Game scripts without one automatically use the Roblox game icon.",
+      "featured": "Optional boolean. Set true to pin the script near the top of the website catalog. Defaults to false."
+    },
+    "statusValues": {
+      "supported": "Visible on the website and eligible for Nameless Admin game alerts.",
+      "maintenance": "Visible on the website but excluded from Nameless Admin game alerts.",
+      "retired": "Hidden from the website and excluded from Nameless Admin game alerts."
+    },
+    "example": {
+      "id": "my-new-script",
+      "name": "My New Script",
+      "scriptUrl": "https://raw.githubusercontent.com/username/repository/main/script.luau",
+      "placeIds": [
+        "123456789"
+      ],
+      "universeIds": [
+        "987654321"
+      ],
+      "imageUrl": "https://example.com/image.png",
+      "featured": true,
+      "status": "supported"
+    }
+  },
+  "scripts": [
+    {
+      "id": "ability-wars-aura",
+      "name": "Ability Wars Aura",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/AbilityWarsAura.luau",
+      "placeIds": [
+        "8260276694"
+      ],
+      "universeIds": [
+        "3168615253"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "airsoft-battles",
+      "name": "Rapid Fire, No Recoil, Inf Ammo, Silent Aim, Wallbang + More",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/AirsoftJunk.luau",
+      "placeIds": [
+        "16261605398"
+      ],
+      "universeIds": [
+        "5611522097"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "anime-ball",
+      "name": "Anime Ball",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/AnimeBallParry.lua",
+      "placeIds": [
+        "14861721759"
+      ],
+      "universeIds": [
+        "5120885191"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "auto-parry-beta",
+      "name": "Auto Parry (BETA)",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/PhantomBallz.luau",
+      "placeIds": [
+        "12979690461"
+      ],
+      "universeIds": [
+        "4538598064"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "blade-ball-auto-parry",
+      "name": "Auto Parry",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/BladeBallAutoParry.lua",
+      "placeIds": [
+        "13772394625"
+      ],
+      "universeIds": [
+        "4777817887"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "borger",
+      "name": "Burgerz Hub (BETA)",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/Burgerz.luau",
+      "placeIds": [
+        "99817148924004"
+      ],
+      "universeIds": [
+        "7498898979"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "build-build",
+      "name": "Autofarm",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/BuildingSimulator.luau",
+      "placeIds": [
+        "2928583865"
+      ],
+      "universeIds": [
+        "1058298434"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "card-autoplayer",
+      "name": "Card Autoplayer",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/LOCOfficial%20autoplay.luau",
+      "placeIds": [
+        "8571687919"
+      ],
+      "universeIds": [
+        "3267012194"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "deadcoin-farm",
+      "name": "DeadCoin Farm",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/Be%20Dead%20Forever%20Farm.lua",
+      "placeIds": [
+        "2882332175"
+      ],
+      "universeIds": [
+        "1042702539"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "delta-rune",
+      "name": "Autoplayer",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/DeltaRhythm.luau",
+      "placeIds": [
+        "120249927456668"
+      ],
+      "universeIds": [
+        "8096046470"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "delusional-office",
+      "name": "Delusional Office",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/Delulu%20Office.lua",
+      "placeIds": [
+        "18749553947"
+      ],
+      "universeIds": [
+        "6352299542"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "dig-clean-hub",
+      "name": "Dig & Clean Hub",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/DigCleanHub.luau",
+      "placeIds": [
+        "83038462357724"
+      ],
+      "universeIds": [
+        "10475794799"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "dueling-grounds",
+      "name": "Auto Combat, Auto Dodge/Parry, and others",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/DuelingGrounds.luau",
+      "placeIds": [
+        "94217045453265"
+      ],
+      "universeIds": [
+        "9051406594"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "endless-doors",
+      "name": "Endless Doors",
+      "scriptUrl": "https://ltseverydayyou.github.io/endless-doors/endless%20madness%20buster",
+      "placeIds": [
+        "17324251852"
+      ],
+      "universeIds": [
+        "5927366432"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "evader",
+      "name": "Evader",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/Evader.luau",
+      "placeIds": [
+        "9872472334"
+      ],
+      "universeIds": [
+        "3647333358"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "fe2-helper",
+      "name": "FE2 Helper",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/Fe2AutoFarm.luau",
+      "placeIds": [
+        "738339342"
+      ],
+      "universeIds": [
+        "323675642"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "fem-helper",
+      "name": "FEM Helper",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/Fe2AutoFarm.luau",
+      "placeIds": [
+        "2181746027"
+      ],
+      "universeIds": [
+        "761462079"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "fnb-autoplayer",
+      "name": "FNB Autoplayer",
+      "scriptUrl": "https://ltseverydayyou.github.io/FNB-playerrrr/AutoPlayerRevived.luau",
+      "placeIds": [
+        "7603193259"
+      ],
+      "universeIds": [
+        "2953945619"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "fnaf-world-multiplayer-maxed",
+      "name": "FNaF World Multiplayer - Maxed Unlocks",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/FnafWorldMaxed.luau",
+      "placeIds": [
+        "116192088324578"
+      ],
+      "universeIds": [
+        "10743048214"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "fnf-multiverse",
+      "name": "Autoplayer",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/FNF%20Multiverse.luau",
+      "placeIds": [
+        "9747421530"
+      ],
+      "universeIds": [
+        "3613094755"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "arhythmgame",
+      "name": "A Rhythm Autoplayer",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/ARhythmGameAutoplayer.luau",
+      "placeIds": [
+        "99478661441431"
+      ],
+      "universeIds": [
+        "10768160184"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "fnp-autoplayer",
+      "name": "FNP Autoplayer",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/FNP%20Autoplayer.luau",
+      "placeIds": [
+        "97923943452128"
+      ],
+      "universeIds": [
+        "10258128048"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "funky-ass",
+      "name": "Funky Friday Autoplayer",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/Funky%20Friday/SexyPlayer.lua",
+      "placeIds": [
+        "6447798030"
+      ],
+      "universeIds": [
+        "2404080894"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "get-almost-all-badges",
+      "name": "get (almost all) badges",
+      "scriptUrl": "https://rawscripts.net/raw/SPREAD-THE-LOVE-Grace-get-all-badges-46219",
+      "placeIds": [
+        "138837502355157"
+      ],
+      "universeIds": [
+        "6508759464"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "kitty-autofarm",
+      "name": "Autofarm W.I.P",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/Kitty%20AutoFarm.luau",
+      "placeIds": [
+        "5002210114"
+      ],
+      "universeIds": [
+        "1724021330"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "notoriety-rapid-fire",
+      "name": "Rapid Fire + No Recoil + Inf Ammo",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/Notoriety.luau",
+      "placeIds": [
+        "21532277"
+      ],
+      "universeIds": [
+        "16680835"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "peur-objective-esp",
+      "name": "PEUR Objective ESP",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/PeurObjectiveESP.luau",
+      "placeIds": [
+        "112348716922678",
+        "111023594147609"
+      ],
+      "universeIds": [
+        "10769449145"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "piano-keyboard-autoplay",
+      "name": "Piano Keyboard MIDI Autoplay",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/PianoMIDI_Autoplay.luau",
+      "placeIds": [
+        "233727153"
+      ],
+      "universeIds": [
+        "100169684"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "project-the-rake",
+      "name": "Project The Rake",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/the%20rake",
+      "placeIds": [
+        "2413927524"
+      ],
+      "universeIds": [
+        "847722000"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "ro-beats",
+      "name": "RoBeats Autoplayer",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/RoBeatsAutoplayer.luau",
+      "placeIds": [
+        "698448212"
+      ],
+      "universeIds": [
+        "301252049"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "rosu-autoplayer-beta",
+      "name": "Autoplayer (BETA)",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/RosuPlayer.lua",
+      "placeIds": [
+        "9051087354"
+      ],
+      "universeIds": [
+        "3405992067"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "rusher-autoplayer",
+      "name": "Autoplayer",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/RusherAutoPlayer.lua",
+      "placeIds": [
+        "106809703371658"
+      ],
+      "universeIds": [
+        "6596003198"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "slap-aura-hub",
+      "name": "Slap Aura Hub",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/SlapAuraSB.luau",
+      "placeIds": [
+        "6403373529"
+      ],
+      "universeIds": [
+        "2380077519"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "sound-space-autoplayer",
+      "name": "Autoplayer",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/SoundSpaceAutoPlayer.luau",
+      "placeIds": [
+        "2677609345"
+      ],
+      "universeIds": [
+        "964540701"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "tsb-auto-combat",
+      "name": "TSB Auto Combat (BETA AND LAGGY)",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/TSB%20AutoCombat.luau",
+      "placeIds": [
+        "10449761463"
+      ],
+      "universeIds": [
+        "3808081382"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "tunneler",
+      "name": "TUNNELER",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/tunneler",
+      "placeIds": [
+        "4635669637"
+      ],
+      "universeIds": [
+        "1524368576"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "zss-autofarm",
+      "name": "ZSS Autofarm",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/ZSS%20Autofarm.lua",
+      "placeIds": [
+        "9359839118"
+      ],
+      "universeIds": [
+        "3498637623"
+      ],
+      "status": "supported"
+    },
+    {
+      "id": "na-main-version",
+      "name": "NA Main Version",
+      "scriptUrl": "https://ltseverydayyou.github.io/Nameless-Admin/Source.lua",
+      "imageUrl": "https://ltseverydayyou.github.io/Nameless-Admin/NAimages/NAnew.png",
+      "featured": true,
+      "status": "supported"
+    },
+    {
+      "id": "na-testing-version",
+      "name": "NA Testing Version",
+      "scriptUrl": "https://ltseverydayyou.github.io/Nameless-Admin/NA%20testing.lua",
+      "imageUrl": "https://ltseverydayyou.github.io/Nameless-Admin/NAimages/NAnew.png",
+      "status": "supported"
+    },
+    {
+      "id": "na-versions-picker",
+      "name": "NA Versions Picker",
+      "scriptUrl": "https://ltseverydayyou.github.io/Nameless-Admin/NAVerPicker.luau",
+      "imageUrl": "https://ltseverydayyou.github.io/Nameless-Admin/Github_Images/NAverpick.jpg",
+      "featured": true,
+      "status": "supported"
+    },
+    {
+      "id": "arceus-customization-module",
+      "name": "Arceus X Customization Module",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/ArceusCustomizationModule.luau",
+      "featured": true,
+      "status": "supported"
+    },
+    {
+      "id": "animation-spoofer",
+      "name": "Animation Spoofer",
+      "scriptUrl": "https://ltseverydayyou.github.io/Nameless-Admin/Animation%20Spoofer",
+      "imageUrl": "https://ltseverydayyou.github.io/images/AnimSpoof.png",
+      "status": "supported"
+    },
+    {
+      "id": "auto-parry-red-circle",
+      "name": "Auto Parry (Red Circle Rework)",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/AutoParry.lua",
+      "status": "supported"
+    },
+    {
+      "id": "autoclicker",
+      "name": "Autoclicker",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/AutoClicker.luau",
+      "imageUrl": "https://ltseverydayyou.github.io/images/clicker.png",
+      "status": "supported"
+    },
+    {
+      "id": "chat-translator",
+      "name": "Chat Translator",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/translatoooor",
+      "status": "supported"
+    },
+    {
+      "id": "custom-backpack",
+      "name": "Custom Backpack",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/mobileBACKPACK.lua",
+      "imageUrl": "https://ltseverydayyou.github.io/images/baackpackkk.png",
+      "status": "supported"
+    },
+    {
+      "id": "delta-customization-module",
+      "name": "Delta Customization Module",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/DeltaCustomizationModule.luau",
+      "status": "supported"
+    },
+    {
+      "id": "dex",
+      "name": "Dex",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/DexByMoonMobile",
+      "imageUrl": "https://ltseverydayyou.github.io/images/oldDex.png",
+      "status": "supported"
+    },
+    {
+      "id": "dex-plus-plus-backup",
+      "name": "Dex ++ (Backup)",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/DexPlusBackup.luau",
+      "imageUrl": "https://ltseverydayyou.github.io/images/DexPlusPlus.png",
+      "status": "supported"
+    },
+    {
+      "id": "game-universe-viewer",
+      "name": "Game Universe Viewer",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/Universe%20Viewer",
+      "imageUrl": "https://ltseverydayyou.github.io/images/UniverseViewer.png",
+      "status": "supported"
+    },
+    {
+      "id": "image-scanner",
+      "name": "Image Scanner",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/ImageScanner.lua",
+      "imageUrl": "https://ltseverydayyou.github.io/images/ImgScan.png",
+      "status": "supported"
+    },
+    {
+      "id": "minimap",
+      "name": "Minimap",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/minimap.luau",
+      "imageUrl": "https://ltseverydayyou.github.io/images/minimap.png",
+      "status": "supported"
+    },
+    {
+      "id": "mobile-shiftlock",
+      "name": "Mobile Shiftlock",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/shiftlock",
+      "status": "supported"
+    },
+    {
+      "id": "old-f9-console",
+      "name": "old F9 console",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/OldConsole.lua",
+      "imageUrl": "https://ltseverydayyou.github.io/images/oldConsole.png",
+      "status": "supported"
+    },
+    {
+      "id": "prompt-buttons",
+      "name": "Prompt Buttons",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/PromptButtons.luau",
+      "status": "supported"
+    },
+    {
+      "id": "simple-spy-reworked",
+      "name": "Simple Spy Reworked",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/SimpleSpyRework.luau",
+      "imageUrl": "https://ltseverydayyou.github.io/images/SSpy.png",
+      "status": "supported"
+    },
+    {
+      "id": "tail-sway",
+      "name": "Tail Sway",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/TailSway.luau",
+      "status": "supported"
+    },
+    {
+      "id": "turtle-spy",
+      "name": "Turtle Spy",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/Turtle%20Spy.lua",
+      "imageUrl": "https://ltseverydayyou.github.io/images/tSpy.png",
+      "status": "supported"
+    },
+    {
+      "id": "unc-test",
+      "name": "UNC Test",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/UNC%20test",
+      "status": "supported"
+    },
+    {
+      "id": "virtual-keyboard",
+      "name": "Virtual Keyboard",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/VirtualKeyboard.lua",
+      "imageUrl": "https://ltseverydayyou.github.io/images/Keyboard.png",
+      "status": "supported"
+    },
+    {
+      "id": "vulnerability-test",
+      "name": "Vulnerability Test",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/VulnTest.lua",
+      "status": "supported"
+    },
+    {
+      "id": "vyperia-aimbot",
+      "name": "Vyperia Aimbot",
+      "scriptUrl": "https://ltseverydayyou.github.io/uuuuuuu/NewAimbot.lua",
+      "imageUrl": "https://ltseverydayyou.github.io/images/VyperiaAimbot.png",
+      "status": "supported"
+    }
+  ]
+}

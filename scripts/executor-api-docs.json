@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "sunc",
+      "name": "sUNC",
+      "kind": "standard",
+      "url": "https://docs.sunc.io"
+    },
+    {
+      "id": "solara",
+      "name": "Solara",
+      "kind": "executor",
+      "url": "https://getsolara.dev/docs/"
+    },
+    {
+      "id": "project-real",
+      "name": "Project Real",
+      "kind": "executor",
+      "url": "https://docs.projectreal.gg/"
+    },
+    {
+      "id": "madium",
+      "name": "Madium",
+      "kind": "executor",
+      "url": "https://getmadium.net/docs/"
+    },
+    {
+      "id": "potassium",
+      "name": "Potassium",
+      "kind": "executor",
+      "url": "https://docs.potassium.pro/api-reference/introduction"
+    },
+    {
+      "id": "lynx",
+      "name": "Lynx",
+      "kind": "executor",
+      "url": "https://getlynx.gg/docs"
+    }
+  ]
+}

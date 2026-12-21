@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "0h1ZAP0pn00=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\PC-Admin\\Documents\\GitLab\\ltseverydayyou.gitlab.io\\windows\\ltseverydayyou.Hub.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\PC-Admin\\.nuget\\packages\\microsoft.web.webview2\\1.0.3650.58\\microsoft.web.webview2.1.0.3650.58.nupkg.sha512"
+  ],
+  "logs": []
+}
