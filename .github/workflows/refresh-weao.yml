@@ -1,0 +1,59 @@
+name: Refresh WEAO cache
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/30 * * * *"
+      timezone: "UTC"
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: scheduled-pages
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Refresh files
+        working-directory: source
+        run: |
+          cp -R ../site/.well-known/weao/. .well-known/weao/
+          node scripts/weao-cache.js
+          for file in versions.json executors.json executor-changelogs.json; do
+            jq -e 'length > 0' ".well-known/weao/$file" >/dev/null
+            cp ".well-known/weao/$file" "../site/.well-known/weao/$file"
+          done
+      - name: Publish changes
+        working-directory: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test -s index.html
+          jq -e '.publisher == "termux-github"' _pages-deployment.json >/dev/null
+          git add -A -- .
+          if git diff --cached --quiet; then
+            echo "Published files are current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh WEAO cache"
+          git push origin HEAD:refs/heads/gh-pages
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
