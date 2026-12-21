@@ -106,7 +106,11 @@ export function selectReleaseAssets(releases, kind) {
             for (const [platform, pattern] of Object.entries(config.files)) {
                 if (!pattern.test(name)) continue;
                 const version = config.version?.(asset, name, platform, v) || /v(\d+\.\d+\.\d+)/i.exec(name)?.[1] || v;
-                if (found[platform] && compare(version, found[platform].version) <= 0) continue;
+                const old = found[platform];
+                if (old) {
+                    const order = compare(version, old.version);
+                    if (order < 0 || (order === 0 && !tag.endsWith("-" + platform))) continue;
+                }
                 found[platform] = {name, url: asset.browser_download_url, version, tag, page};
             }
         }
