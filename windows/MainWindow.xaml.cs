@@ -10,7 +10,7 @@ namespace LtseverydayyouHub;
 
 public partial class MainWindow : Window
 {
-    private const string HomeUrl = "https://ltseverydayyou.gitlab.io/";
+    private const string HomeUrl = "https://ltseverydayyou.github.io/";
     private const string ReleaseApi = "https://gitlab.com/api/v4/projects/87649078/releases?per_page=20";
     private static readonly HttpClient Http = CreateHttpClient();
 

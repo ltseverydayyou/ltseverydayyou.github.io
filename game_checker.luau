@@ -180,7 +180,7 @@ repo.urls = function(url)
 	local name = base:match("^https://gitlab%.com/ltseverydayyou/(.+)$")
 	local ref, file = path:match("^([^/]+)/(.+)$")
 	if name and (ref == "main" or ref == "master") then
-		local root = "https://ltseverydayyou.gitlab.io/" .. (name == "ltseverydayyou.gitlab.io" and "" or name .. "/")
+		local root = "https://ltseverydayyou.github.io/" .. (name == "ltseverydayyou.gitlab.io" and "" or name .. "/")
 		return nil, root .. file .. (query ~= "" and "?" .. query or "")
 	end
 	return base.."/-/blob/"..path.."?format=json&viewer=simple"..(query ~= "" and "&"..query or ""),
@@ -307,7 +307,7 @@ local __lt = (function()
 	if typeof(loader) ~= "function" then
 		error("Service resolver loader unavailable")
 	end
-	local resolverSource, resolverFetchErr = httpGetText("https://ltseverydayyou.gitlab.io/ServiceResolver.luau")
+	local resolverSource, resolverFetchErr = httpGetText("https://ltseverydayyou.github.io/ServiceResolver.luau")
 	if not resolverSource then
 		error("Service resolver failed to fetch: " .. tostring(resolverFetchErr))
 	end
@@ -581,61 +581,61 @@ local function getPlrHum(p)
 end
 local mods = {
 	{
-		u = "https://ltseverydayyou.gitlab.io/uuuuuuu/the%20rake"
+		u = "https://ltseverydayyou.github.io/uuuuuuu/the%20rake"
 	},
 	{
-		u = "https://ltseverydayyou.gitlab.io/uuuuuuu/Delulu%20Office.lua"
+		u = "https://ltseverydayyou.github.io/uuuuuuu/Delulu%20Office.lua"
 	},
 	{
-		u = "https://ltseverydayyou.gitlab.io/uuuuuuu/The%20Maze.lua"
+		u = "https://ltseverydayyou.github.io/uuuuuuu/The%20Maze.lua"
 	},
 	{
-		u = "https://ltseverydayyou.gitlab.io/endless-doors/endless%20madness%20buster",
+		u = "https://ltseverydayyou.github.io/endless-doors/endless%20madness%20buster",
 		nc = true
 	},
 	{
 		id = 5120885191,
-		u = "https://ltseverydayyou.gitlab.io/uuuuuuu/anime%20ball"
+		u = "https://ltseverydayyou.github.io/uuuuuuu/anime%20ball"
 	},
 	{
 		id = 3168615253,
-		u = "https://ltseverydayyou.gitlab.io/uuuuuuu/AbilityWarsAura.luau"
+		u = "https://ltseverydayyou.github.io/uuuuuuu/AbilityWarsAura.luau"
 	},
 	{
 		id = 3498637623,
-		u = "https://ltseverydayyou.gitlab.io/uuuuuuu/ZSS%20Autofarm.lua"
+		u = "https://ltseverydayyou.github.io/uuuuuuu/ZSS%20Autofarm.lua"
 	},
 	{
 		id = 3267012194,
-		u = "https://ltseverydayyou.gitlab.io/uuuuuuu/LOCOfficial%20autoplay.luau"
+		u = "https://ltseverydayyou.github.io/uuuuuuu/LOCOfficial%20autoplay.luau"
 	},
 	{
 		id = 2380077519,
-		u = "https://ltseverydayyou.gitlab.io/uuuuuuu/SlapAuraSB.luau"
+		u = "https://ltseverydayyou.github.io/uuuuuuu/SlapAuraSB.luau"
 	},
 	{
 		id = 9671373627,
-		u = "https://ltseverydayyou.gitlab.io/uuuuuuu/SexCraft.lua"
+		u = "https://ltseverydayyou.github.io/uuuuuuu/SexCraft.lua"
 	},
 	{
 		id = 10258128048,
-		u = "https://ltseverydayyou.gitlab.io/uuuuuuu/FNP%20Autoplayer.luau"
+		u = "https://ltseverydayyou.github.io/uuuuuuu/FNP%20Autoplayer.luau"
 	},
 	{
 		id = 16680835,
-		u = "https://ltseverydayyou.gitlab.io/uuuuuuu/Notoriety.luau"
+		u = "https://ltseverydayyou.github.io/uuuuuuu/Notoriety.luau"
 	},
 	{
 		id = 10475794799,
-		u = "https://ltseverydayyou.gitlab.io/uuuuuuu/DigCleanHub.luau"
+		u = "https://ltseverydayyou.github.io/uuuuuuu/DigCleanHub.luau"
 	},
 	{
 		id = 9051406594,
-		u = "https://ltseverydayyou.gitlab.io/uuuuuuu/DuelingGrounds.luau"
+		u = "https://ltseverydayyou.github.io/uuuuuuu/DuelingGrounds.luau"
 	},
 	{
 		id = 1058298434,
-		u = "https://ltseverydayyou.gitlab.io/uuuuuuu/BuildingSimulator.luau"
+		u = "https://ltseverydayyou.github.io/uuuuuuu/BuildingSimulator.luau"
 	},
 }
 for _, m in mods do
@@ -901,7 +901,7 @@ caller(function()
 				workspace:FindFirstChild("TrainingBalls", true)
 			}
 
-			runRemote("https://ltseverydayyou.gitlab.io/uuuuuuu/AutoParry.lua")
+			runRemote("https://ltseverydayyou.github.io/uuuuuuu/AutoParry.lua")
 		end)
 		local fld = replicatedStorage and replicatedStorage:WaitForChild("Music", 30)
 		if not fld then

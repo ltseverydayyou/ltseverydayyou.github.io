@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-21T12:25:29.879Z",
+  "fetchedAt": "2026-12-20T16:33:16.408Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -17,7 +17,7 @@
       "platform": "Windows",
       "extype": "wexecutor",
       "roleId": "1350595821728698388",
-      "purchaselink": "https://stealthpay.io/grand/potassium-lifetime",
+      "purchaselink": "https://bloxproducts.com/?affiliate_key=weao#Potassium",
       "index": 2,
       "cost": "$22.99 Lifetime",
       "decompiler": true,
@@ -338,8 +338,8 @@
     {
       "_id": "66633ac4b29bacaa7a568fdc",
       "title": "Solara",
-      "version": "0.1.9c",
-      "updatedDate": "12/20/2026 at 6:45 PM UTC",
+      "version": "0.1.9b",
+      "updatedDate": "12/19/2026 at 2:59 AM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
@@ -608,8 +608,8 @@
     {
       "_id": "681baa53ab565e11d3feba0e",
       "title": "Volcano",
-      "version": "v3.2.15.4",
-      "updatedDate": "12/21/2026 at 3:20 AM UTC",
+      "version": "v3.2.15.3",
+      "updatedDate": "12/20/2026 at 4:54 AM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
@@ -1042,8 +1042,8 @@
     {
       "_id": "69f25c438d1db84cb50c8cfe",
       "title": "Madium",
-      "version": "4.0.5",
-      "updatedDate": "12/20/2026 at 10:56 PM UTC",
+      "version": "4.0.2",
+      "updatedDate": "12/20/2026 at 4:24 PM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
@@ -1175,13 +1175,13 @@
     {
       "_id": "6aa12a9285a6e208beacc14b",
       "title": "Madius",
-      "version": "1.11.13-beta",
-      "updatedDate": "12/20/2026 at 7:24 PM UTC",
+      "version": "1.11.12-beta",
+      "updatedDate": "12/09/2026 at 12:23 AM UTC",
       "uncStatus": false,
       "free": true,
       "detected": false,
-      "rbxversion": "version-c1f9d027352b4852",
-      "updateStatus": true,
+      "rbxversion": "version-70bb79661b974de9",
+      "updateStatus": false,
       "websitelink": "https://madius.dev/",
       "discordlink": "https://discord.com/invite/olemad",
       "beta": false,
@@ -1286,7 +1286,7 @@
         "suncScrap": "vEZlya3g8mzaklI3",
         "suncKey": "PVzSa8tHNKmB3uuenWM3FULa4I9qBRe4"
       },
-      "hasIssues": true,
+      "hasIssues": false,
       "raknet": true,
       "keysystem": true,
       "slug": {
