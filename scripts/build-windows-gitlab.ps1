@@ -20,7 +20,7 @@ if ($LASTEXITCODE -ne 0) { throw "Windows release parser checks failed." }
 $assets = Join-Path $repo "windows\Assets"
 New-Item -ItemType Directory -Path $assets -Force | Out-Null
 $profile = Join-Path $assets "profile.png"
-Invoke-WebRequest -UseBasicParsing -Uri "https://gitlab.com/uploads/-/system/user/avatar/22199783/avatar.png" -OutFile $profile
+Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/ltseverydayyou.png" -OutFile $profile
 Add-Type -AssemblyName System.Drawing
 Add-Type -TypeDefinition 'public static class HubIconNative { [System.Runtime.InteropServices.DllImport("user32.dll")] public static extern bool DestroyIcon(System.IntPtr value); }'
 $image = [Drawing.Bitmap]::FromFile($profile)
@@ -52,6 +52,6 @@ $exe = Join-Path $release "ltseverydayyou-Hub-Windows.exe"
 Copy-Item -LiteralPath (Join-Path $repo "dist\windows\ltseverydayyou Hub.exe") -Destination $exe -Force
 $bytes = [IO.File]::ReadAllBytes($exe)
 if ($bytes.Length -lt 1000000 -or $bytes[0] -ne 0x4d -or $bytes[1] -ne 0x5a) { throw "The Windows release executable is invalid." }
-if (-not [Diagnostics.FileVersionInfo]::GetVersionInfo($exe).ProductVersion.StartsWith("1.1.2")) { throw "The Windows release version is invalid." }
+if (-not [Diagnostics.FileVersionInfo]::GetVersionInfo($exe).ProductVersion.StartsWith("1.1.3")) { throw "The Windows release version is invalid." }
 Get-Item -LiteralPath $exe | Select-Object Name, Length
 Get-FileHash -LiteralPath $exe -Algorithm SHA256

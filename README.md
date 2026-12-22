@@ -256,7 +256,7 @@ local publicFields = {
 
 Copy this into your executor's autoexec folder. Comment out either filename under `files`. For `game_checker.luau` alone, comment out the `stuffs` line.
 
-`queueTP` defaults to `false`. Set it to `true` to carry the selected files into the next place. Rerun the loader before teleporting to apply a new selection or turn queuing off. Each selected file starts once per place. Downloads try GitHub Pages first, then GitLab raw.
+`queueTP` defaults to `false`. Set it to `true` to carry the selected files into the next place. Rerun the loader before teleporting to apply a new selection or turn queuing off. Each selected file starts once per place. Downloads try GitHub Pages first, then raw GitHub content.
 
 If the old loader already queued both files, `clearteleportqueue()` clears those entries on supported executors. It clears the entire pending teleport queue. [Executor API reference](https://getlynx.gg/docs/api/misc#clearteleportqueue)
 

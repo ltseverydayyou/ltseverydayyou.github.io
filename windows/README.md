@@ -2,8 +2,8 @@
 
 The ltseverydayyou Hub Windows app loads the live Dungeon from GitHub Pages.
 
-Run a GitLab pipeline on `main` with `PUBLISH_WINDOWS=1` to build and publish the self-contained x64 EXE. The Windows runner verifies release selection and checksum metadata, creates the profile icon, and runs `dotnet publish`. The Linux publish job uploads the EXE, SHA-256 checksum and size metadata to the package registry and publishes `dungeon-windows-v1.1.2`.
+Build the self-contained Windows x64 executable with dotnet publish. Publish it under a dungeon-windows-vX.Y.Z tag on GitHub Releases with its checksum and size metadata.
 
-The app checks published GitLab Windows releases, ignores older, upcoming and prerelease builds, and compares the installed EXE against the published checksum before offering the release page.
+The app checks published GitHub Windows releases, ignores older, upcoming and prerelease builds, and compares the installed EXE against the published checksum before offering the release page.
 
 Microsoft Edge WebView2 Runtime is required. App data and crash logs remain under `%LOCALAPPDATA%/ltseverydayyou Hub`.
