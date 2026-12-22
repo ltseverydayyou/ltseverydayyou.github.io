@@ -46,6 +46,10 @@ export const projects = {
         id: 89062021, slug: "vyperia-rpc",
         files: { android: /^Vyperia-RPC-v\d+\.\d+\.\d+\.apk$/ },
     },
+    "icon-manager": {
+        slug: "Vyperia-Icon-Manager",
+        files: { android: /^Vyperia-Icon-Manager-v\d+\.\d+\.\d+\.apk$/ },
+    },
     lag: {
         id: 87649096, slug: "Lag-Switcher",
         tags: /^(?:android-v|windows-v|v)(\d+\.\d+\.\d+)$/i,

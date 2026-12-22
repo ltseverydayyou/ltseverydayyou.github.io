@@ -19,4 +19,12 @@ const lag=select([make("Lag-Switcher","android-v1.1.1",["VyperiaLagSwitch-Androi
 assert.equal(lag.android.version,"1.1.1");
 assert.equal(lag.windows.url,"https://github.com/ltseverydayyou/Lag-Switcher/releases/download/windows-v1.0.0/VyperiaLagSwitch.exe");
 assert.equal(select([make("vyperia-rpc","v1.1.1",["Vyperia-RPC-v1.1.1.apk"])],"rpc").android.version,"1.1.1");
+const iconManager=select([
+    make("Vyperia-Icon-Manager","v1.0.0",["Vyperia-Icon-Manager-v1.0.0.apk","Vyperia-Icon-Manager-v1.0.0.apk.sha256"]),
+    make("Vyperia-Icon-Manager","v1.2.0",["Vyperia-Icon-Manager-v1.2.0.apk"],{draft:true}),
+    make("Vyperia-Icon-Manager","v2.0.0",["Vyperia-Icon-Manager-v2.0.0.apk"],{prerelease:true}),
+],"icon-manager");
+assert.equal(iconManager.android.version,"1.0.0");
+assert.equal(iconManager.android.url,"https://github.com/ltseverydayyou/Vyperia-Icon-Manager/releases/download/v1.0.0/Vyperia-Icon-Manager-v1.0.0.apk");
+assert.deepEqual(select([make("elsewhere","v1.0.0",["Vyperia-Icon-Manager-v1.0.0.apk"])],"icon-manager"),{});
 console.log("GitHub release selection tests passed.");
