@@ -1,0 +1,86 @@
+name: Refresh app download links
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15,45 * * * *"
+      timezone: "UTC"
+
+permissions:
+  contents: write
+  pages: write
+
+# Share the lock with the other scheduled Pages maintenance jobs.
+concurrency:
+  group: scheduled-pages
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: source
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate release selection and refresh both HTML files
+        working-directory: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test -s index.html
+          test -s ../site/index.html
+          jq -e '.project == "ltseverydayyou/ltseverydayyou.github.io"' ../site/_pages-deployment.json >/dev/null
+          node scripts/release-downloads.test.mjs
+          node scripts/refresh-release-downloads.mjs index.html ../site/index.html
+          # Publish the offline picker logic together with the HTML.
+          cp scripts/release-downloads.mjs scripts/refresh-release-downloads.mjs scripts/release-downloads.test.mjs ../site/scripts/
+      - name: Save updated source links
+        working-directory: source
+        run: |
+          set -euo pipefail
+          git add -- index.html
+          if git diff --cached --quiet; then
+            echo "Source links are current."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Refresh stable app download links [skip ci]"
+            git push origin HEAD:refs/heads/main
+          fi
+      - name: Publish Pages updates
+        working-directory: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add -- index.html scripts/release-downloads.mjs scripts/refresh-release-downloads.mjs scripts/release-downloads.test.mjs
+          if git diff --cached --quiet; then
+            echo "Published links are current."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Refresh stable app download links"
+            git push origin HEAD:refs/heads/gh-pages
+          fi
+          # GITHUB_TOKEN pushes do not automatically trigger branch Pages builds.
+          # Explicitly request a build if the current gh-pages commit isn't built.
+          head="$(git rev-parse HEAD)"
+          build="$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest")"
+          status="$(jq -r '.status' <<<"$build")"
+          built_commit="$(jq -r '.commit' <<<"$build")"
+          if [[ "$built_commit" != "$head" || ( "$status" != "built" && "$status" != "building" && "$status" != "queued" ) ]]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+            echo "Requested Pages build for $head."
+          else
+            echo "Pages build for $head is $status."
+          fi
