@@ -3,7 +3,6 @@ const OWNER = "ltseverydayyou";
 const GITHUB = "https://github.com/pass-with-high-score/blockads-android";
 const VERSION = /^v(\d+\.\d+\.\d+)(?:-(?:windows|android|portable|win|win64|win-x64|arm64))?$/i;
 
-const formats = { android: "APK", portable: "ZIP", windows: "EXE" };
 
 export const projects = {
     mcp: {
@@ -85,7 +84,7 @@ export const projects = {
     },
 };
 
-function compare(left, right) {
+export function compare(left, right) {
     const a = left.split(".").map(Number), b = right.split(".").map(Number);
     for (let i = 0; i < Math.max(a.length, b.length); i++) {
         const delta = (a[i] || 0) - (b[i] || 0);
@@ -106,6 +105,7 @@ export function selectReleaseAssets(releases, kind) {
         const page = root + "tag/" + encodeURIComponent(tag);
         for (const asset of release.assets) {
             const name = asset.name || "";
+            if (asset.state !== "uploaded") continue;
             if (asset.browser_download_url !== root + "download/" + encodeURIComponent(tag) + "/" + encodeURIComponent(name)) continue;
             for (const [platform, pattern] of Object.entries(config.files)) {
                 if (!pattern.test(name)) continue;
@@ -130,7 +130,7 @@ export function blockAdsAndroid(releases) {
         if (!version || release.draft || release.prerelease || !Array.isArray(release.assets)) return [];
         const apks = release.assets.filter(asset => {
             const name = asset.name || "";
-            return /^[\w.-]+\.apk$/i.test(name) && !/blockads[-_.]?tv|(?:^|[-_.])(?:android[-_.]?tv|tv)(?:[-_.]|$)/i.test(name)
+            return asset.state === "uploaded" && /^[\w.-]+\.apk$/i.test(name) && !/blockads[-_.]?tv|(?:^|[-_.])(?:android[-_.]?tv|tv)(?:[-_.]|$)/i.test(name)
                 && asset.browser_download_url === `${GITHUB}/releases/download/${tag}/${name}`;
         });
         const apk = apks.find(asset => /github.*universal/i.test(asset.name))
@@ -141,70 +141,46 @@ export function blockAdsAndroid(releases) {
     }).sort((a, b) => compare(b.version, a.version));
 }
 
-export async function fetchReleases(url, accept = "application/json") {
-    let error;
-    for (let attempt = 0; attempt < 2; attempt++) {
-        try {
-            const response = await fetch(url, { cache: "no-store", headers: { Accept: accept }, signal: AbortSignal.timeout(15000) });
-            if (!response.ok) {
-                if (response.status < 500 && response.status !== 429) throw Object.assign(new Error(`Release lookup returned HTTP ${response.status}.`), { permanent: true });
-                throw new Error(`Release lookup returned HTTP ${response.status}.`);
-            }
-            return await response.json();
-        } catch (err) {
-            if (err.permanent) throw err;
-            error = err;
-            if (!attempt) await new Promise(resolve => setTimeout(resolve, 750));
-        }
+// The authenticated request is made by the maintenance script, never by visitors.
+export async function fetchReleases(url, accept = "application/vnd.github+json", token = "", fetcher = fetch) {
+    const endpoint = new URL(url);
+    if (endpoint.origin !== "https://api.github.com" || !endpoint.pathname.startsWith("/repos/")) {
+        throw new Error("Untrusted release API endpoint.");
     }
-    throw error;
+    const headers = { Accept: accept, "X-GitHub-Api-Version": "2022-11-28" };
+    if (token) headers.Authorization = "Bearer " + token;
+    const response = await fetcher(endpoint.href, { cache: "no-store", headers, redirect: "error", signal: AbortSignal.timeout(15000) });
+    if (!response.ok) throw new Error("Release lookup returned HTTP " + response.status + ".");
+    const releases = await response.json();
+    if (!Array.isArray(releases)) throw new Error("Invalid release response.");
+    return releases;
 }
 
-async function syncDownloads(kind) {
-    const links = document.querySelectorAll(`[data-${kind}-platform]`);
-    if (!links.length) return;
-    const selected = selectReleaseAssets(await fetchReleases("https://api.github.com/repos/" + OWNER + "/" + projects[kind].slug + "/releases?per_page=100"), kind);
-    links.forEach(link => {
-        const platform = link.getAttribute(`data-${kind}-platform`);
-        const asset = selected[platform];
-        if (!asset) return;
-        link.href = asset.url;
-        const label = link.querySelector(`[data-${kind}-asset-version]`);
-        if (label) label.textContent = `${formats[platform]} · v${asset.version}`;
-    });
-    const release = selected.windows || selected.android || selected.portable;
-    if (!release) return;
-    document.querySelectorAll(`[data-${kind}-release-version]`).forEach(label => { label.textContent = release.tag; });
-    document.querySelectorAll(`[data-${kind}-release-link]`).forEach(link => { link.href = release.page; });
-}
-
-async function syncBlockAdsAndroid() {
-    const select = document.getElementById("blockads-version");
-    const download = document.getElementById("blockads-download");
-    const label = document.getElementById("blockads-download-version");
-    const status = document.getElementById("blockads-status");
+// The site only binds the already-published Android version history. No API
+// requests, credentials, or live GitHub release lookups are needed in browsers.
+export function bindBlockAdsAndroid(doc = document) {
+    const select = doc.getElementById("blockads-version");
+    const download = doc.getElementById("blockads-download");
+    const label = doc.getElementById("blockads-download-version");
+    const status = doc.getElementById("blockads-status");
     if (!select || !download || !label || !status) return;
-    try {
-        const releaseApi = "https://api.github.com/repos/pass-with-high-score/blockads-android/releases?per_page=100";
-        const apks = blockAdsAndroid(await fetchReleases(releaseApi, "application/vnd.github+json"));
-        if (!apks.length) throw new Error("No Android APKs found.");
-        select.replaceChildren(...apks.map((asset, index) => new Option(index === 0 ? `${asset.tag} · Latest` : asset.tag, asset.url)));
-        const show = () => {
-            const asset = apks[select.selectedIndex];
-            if (!asset) return;
-            download.href = asset.url;
-            label.textContent = `APK · ${asset.tag}`;
-        };
-        select.disabled = false;
-        select.addEventListener("change", show);
-        show();
-    } catch {
-        status.textContent = "Release history unavailable. The listed APK is still available.";
+    const show = () => {
+        const option = select.options[select.selectedIndex];
+        if (!option || !option.dataset.tag || !option.value.startsWith(GITHUB + "/releases/download/")) return;
+        download.href = option.value;
+        label.textContent = "APK · " + option.dataset.tag;
+    };
+    if (!select.options[0]?.dataset.tag) {
+        status.textContent = "Release history temporarily unavailable. The listed APK is still available.";
+        return;
     }
+    select.disabled = false;
+    select.addEventListener("change", show);
+    show();
 }
 
 if (typeof document !== "undefined") {
-    const start = () => Promise.allSettled([...Object.keys(projects).map(syncDownloads), syncBlockAdsAndroid()]);
+    const start = () => bindBlockAdsAndroid(document);
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
     else start();
 }
