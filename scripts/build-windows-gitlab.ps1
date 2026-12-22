@@ -20,7 +20,7 @@ if ($LASTEXITCODE -ne 0) { throw "Windows release parser checks failed." }
 $assets = Join-Path $repo "windows\Assets"
 New-Item -ItemType Directory -Path $assets -Force | Out-Null
 $profile = Join-Path $assets "profile.png"
-Invoke-WebRequest -UseBasicParsing -Uri "https://gitlab.com/uploads/-/system/user/avatar/22199783/avatar.png" -OutFile $profile
+Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/ltseverydayyou.png" -OutFile $profile
 Add-Type -AssemblyName System.Drawing
 Add-Type -TypeDefinition 'public static class HubIconNative { [System.Runtime.InteropServices.DllImport("user32.dll")] public static extern bool DestroyIcon(System.IntPtr value); }'
 $image = [Drawing.Bitmap]::FromFile($profile)

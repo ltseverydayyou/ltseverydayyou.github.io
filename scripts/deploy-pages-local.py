@@ -5,41 +5,26 @@ import pathlib
 import shutil
 import subprocess
 import tempfile
-import time
-import uuid
 
 PROJECTS = {
-    "ltseverydayyou": (87649413, ["public/"]),
-    "rdd": (87649403, ["src/", "api/"]),
-    "ltseverydayyou.gitlab.io": (87649078, ["index.html", "site.css", "site-motion.js", ".nojekyll", "ServiceResolver.luau", "UIprotector.luau", "game_checker.luau", "stuffs.luau", ".well-known/", "images/", "SFX/", "scripts/", "tools/"]),
-    "NA-docs": (87649400, ["index.html", ".nojekyll"]),
-    "Nameless-Admin": (87648986, None),
-    "uuuuuuu": (87648995, None),
-    "NA-Plugins": (87649090, None),
-    "endless-doors": (87649105, None),
-    "FNB-playerrrr": (87648943, None),
-    "Open-Cheating-Network": (87648978, ["Client/"]),
-    "roblox-mcp-bridge": (87649006, ["package.json", "connector.luau", "agent-runtime.luau", "src/shared/connector-snippet.mjs", "android-manager/artwork/roblox-mcp-icon-source.png"]),
-    "userscripts": (87649405, ["*.user.js", "*.meta.js", "*.md"]),
-    "WindowsCompressor": (87649088, ["Imgs/maxwell.png"]),
-    "blockads-android": (87649496, ["fastlane/metadata/android/en-US/images/"]),
-    "Vyperia-Engine": (87649444, ["gitVersion.txt"]),
+    "ltseverydayyou": ["public/"],
+    "rdd": ["src/", "api/"],
+    "ltseverydayyou.github.io": ["index.html", "site.css", "site-motion.js", ".nojekyll", "ServiceResolver.luau", "UIprotector.luau", "game_checker.luau", "stuffs.luau", ".well-known/", "images/", "SFX/", "scripts/", "tools/"],
+    "NA-docs": ["index.html", ".nojekyll"],
+    "Nameless-Admin": None,
+    "uuuuuuu": None,
+    "NA-Plugins": None,
+    "endless-doors": None,
+    "FNB-playerrrr": None,
+    "Open-Cheating-Network": ["Client/"],
+    "roblox-mcp-bridge": ["package.json", "connector.luau", "agent-runtime.luau", "src/shared/connector-snippet.mjs", "android-manager/artwork/roblox-mcp-icon-source.png"],
+    "userscripts": ["*.user.js", "*.meta.js", "*.md"],
+    "WindowsCompressor": ["Imgs/maxwell.png"],
+    "blockads-android": ["fastlane/metadata/android/en-US/images/"],
+    "Vyperia-Engine": ["gitVersion.txt"],
 }
 
 PUBLISH_PREFIXES = {"ltseverydayyou": "public/", "rdd": "src/"}
-
-
-def api(endpoint, method="GET", body=None):
-    cmd = ["glab", "api", endpoint, "-X", method]
-    if body is not None:
-        cmd.extend(["--input", "-", "-H", "Content-Type: application/json"])
-    res = subprocess.run(cmd, input=json.dumps(body) if body is not None else None, capture_output=True, text=True, encoding="utf-8", timeout=90)
-    if res.returncode:
-        raise RuntimeError(endpoint + ": " + res.stderr.strip())
-    data = json.loads(res.stdout) if res.stdout.strip() else None
-    if isinstance(data, dict) and "error" in data:
-        raise RuntimeError(endpoint + ": " + str(data["error"]))
-    return data
 
 
 def tracked(repo):
@@ -53,11 +38,21 @@ def prepare(root, work, names):
     report = json.loads(report_file.read_text(encoding="utf-8")) if report_file.exists() else {}
     for name in names:
         repo = root / name
+        if not (repo / ".git").exists():
+            expected = f"https://github.com/ltseverydayyou/{name}".casefold()
+            for candidate in root.iterdir():
+                if not (candidate / ".git").exists():
+                    continue
+                url = subprocess.run(["git", "-C", str(candidate), "remote", "get-url", "origin"],
+                                     capture_output=True, text=True).stdout.strip().removesuffix(".git")
+                if url.casefold() == expected:
+                    repo = candidate
+                    break
         dest = staging / name
         if dest.exists():
             shutil.rmtree(dest)
         dest.mkdir(parents=True)
-        specs = PROJECTS[name][1]
+        specs = PROJECTS[name]
         paths = []
         for rel in tracked(repo):
             parts = pathlib.PurePosixPath(rel).parts
@@ -89,142 +84,31 @@ def prepare(root, work, names):
     return staging
 
 
-def deploy(root, work, staging, names, runner):
-    tag = "pages-local-" + uuid.uuid4().hex[:12]
-    state = {"runner": None, "pipelines": [], "restore": {}, "assigned": []}
-    proc = None
-    config = work / "runner.toml"
-    logpath = work / "runner.log"
-
-    def checkpoint():
-        (work / "deployment-state.json").write_text(json.dumps(state, indent=2), encoding="utf-8")
-
-    try:
-        record = api("user/runners", "POST", {
-            "runner_type": "project_type", "project_id": PROJECTS["ltseverydayyou.gitlab.io"][0],
-            "description": "Temporary local Pages deployment", "tag_list": [tag],
-            "run_untagged": False, "locked": False,
-        })
-        state["runner"] = record["id"]
-        checkpoint()
-        token = record["token"]
-        config.write_text(
-            "concurrent = 2\ncheck_interval = 1\n[[runners]]\n"
-            'name = "Temporary local Pages deployment"\nurl = "https://gitlab.com"\n'
-            "id = " + str(record["id"]) + "\n"
-            "token = " + json.dumps(token) + '\nexecutor = "shell"\nshell = "powershell"\n'
-            "builds_dir = " + json.dumps(str(work / "builds")) + "\n"
-            "cache_dir = " + json.dumps(str(work / "cache")) + "\n",
-            encoding="utf-8",
-        )
-        acl = subprocess.run(["icacls", str(config), "/inheritance:r", "/grant:r", str(pathlib.Path.home().name) + ":(F)", "SYSTEM:(F)"], capture_output=True, text=True)
-        if acl.returncode:
-            raise RuntimeError("Could not restrict runner configuration permissions")
-        for name in names:
-            pid = PROJECTS[name][0]
-            if pid != PROJECTS["ltseverydayyou.gitlab.io"][0]:
-                api("projects/" + str(pid) + "/runners", "POST", {"runner_id": record["id"]})
-                state["assigned"].append(pid)
-                checkpoint()
-        with logpath.open("wb") as log:
-            proc = subprocess.Popen([str(runner), "run", "--config", str(config), "--working-directory", str(work)], stdout=log, stderr=subprocess.STDOUT)
-        print("Started temporary local runner " + str(record["id"]), flush=True)
-        for name in names:
-            pid = PROJECTS[name][0]
-            project = api("projects/" + str(pid))
-            if project["path"] != name:
-                raise RuntimeError("Project ID does not match " + name)
-            if project["visibility"] != "public":
-                raise RuntimeError("Refusing to publish non-public repository: " + name)
-            state["restore"][name] = {
-                "ci_config_path": project.get("ci_config_path") or "",
-                "shared_runners_enabled": project["shared_runners_enabled"],
-            }
-            checkpoint()
-            api("projects/" + str(pid), "PUT", {
-                "ci_config_path": ".gitlab/pages-local.yml",
-                "shared_runners_enabled": False,
-            })
-            try:
-                pipe = api("projects/" + str(pid) + "/pipeline", "POST", {
-                    "ref": project["default_branch"],
-                    "variables": [
-                        {"key": "LOCAL_PAGES", "value": "1"},
-                        {"key": "PAGES_RUNNER_TAG", "value": tag},
-                        {"key": "PAGES_SOURCE", "value": str(staging / name)},
-                    ],
-                })
-                state["pipelines"].append({"project": name, "id": pipe["id"], "status": pipe["status"]})
-                checkpoint()
-                print("Queued " + name + ": " + pipe["web_url"], flush=True)
-            finally:
-                api("projects/" + str(pid), "PUT", {"ci_config_path": state["restore"][name]["ci_config_path"]})
-        deadline = time.monotonic() + 1800
-        while True:
-            done = True
-            for row in state["pipelines"]:
-                if row["status"] == "success":
+def deploy(staging, names):
+    for name in names:
+        url = f"https://github.com/ltseverydayyou/{name}.git"
+        with tempfile.TemporaryDirectory(prefix="github-pages-") as tmp:
+            subprocess.run(["git", "-c", "core.autocrlf=false", "clone", "--depth", "1",
+                            "--branch", "gh-pages", "--single-branch", url, tmp], check=True)
+            dest = pathlib.Path(tmp)
+            for src in (staging / name).rglob("*"):
+                if not src.is_file():
                     continue
-                pid = PROJECTS[row["project"]][0]
-                result = api("projects/" + str(pid) + "/pipelines/" + str(row["id"]))
-                status = result["status"]
-                if status != row["status"]:
-                    print(row["project"] + ": " + status, flush=True)
-                row["status"] = status
-                checkpoint()
-                if status in ("failed", "canceled", "skipped"):
-                    jobs = api("projects/" + str(pid) + "/pipelines/" + str(row["id"]) + "/jobs")
-                    details = [{"id": j["id"], "name": j["name"], "status": j["status"], "failure_reason": j.get("failure_reason")} for j in jobs]
-                    raise RuntimeError(row["project"] + ": " + json.dumps(details))
-                if status != "success":
-                    done = False
-                else:
-                    api("projects/" + str(pid), "PUT", {"pages_access_level": "enabled"})
-                    api("projects/" + str(pid) + "/pages", "PATCH", {"pages_unique_domain_enabled": False, "pages_https_only": True})
-                    print("Published https://ltseverydayyou.gitlab.io/" + ("" if row["project"] == "ltseverydayyou.gitlab.io" else row["project"] + "/"), flush=True)
-            if done:
-                break
-            if time.monotonic() > deadline:
-                raise TimeoutError("Local Pages deployment timed out")
-            if proc.poll() is not None:
-                raise RuntimeError("Local runner exited; inspect " + str(logpath))
-            time.sleep(3)
-    finally:
-        for row in state["pipelines"]:
-            if row["status"] not in ("success", "failed", "canceled", "skipped"):
-                try:
-                    api("projects/" + str(PROJECTS[row["project"]][0]) + "/pipelines/" + str(row["id"]) + "/cancel", "POST")
-                except Exception as err:
-                    print("Cleanup: " + str(err), flush=True)
-        if proc and proc.poll() is None:
-            proc.terminate()
-            proc.wait(timeout=30)
-        for name, old in list(state["restore"].items()):
-            try:
-                api("projects/" + str(PROJECTS[name][0]), "PUT", old)
-                del state["restore"][name]
-                checkpoint()
-            except Exception as err:
-                print("Restore required for " + name + ": " + str(err), flush=True)
-        if state["runner"]:
-            for pid in list(state["assigned"]):
-                try:
-                    api("projects/" + str(pid) + "/runners/" + str(state["runner"]), "DELETE")
-                    state["assigned"].remove(pid)
-                    checkpoint()
-                except Exception as err:
-                    print("Runner association cleanup: " + str(err), flush=True)
-            try:
-                api("runners/" + str(state["runner"]), "DELETE")
-                state["runner"] = None
-                checkpoint()
-            except Exception as err:
-                print("Runner cleanup: " + str(err), flush=True)
-        if config.exists() and state["runner"] is None:
-            config.unlink()
-        system_id = work / ".runner_system_id"
-        if system_id.exists() and state["runner"] is None:
-            system_id.unlink()
+                target = dest / src.relative_to(staging / name)
+                if not target.resolve().is_relative_to(dest.resolve()) or target.is_symlink():
+                    raise RuntimeError("Unsafe deployment path")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(src, target)
+            (dest / ".nojekyll").touch()
+            def git(*args):
+                subprocess.run(["git", "-c", "core.autocrlf=false", *args], cwd=tmp, check=True)
+            git("add", "--all")
+            result = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=tmp)
+            if result.returncode == 1:
+                git("commit", "-m", "Publish " + name + " on GitHub Pages")
+                git("push", "origin", "HEAD:gh-pages")
+            else:
+                result.check_returncode()
 
 
 def main():
@@ -235,14 +119,12 @@ def main():
     parser.add_argument("--projects", nargs="+", choices=PROJECTS)
     parser.add_argument("--prepare-only", action="store_true")
     args = parser.parse_args()
-    if not args.prepare_only and not args.runner:
-        parser.error("--runner is required to deploy")
-    work = args.work or pathlib.Path(tempfile.mkdtemp(prefix="gitlab-pages-local-"))
+    work = args.work or pathlib.Path(tempfile.mkdtemp(prefix="github-pages-local-"))
     work.mkdir(parents=True, exist_ok=True)
     names = args.projects or list(PROJECTS)
     staging = prepare(args.root, work, names)
     if not args.prepare_only:
-        deploy(args.root, work, staging, names, args.runner.resolve())
+        deploy(staging, names)
 
 
 if __name__ == "__main__":

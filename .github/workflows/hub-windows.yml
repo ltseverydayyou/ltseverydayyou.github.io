@@ -50,11 +50,11 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      - name: Fetch GitLab profile icon
+      - name: Fetch GitHub profile icon
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path windows/Assets | Out-Null
-          Invoke-WebRequest -Uri 'https://gitlab.com/uploads/-/system/user/avatar/22199783/avatar.png' -OutFile windows/Assets/profile.png
+          Invoke-WebRequest -Uri 'https://github.com/ltseverydayyou.png' -OutFile windows/Assets/profile.png
           Add-Type -AssemblyName System.Drawing
           ${bmp} = [System.Drawing.Bitmap]::FromFile((Resolve-Path 'windows/Assets/profile.png'))
           ${resized} = New-Object System.Drawing.Bitmap 256,256
@@ -82,17 +82,17 @@ jobs:
       - name: Upload workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ltseverydayyou-Hub-Windows-v1.1.1
+          name: ltseverydayyou-Hub-Windows
           path: dist/release/ltseverydayyou-Hub-Windows.exe
 
-      - name: Upload to v1.1.1 release
+      - name: Publish the versioned Windows release
+        if: github.event_name == 'workflow_dispatch'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          ${tag}='dungeon-1.1'
-          gh release upload ${tag} 'dist/release/ltseverydayyou-Hub-Windows.exe' --clobber
-          ${ids} = gh api "repos/$env:GITHUB_REPOSITORY/releases/tags/${tag}" --jq '.assets[] | select(.name | endswith(".sha256")) | .id'
-          foreach (${id} in ${ids}) {
-            if (${id}) { gh api -X DELETE "repos/$env:GITHUB_REPOSITORY/releases/assets/${id}" }
-          }
+          [xml]$project = Get-Content windows/ltseverydayyou.Hub.csproj
+          $version = $project.Project.PropertyGroup.Version
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid version' }
+          $env:RELEASE_TAG = "dungeon-windows-v$version"
+          node scripts/publish-github-release.mjs dist/release/ltseverydayyou-Hub-Windows.exe

@@ -41,12 +41,12 @@ jobs:
       - name: Install Android SDK packages
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
-      - name: Fetch GitLab profile icon
+      - name: Fetch GitHub profile icon
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p android/app/src/main/res/drawable
-          curl -fL --retry 3 "https://gitlab.com/uploads/-/system/user/avatar/22199783/avatar.png" -o /tmp/profile-avatar
+          curl -fL --retry 3 "https://github.com/ltseverydayyou.png" -o /tmp/profile-avatar
           python3 - <<'PY'
           from pathlib import Path
           p = Path('/tmp/profile-avatar').read_bytes()
@@ -149,7 +149,7 @@ jobs:
           Android signing: ${APK_KIND}
           Signing certificate SHA-256: ${CERT_SHA256}
 
-          Includes GitHub-profile branding, app-only interface animations, customizable Android launcher icons, live loading from https://ltseverydayyou.gitlab.io/, Windows support, and in-app update notifications.
+          Includes GitHub-profile branding, app-only interface animations, customizable Android launcher icons, live loading from https://ltseverydayyou.github.io/, Windows support, and in-app update notifications.
           EOF_NOTES
 
           if gh release view "${TAG}" >/dev/null 2>&1; then
