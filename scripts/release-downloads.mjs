@@ -19,7 +19,12 @@ export const projects = {
     },
     phone: {
         id: 87851186, slug: "phone-cloner",
-        files: { android: /^VyperiaPhoneCloner-v\d+\.\d+\.\d+\.apk$/ },
+        tags: /^(?:v|windows-v|tv-v)(\d+\.\d+\.\d+)$/i,
+        files: {
+            android: /^VyperiaPhoneCloner-v\d+\.\d+\.\d+\.apk$/,
+            windows: /^VyperiaPhoneCloner-Windows-v\d+\.\d+\.\d+-x64\.exe$/,
+            tv: /^VyperiaPhoneCloner-TV-v\d+\.\d+\.\d+\.apk$/,
+        },
     },
     app: {
         id: 88041049, slug: "app-cloner",

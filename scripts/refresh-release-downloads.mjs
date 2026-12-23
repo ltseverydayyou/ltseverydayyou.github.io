@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { projects, compare, selectReleaseAssets, fetchReleases, blockAdsAndroid } from "./release-downloads.mjs";
 
 const defaultFile = new URL("../index.html", import.meta.url);
-const formats = { android: "APK", windows: "EXE", portable: "ZIP" };
+const formats = { android: "APK", windows: "EXE", portable: "ZIP", tv: "APK" };
 const attr = value => String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
 // All URLs are checked by the release selector. Keep the last working static
