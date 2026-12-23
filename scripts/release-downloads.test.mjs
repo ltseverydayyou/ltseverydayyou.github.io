@@ -75,3 +75,29 @@ const doc={getElementById(id){return {"blockads-version":selectNode,"blockads-do
 bindBlockAdsAndroid(doc);assert.equal(selectNode.disabled,false);assert.equal(downloadNode.href,upstream[0].url);
 selectNode.selectedIndex=1;selectNode.onChange();assert.equal(downloadNode.href,upstream[1].url);
 console.log("Authenticated static refresh, partial failure, no downgrade, and offline picker tests passed.");
+
+// Phone Cloner has three independent stable release streams.
+const phone = (tag, name, extra) => make("phone-cloner",tag,[name,name+".sha256"],extra);
+const phoneCurrent = select([
+    phone("v1.4.1","VyperiaPhoneCloner-v1.4.1.apk"),
+    phone("v1.4.0","VyperiaPhoneCloner-v1.4.0.apk"),
+    phone("windows-v1.0.0","VyperiaPhoneCloner-Windows-v1.0.0-x64.exe"),
+    phone("tv-v1.0.0","VyperiaPhoneCloner-TV-v1.0.0.apk"),
+    phone("tv-v9.0.0","VyperiaPhoneCloner-TV-v9.0.0.apk",{prerelease:true}),
+    phone("windows-v9.0.0","VyperiaPhoneCloner-Windows-v9.0.0-x64.exe",{draft:true}),
+],"phone");
+assert.deepEqual(Object.keys(phoneCurrent).sort(),["android","tv","windows"]);
+assert.equal(phoneCurrent.android.version,"1.4.1");
+assert.equal(phoneCurrent.windows.tag,"windows-v1.0.0");
+assert.equal(phoneCurrent.tv.tag,"tv-v1.0.0");
+const phoneCard = ["android","windows","tv"].map(p=>'<a data-phone-platform="'+p+'" href="old-'+p+'"><span data-phone-asset-version>v0.1.0</span></a>').join("");
+const currentCard = applyReleaseUpdates(phoneCard,[["phone",phoneCurrent]],[]);
+assert.match(currentCard,/data-phone-platform="android" href="[^"]+v1\.4\.1\.apk"><span data-phone-asset-version>APK \u00b7 v1\.4\.1/);
+assert.match(currentCard,/data-phone-platform="windows" href="[^"]+v1\.0\.0-x64\.exe"><span data-phone-asset-version>EXE \u00b7 v1\.0\.0/);
+assert.match(currentCard,/data-phone-platform="tv" href="[^"]+VyperiaPhoneCloner-TV-v1\.0\.0\.apk"><span data-phone-asset-version>APK \u00b7 v1\.0\.0/);
+const tvNew = select([phone("tv-v1.2.0","VyperiaPhoneCloner-TV-v1.2.0.apk")],"phone");
+const nextCard = applyReleaseUpdates(currentCard,[["phone",tvNew]],[]);
+assert.equal(nextCard, currentCard.replaceAll("tv-v1.0.0","tv-v1.2.0").replace("TV-v1.0.0.apk","TV-v1.2.0.apk").replace(/(data-phone-platform="tv"[\s\S]*?APK \u00b7 v)1\.0\.0/,(_,prefix)=>prefix+"1.2.0"));
+assert.equal(applyReleaseUpdates(nextCard,[["phone",phoneCurrent]],[]),nextCard);
+assert.equal(applyReleaseUpdates(nextCard,[],[]),nextCard);
+console.log("Phone Cloner independent Android, Windows, TV release refresh tests passed.");
