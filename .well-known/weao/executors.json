@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-27T18:12:52.425Z",
+  "fetchedAt": "2026-12-27T22:36:33.229Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -17,7 +17,7 @@
       "platform": "Windows",
       "extype": "wexecutor",
       "roleId": "1350595821728698388",
-      "purchaselink": "https://stealthpay.io/grand/potassium-lifetime",
+      "purchaselink": "https://bloxproducts.com/?affiliate_key=weao#Potassium",
       "index": 2,
       "cost": "$22.99 Lifetime",
       "decompiler": true,
@@ -383,8 +383,8 @@
     {
       "_id": "66633ac4b29bacaa7a568fdc",
       "title": "Solara",
-      "version": "0.1.9d",
-      "updatedDate": "12/26/2026 at 7:53 AM UTC",
+      "version": "0.1.9e",
+      "updatedDate": "12/27/2026 at 9:09 PM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
@@ -863,7 +863,7 @@
         "fullDescription": "No description currently available. Check back soon!"
       },
       "clientmods": true,
-      "hidden": true
+      "hidden": false
     },
     {
       "_id": "69a4acadfa8a3af13c8930a9",
