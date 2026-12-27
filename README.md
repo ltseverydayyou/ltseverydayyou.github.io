@@ -423,3 +423,9 @@ else
     warn("[Loader] Bootstrap compile error:", err)
 end
 ```
+
+## App download directory
+
+The [Refresh app download links](.github/workflows/refresh-app-downloads.yml) GitHub Actions workflow runs every 30 minutes and can also be started manually. It uses the repository's temporary `GITHUB_TOKEN` to find compatible stable release assets, keeps the previous links when a lookup fails, and updates both `main` and the existing `gh-pages` branch. It requests a Pages build explicitly after automated pushes.
+
+The website serves static, verified release URLs (including the BlockAds Android version picker). Visitors no longer consume GitHub REST API requests just by opening the page. App download patterns are in `scripts/release-downloads.mjs`. Add a new app there and add its `data-<kind>-platform` link in `index.html`.

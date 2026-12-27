@@ -101,3 +101,11 @@ assert.equal(nextCard, currentCard.replaceAll("tv-v1.0.0","tv-v1.2.0").replace("
 assert.equal(applyReleaseUpdates(nextCard,[["phone",phoneCurrent]],[]),nextCard);
 assert.equal(applyReleaseUpdates(nextCard,[],[]),nextCard);
 console.log("Phone Cloner independent Android, Windows, TV release refresh tests passed.");
+
+const component = select([make("android-google-component-control","v1.0.0",["Vyperia-Component-Control-1.0.0.apk","safetycore-placeholder.apk","verifier-placeholder.apk","contactkeys-placeholder.apk"]),make("android-google-component-control","safetycore-placeholder-v2147483647",["SafetyCore-Placeholder-v2147483647.apk"]),make("android-google-component-control","v9.0.0",["Vyperia-Component-Control-9.0.0.apk"],{draft:true})],"component-control");
+assert.deepEqual(Object.keys(component),["android"]);
+assert.equal(component.android.version,"1.0.0");
+assert.equal(component.android.name,"Vyperia-Component-Control-1.0.0.apk");
+const componentCard = '<a data-component-control-platform="android" href="old"><span data-component-control-asset-version>v0.1.0</span></a>';
+assert.match(applyReleaseUpdates(componentCard,[["component-control",component]],[]),/Vyperia-Component-Control-1\.0\.0\.apk/);
+console.log("Component Control release selection tests passed.");
