@@ -50,6 +50,10 @@ export const projects = {
         id: 89062021, slug: "vyperia-rpc",
         files: { android: /^Vyperia-RPC-v\d+\.\d+\.\d+\.apk$/ },
     },
+    "component-control": {
+        slug: "android-google-component-control",
+        files: { android: /^Vyperia-Component-Control-v?\d+\.\d+\.\d+\.apk$/ },
+    },
     "icon-manager": {
         slug: "Vyperia-Icon-Manager",
         files: { android: /^Vyperia-Icon-Manager-v\d+\.\d+\.\d+\.apk$/ },
