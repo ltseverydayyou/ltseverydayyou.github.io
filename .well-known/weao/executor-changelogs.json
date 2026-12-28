@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-28T02:44:44.500Z",
+  "fetchedAt": "2026-12-28T21:39:38.034Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -6790,8 +6790,8 @@
         "title": "Madium",
         "trackerId": "WEAO4a1j38nv",
         "_id": "69f25c438d1db84cb50c8cfe",
-        "version": "3.1.3",
-        "updatedDate": "12/12/2026 at 5:39 PM UTC",
+        "version": "4.1.0",
+        "updatedDate": "12/27/2026 at 4:15 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1j38nv",
           "name": "madium",
@@ -7684,9 +7684,137 @@
               "date": "2026-12-12T17:39:10.133Z",
               "supportedRobloxVersion": "version-70bb79661b974de9",
               "updated": true
+            },
+            {
+              "version": "3.1.4",
+              "changelog": "- Fixed `gethui()` buttons and controls not responding in UIs nested under Models.\n- Fixed tab switching in hidden UIs.\n- Fixed click priority for overlapping hidden UIs.",
+              "timestamp": 1797179741600,
+              "date": "2026-12-13T16:35:41.600Z",
+              "supportedRobloxVersion": "version-70bb79661b974de9",
+              "updated": true
+            },
+            {
+              "version": "3.1.5",
+              "changelog": "- Updated to Roblox version-dd5930ab197f4590\n- Fixed `gethui()` buttons and controls not responding in UIs nested under Models.\n- Fixed tab switching in hidden UIs.\n- Fixed click priority for overlapping hidden UIs.",
+              "timestamp": 1797379293591,
+              "date": "2026-12-16T00:01:33.591Z",
+              "supportedRobloxVersion": "version-dd5930ab197f4590",
+              "updated": true
+            },
+            {
+              "version": "3.1.6",
+              "changelog": "- Fixed All Fust Survival Anticheat Detections\n- Fixed `debug.setmetatable` using an extra argument instead of the second argument as the metatable.\n- Fixed `getcustomasset` returning broken assets for empty, unreadable, or incomplete cached files.\n- Fixed `gethui()` returning a destroyed container.\n- Fixed `readfile`, `readfileasync`, `loadfile`, and `loadfileasync` treating unreadable files as empty.",
+              "timestamp": 1797449194218,
+              "date": "2026-12-16T19:26:34.218Z",
+              "supportedRobloxVersion": "version-dd5930ab197f4590",
+              "updated": true
+            },
+            {
+              "version": "3.1.7",
+              "changelog": "- Updated to Roblox version-43c2aca1168645f1",
+              "timestamp": 1797552175324,
+              "date": "2026-12-18T00:02:55.324Z",
+              "supportedRobloxVersion": "version-43c2aca1168645f1",
+              "updated": true
+            },
+            {
+              "version": "3.1.8",
+              "changelog": "- Updated to Roblox version-c1f9d027352b4852",
+              "timestamp": 1797643293637,
+              "date": "2026-12-19T01:21:33.637Z",
+              "supportedRobloxVersion": "version-c1f9d027352b4852",
+              "updated": true
+            },
+            {
+              "version": "4.0.0",
+              "changelog": "+ Updated to Madium V4\r\n+ Improved Stability\r\n+ Reworked the desktop workbench around a tabbed Luau editor, Explorer, Output, Problems and Clients panels.\r\n  + Open, save, rename and restore script tabs, including unsaved drafts, and run the active script on selected clients.\r\n+ Reworked the editor with Luau language help, Roblox and executor completions, inline problems and ready-made snippets.\r\n  + Use Quick Open, execution history and the script library to find earlier work.\r\n  + Adjust fonts, ligatures, minimap, word wrap, cursor, whitespace, bracket colors and sticky scrolling.\r\n+ Added rebindable shortcuts for editing, execution, tabs, search, navigation and panels.\r\n+ Added Streamer mode to blur key-like values in the editor while sharing your screen.\r\n+ Reworked the desktop Output panel with client selection, level filters, search, log saving and auto-scroll controls.\r\n+ Reworked Script Hub with multiple script sources, game filters, featured and saved scripts, and open, run, copy and save actions.\r\n+ Reworked Instance Manager for launching and supervising multiple Roblox clients.\r\n  + Configure batch size, launch delay, target game and optional private-server codes.\r\n  + Relaunch clients started from this page, replace a running batch, and tile client windows by size and columns.\r\n  + Filter clients by status, inspect CPU and memory use, and restart or stop selected clients.\r\n+ Reworked Version Manager to find, download, patch, restore, launch and uninstall Roblox builds.\r\n  + Manage standard Roblox installs and supported third-party launcher folders from one page.\r\n+ Reworked Account Manager with multi-account sign-in, aliases, notes, default games, bulk launch and re-authentication.\r\n+ Added client targeting with connection and game status, resource usage and per-client controls.\r\n+ Added MCP connection status and permission presets for viewing, scripting or full control.\r\n  + Set separate permissions for game inspection, logs, code, files, settings and input.\r\n+ Reworked desktop appearance with light and dark themes, a color editor, contrast checks and shareable theme codes.\r\n  + Build a palette from two colors, adjust individual colors, and import or export themes.\r\n  + Choose animated backgrounds and adjust their color, speed, size and strength.\r\n+ Added custom image or GIF app backgrounds, editor-only backgrounds, optional looping music and Custom CSS.\r\n+ Added 20 interface translations beyond English, switchable in Settings without a restart.\r\n+ Added layout preferences for sidebar position and width, panel alignment and menu, activity and status bars.\r\n+ Added startup choices, tab restoration, always-on-top, capture privacy, close-to-tray and Discord presence controls.\r\n+ Added FPS unlock and cap controls for attached Roblox clients.\r\n+ Added a close guard that saves open tabs and asks before discarding unsaved scripts.\r\n+ Added an option to remove Madium files from patched Roblox builds on close and restore them at the next launch.\r\n+ Added a copyable support report with app and installation details.\r\n+ Added performance controls for hardware acceleration and pausing animated backgrounds when Madium is unfocused or minimized.\r\n+ Improved server-hopping stability during repeated hops and long-running sessions.\r\n+ Added Auto Rejoin controls to Account Manager.\r\n  + Enable it separately for each account and choose how long Madium waits when a client is out of a game or unresponsive.\r\n  + See the current rejoin status and how many times Madium has rejoined that account.\r\n  + If a long session disconnects, Auto Rejoin can attempt to return that account to a game.\r\n+ Added a Memory page.\r\n  + View system and Roblox client memory usage in one place.\r\n  + Clean memory manually or set usage limits and scheduled cleanup.\r\n  + Choose whether cleanup also trims Roblox clients.\r\n  + Set cleanup timers in minutes and choose what happens when memory exceeds a limit.\r\n+ Added seven themes and three layout presets to the redesigned in-game UI.\r\n  + Themes include Graphite, Madium Dark, Nord, Rose Pine, Olemad, Lxzp and Liquid Glass.\r\n  + Choose Editor and Output, Six floating panels or Centered grid.\r\n+ Added Simple Home in Settings > Editor.\r\n  + Switch quick actions to compact, one-line buttons with their descriptions in tooltips.\r\n+ Added Reduce animations in Settings > Appearance > Effects.\r\n  + Turn off decorative interface effects, transitions and animated backgrounds while keeping loading indicators visible.\r\n+ Added Continue with Discord sign-in and beta-access status in the Account panel.\r\n+ Added support for more AI apps in MCP setup.\r\n  + New choices include FreeBuff, Amp, Crush, Cline, Roo Code, Kilo Code, Zed, Kiro, LM Studio, Qwen Code and more.\r\n+ Changed MCP's connected-app tools with a broader script API and skills catalog.\r\n+ Added an optional Other folders view in Version Manager for Roblox builds outside the usual launcher folders.\r\n+ Added Corestrap detection while keeping support for existing Bloxstrap installations.\r\n+ Added All Sources and Recently Run views to the Script Hub.\r\n  + Search across script sources together and return to scripts you ran recently.\r\n+ Changed Top Scripts to slide between pages automatically and pause while a card is hovered or focused.\r\n+ Changed the desktop Explorer to support nested folders and search inside them.\r\n  + Create, rename and delete folders without leaving Madium.\r\n  + Reorder, hide and restore the Scripts, Workspace and Auto Execute sections.\r\n  + Drag the Explorer edge fully closed to hide it, then drag it back to reopen it.\r\n+ Changed the setup flow to show whether a supported Roblox build is selected, installed elsewhere, missing or could not be checked.\r\n  + Use, install or retry directly from the setup screen.\r\n+ Changed beta updates to verify downloaded files before installing them and show clearer sign-in or access errors.\r\n+ Fixed MCP downloads when the beta client is served as a regular executable.\r\n+ Changed What's new to group release notes into New, Fixed, Changed and Removed, with a short preview and an expandable full list.\r\n+ Added desktop controls for the in-game UI's toggle key, theme, layout and editor text size.\r\n+ Changed Account Manager cards to make account status and controls easier to read.\r\n+ Added runtime controls for Anti-AFK, Streamproof capture exclusion and output redirection levels.\r\n+ Changed RakNet so its enable control must be held, preventing accidental activation.\r\n+ Changed the in-game UI into movable, rounded panels with animations and controls to connect, pin and expand panels.\r\n+ Changed in-game input handling so mouse, keyboard and scrolling stay with the UI while it is open, and Roblox controls return when it closes.\r\n+ Added a saved keybind picker for opening and closing the in-game UI.\r\n+ Changed the in-game editor with Open file and Save file actions, tab rename and duplicate, and more code display options.\r\n  + Adjust line numbers, indent guides, code size, contrast and animations in Options.\r\n+ Added in-game Options for Explorer refresh timing, hidden properties, modern icons and status graphs.\r\n+ Changed Explorer selection to keep Properties and Script Viewer in sync.\r\n  + Filter and edit supported properties on the selected object.\r\n  + Script Viewer shows the selected script and clears the old source when another kind of object is selected.\r\n+ Added more in-game Explorer actions, including Copy Path, Copy ClassName, Teleport To, Save Instance, Clone and tree expansion controls.\r\n+ Changed the in-game Output panel with level filters, search, export and auto-scroll controls.\r\n+ Changed output redirection to show uncaught script errors and stack traces in Madium's Output panel.\r\n+ Changed in-game Save Place to use V4's serializer and custom decompiler, with progress shown during export.\r\n+ Fixed Save Place and Save Instance to prevent overlapping exports, write completed files safely and report progress and errors in both interfaces.\r\n+ Improved Studio exports of unions, MeshParts and other solid geometry by preserving more geometry properties.\r\n+ Added game-specific Auto Execute folders so scripts run only in the matching game.\r\n  + Put `.lua`, `.luau` or `.txt` files in a folder named for that game's PlaceId.\r\n+ Improved MCP script execution with direct module requests and returned results or errors.\r\n+ Reworked the Luau script environment with `loadstring`, shared and global environments, thread identity controls and per-Actor execution.\r\n+ Reworked script inspection for loaded modules, running scripts, closures, bytecode, hashes and script environments.\r\n+ Reworked `debug` with constant, upvalue, prototype and stack inspection and editing.\r\n+ Reworked function and metamethod hooking with restore and status helpers plus configurable `Filter` rules.\r\n+ Reworked signal tools for connection inspection, event firing, deferred events, signal hooks and restoration.\r\n+ Reworked instance tools for live and nil-parented objects, script discovery, hidden UI and click, touch and proximity events.\r\n+ Reworked property reflection with visible and hidden property lists, scriptability controls, property types and network ownership checks.\r\n+ Reworked the filesystem library with file and folder operations, script loading and asynchronous file access.\r\n  + Added native file and folder dialogs and `DirectoryWatcher` events for created, changed, deleted and renamed files.\r\n+ Reworked networking with HTTP GET, POST and `request`, response caching and `WebSocket` connections.\r\n  + WebSockets expose message, close and error events to scripts.\r\n+ Reworked the script console with print, warning, error, input, visibility, clear and title controls.\r\n+ Reworked input helpers for key presses, mouse clicks, movement and scrolling, plus window and mouse state checks.\r\n+ Reworked script utilities with `Regex` matching and replacement, `Timer`, `Stopwatch` and `Duration`.\r\n+ Reworked `cache` with invalidation, replacement and cache-status helpers.\r\n+ Reworked `raknet` with packet send and receive hooks, hook removal, traffic controls and peer lookup.\r\n+ Reworked `SaveInstanceOptions` for script decompilation, player inclusion, archivable and nil-parented objects, and ignore lists.\r\n+ Added teleport-queue controls for scripts that should run after a game transition.\r\n+ Added script controls for the FPS cap, clipboard, message boxes and Roblox window title and icon.\r\n+ Added the `csv` library for parsing and writing CSV data, with row and field helpers.\r\n+ Expanded `crypt` with hex encoding, key derivation, user encryption, sealed messages and signing helpers.\r\n  + Includes Base64, hashing, HMAC, random bytes and LZ4/Zstd compression.\r\n+ Reworked `Drawing` with lines, circles, rectangles, triangles, quads, polygons, text, images, meshes, shaders and render targets.\r\n+ Expanded `DrawingImmediate` with render targets, meshes and shader commands.\r\n+ Added HLSL shader support to `Drawing`.\r\n+ Added Vulkan support for the in-game overlay and Drawing, including Streamproof mode.\r\n+ Added `Polygon` and `PolyLine` drawing types and custom font registration through `DrawFont`.\r\n+ Expanded `Duration` with week units.\r\n+ Updated the embedded Luau compiler and runtime to version 0.751.\r\n+ Added closure and metamethod helpers including `restoremetamethod`, `ismetamethodhooked`, `getclosurecaps` and `setclosurecaps`.\r\n+ Added hidden-metatable helpers including `sethiddenmetatable`, `gethiddenmetatable` and `getproxymetatable`.\r\n+ Added GC and debugging helpers including `getweakreg`, `filtergcbysize`, `getgcstate`, `gcstep`, `getthreadpc` and `debug.getinfo`'s `protoid` field.\r\n+ Added reflection and script helpers including `getevents`, `getmethods`, `getcallbacks`, `isinstanceclass`, `getsimulationradius`, `setcallingscript`, `ismoduleloaded` and `getscriptname`.\r\n+ Added runtime helpers including `gettid`, `getfunctionaddress`, `getmemorystats`, `getdpiscale`, `worldtoscreen` and `isoverlayactive`.\r\n+ Expanded Actor scripting with `getcurrentactors`, `getthreadactors` and more reliable `LuaStateProxy` execution.\r\n+ Added `oth.is_hooked` to check whether an OTH function is hooked.\r\n+ Added script and debugging helpers including `dumpbytecode`, `getcurrentline` and `getpropertytype`.\r\n+ Added `getluaufflag` and `setluaufflag`, plus window title, window icon and mouse state helpers.\r\n+ Added HTTP response caching controls through `clearhttpcache` and `http.clearcache`.\r\n+ Expanded `raknet` with `get_peer_id` and `get_instance_by_id`.\r\n+ Changed `fireproximityprompt` to support Triggered, TriggerEnded, hold begin, hold end and Emit actions.\r\n+ Changed `trampoline_call` and `oth` to handle yields and errors more consistently.\r\n+ Changed decompilation to Madium's custom-built Krypton engine for Luau bytecode.\r\n  + Used by `decompile()`, the in-game Script Viewer and Save Place script export.\r\n  + Updated handling for nested tables, closure captures, type annotations and source line placement.\r\n+ Reworked decompiled Luau output to reconstruct conditions, loops, `break` and `continue` statements.\r\n+ Restored available local and parameter type hints and inferred descriptive names from Roblox API context.\r\n+ Recovered interpolated strings, compound assignments and Roblox-style `Vector3` values.\r\n+ Included function names, source lines and captured-variable details in decompiler annotations when available.\r\n+ Expanded `decompile()` to accept Luau functions as well as Script, LocalScript and ModuleScript instances.\r\n+ Improved Save Place script export by decompiling scripts in parallel and reusing results for identical bytecode.\r\n+ Added per-script decompilation timeouts and readable failure comments during exports.\r\n+ Improved Krypton performance on large and deeply nested scripts.\r\n+ Reduced temporary memory use while decompiling nested functions and complex control flow.\r\n+ Fixed deeply nested branches that could exhaust the decompiler's call stack.\r\n+ Improved reconstruction of tables with mixed fields, repeated keys and writes across branches.\r\n+ Fixed captured variables and shared references across loops, closures and callbacks.\r\n+ Improved local variable scopes and names in loops and nested functions.\r\n+ Fixed evaluation order in conditions, method calls, table writes and parallel assignments.\r\n+ Fixed Luau long jumps, repeat-until exits and branch merges.\r\n+ Fixed source line placement in nested calls, closures, conditions and split statements.\r\n+ Fixed lost table type annotations and contextual method names in decompiled output.\r\n+ Improved handling of varargs, numeric loop limits and string-format calls.\r\n+ Fixed the decompiler splitting values from nested function calls across separate assignments.\r\n+ Fixed the decompiler linking later results of nested calls to the wrong call in returns and loops.\r\n+ Changed the module's hooking system with a full rework aimed at reducing detection and improving compatibility.\r\n+ Fixed script identity and capabilities being lost when game code reads thread context, including after `setidentity`.\r\n+ Fixed `getfflag` and `setfflag` crashes on invalid flags.\r\n+ Expanded `gethiddenproperty` to handle more engine property types.\r\n+ Fixed `dofile` to return script results and made file writes report errors instead of failing silently.\r\n+ Fixed invalid Base64 input to return a clear error.\r\n+ Fixed `debug.getinfo` results with `\"S\"` and `\"Sl\"` options.\r\n+ Fixed custom headers on cached HTTP requests and readonly checks on hidden metatables.\r\n+ Fixed the in-game editor caret position when text is scaled.\r\n+ Improved teleport cleanup so old jobs, timers, watchers and Auto Execute work do not carry into the next game session.\r\n+ Fixed editor completions appearing inside ordinary strings and comments.\r\n+ Fixed the Luau checker to understand `if local`, `while local` and `if const`.\r\n+ Improved editor recognition of Roblox services, instance children and Luau built-ins.\r\n+ Fixed open editor tabs after a containing folder is renamed or deleted.\r\n+ Fixed unnecessary discard prompts when closing empty tabs or Shift-closing saved tabs.\r\n+ Fixed narrow Problems panels so long messages wrap and their locations remain readable.\r\n+ Added Copy All for the problems currently shown in the Problems panel.\r\n+ Fixed keyboard navigation and clipping in dropdown menus.\r\n+ Fixed long tooltips and Script Hub titles being cut off.\r\n+ Fixed right-click menus extending beyond the Madium window.\r\n+ Fixed stale client and panel state after a Roblox client detaches or closes.\r\n+ Fixed Version Manager marking builds without a hash as running.\r\n+ Fixed Help > Keyboard Shortcuts so it opens Keybinds even if Settings is already open.\r\n+ Fixed Korean, Japanese and Chinese font consistency in interface text.\r\n+ Translated the new Memory, Explorer and Script Hub controls across supported languages.\r\n+ Fixed the Home tab's context menu showing Pin when Home is the only tab.\r\n+ Fixed visual alignment in Account Manager, Settings, Home and Version Manager controls.\r\n+ Fixed the Themes, Background and Effects switchers so their rounded corners match.\r\n+ Changed FPS settings to sit with the other Roblox client settings.\r\n+ Removed the Discord and YouTube shortcuts from Keybinds.\r\n+ Bug Fixes",
+              "timestamp": 1797774995099,
+              "date": "2026-12-20T13:56:35.099Z",
+              "supportedRobloxVersion": "version-c1f9d027352b4852",
+              "updated": true
+            },
+            {
+              "version": "4.0.1",
+              "changelog": "- Fixed Heartbeat issues",
+              "timestamp": 1797776915069,
+              "date": "2026-12-20T14:28:35.069Z",
+              "supportedRobloxVersion": "version-c1f9d027352b4852",
+              "updated": true
+            },
+            {
+              "version": "4.0.2",
+              "changelog": "- Fixed Heartbeat issues\n+ Fixed `getrenv()` returning the `_G` and `shared` tables in the wrong places.\n+ Fixed `getconnections()` so `.Function`, `.Thread` and `.ForeignState` remain readable after a Lua connection disconnects.",
+              "timestamp": 1797783875134,
+              "date": "2026-12-20T16:24:35.134Z",
+              "supportedRobloxVersion": "version-c1f9d027352b4852",
+              "updated": true
+            },
+            {
+              "version": "4.0.3",
+              "changelog": "- Reworked Liquid Glass theme",
+              "timestamp": 1797801575393,
+              "date": "2026-12-20T21:19:35.393Z",
+              "supportedRobloxVersion": "version-c1f9d027352b4852",
+              "updated": true
+            },
+            {
+              "version": "4.0.4",
+              "changelog": "- Fixed Eclipse Hub hanging at “Checking auth” on Madium V4.\n- Restored the V3-compatible identifier returned by `gethwid()` and sent with script requests.\n- Fixed missing identifier headers on HTTP and WebSocket requests.",
+              "timestamp": 1797803435434,
+              "date": "2026-12-20T21:50:35.434Z",
+              "supportedRobloxVersion": "version-c1f9d027352b4852",
+              "updated": true
+            },
+            {
+              "version": "4.0.5",
+              "changelog": "+ Close to tray is now off by default\n+ Close Madium To Tray is now off By Default\n+ Turn it back on in Settings > General > Close to tray\n+ The internal UI is now off by default\n+ Turn it on in Settings > Client > Enable internal UI if you use it\n+ Both settings are switched off once after this update, and stay on once you turn them back on",
+              "timestamp": 1797807395465,
+              "date": "2026-12-20T22:56:35.465Z",
+              "supportedRobloxVersion": "version-c1f9d027352b4852",
+              "updated": true
+            },
+            {
+              "version": "4.0.6",
+              "changelog": "**Interface**\n\n- Added **Unlock window size** in Settings → Client → Runtime. Roblox can shrink below its usual minimum size and render fewer pixels.\n- Added translations for the new window size setting.\n- Internal UI panels now remember their positions and sizes across Madium restarts when the display size matches.\n- Internal UI options now persist across restarts.\n- Fixed the device ID changing after a Madium reinstall by preserving its seed and initializing it at startup.\n\n**Module**\n\n- Reduced idle CPU work in the scheduler, timers, RakNet, hidden UI, drawing, and runtime hooks.\n- Stopped rendering empty overlay frames and released oversized draw lists when cleared.\n- Kept the frame rate cap effective while Roblox is in the background.\n- Reduced authentication heartbeat overhead and kept its timing steadier during long sessions.\n- Fixed hidden UI cleanup when leaving a game, including 3D models that could leave stale joints and cause crashes.\n- Fixed cleanup of yielded hook calls when their Luau threads are destroyed.\n- Fixed stale capability resolution when scripts switch execution contexts.\n- Improved WebSocket and directory watcher cleanup when the execution environment resets.\n- Fixed a regression that could drop WebSocket messages or collapse directory watcher events under heavy activity.\n- Added `Connected`, `Script`/`Source`, and `Actor` details to `getconnections()` results, including connections from another Luau VM.\n- Added `getscriptthreads()` to return a script’s live threads in the calling VM.\n- Improved `getscriptclosure()` so `require` is available even when the script has no running thread.\n- Added `LuaStateProxy.Deleted` to identify a removed Actor state.\n- Fixed hidden `UniqueId` reads and writes to use Roblox’s GUID format while keeping place exports in their expected format.\n- Kept `getfunctionhash()` results in the V3-compatible format.\n\n**decompiler**\n\n- Reworked expression and variable declaration recovery using SSA analysis.\n- Improved reconstruction of branches, loops, and structured control flow.\n- Fixed variable ownership across branch joins and captured closures.\n- Improved lexical scopes and variable placement in decompiled Luau.\n- Improved recovery of table constructor keys and arithmetic updates.\n- Flattened loop guards while preserving closures shared across branches.\n- Improved local names using binding roles and available debug names.\n- Added an optional learned naming model for more descriptive local names.\n- Refined folding, inlining, declarations, and multiple-return handling.",
+              "timestamp": 1797880476120,
+              "date": "2026-12-21T19:14:36.120Z",
+              "supportedRobloxVersion": "version-c1f9d027352b4852",
+              "updated": true
+            },
+            {
+              "version": "4.0.7",
+              "changelog": "+ Improved Stability\n+ Fixed script calls when a coroutine closes during execution.\n+ Removed limits that could drop WebSocket messages and directory watcher events.\n+ Added Farm mode with Balanced, High, Extra high, Max, and Custom presets.\n+ Can lower frame rate and process priority, hide 3D rendering, and trim Roblox memory.\n+ Enables Anti-AFK and keeps Auto Rejoin retrying after temporary failures.\n+ Removed the Multi-instance setting and its launch prompt. ( Multi instance still works if you launch your accounts through Madiums emulator, its built in )\n+ Fixed NetAssetRef reflection properties to return nil instead of invalid pointer data.\n+ Bug Fixes",
+              "timestamp": 1797980076905,
+              "date": "2026-12-22T22:54:36.905Z",
+              "supportedRobloxVersion": "version-c1f9d027352b4852",
+              "updated": true
+            },
+            {
+              "version": "4.0.8",
+              "changelog": "Module\n\n- Added Headless Farm Mode. It hides the Roblox window after joining, skips rendering, and restores the window when turned off.\n- Fixed Auto Execute running on clients that were not selected.\n- Added animated GIF playback to Drawing Image objects.\n- Applied Decompiler settings to script decompilation, Explorer, and `saveinstance`.\n\nDecompiler\n\n- Improved results for deeply nested scripts and closures.\n- Fixed the order of operations in complex conditions and captured variables.\n- Improved handling of damaged bytecode and incomplete type information.\n- Kept large expressions from becoming excessively complex.\n- Added variable naming styles and more control over output formatting.\n- Improved stability when a script fails to decompile.\n- Removed AI naming temporarily. Descriptive and Numbered naming remain available.\n\nUI\n\n- Added a Headless switch under Client → Farm Mode. Hidden clients remain visible in the client list and freeze detection.\n- Updated Decompiler settings and made the preview show actual decompiled output.\n- Fixed editor tabs not refreshing when files change outside Madium. Unsaved edits are preserved, with a warning and reload option.\n- Improved console responsiveness when scripts print many lines.\n- Removed the separate Performance Mode tab. Farm Mode remains under Client, and previously saved standalone Performance Mode is switched off.",
+              "timestamp": 1798138739642,
+              "date": "2026-12-24T18:58:59.642Z",
+              "supportedRobloxVersion": "version-c1f9d027352b4852",
+              "updated": true
+            },
+            {
+              "version": "4.0.9",
+              "changelog": "- Updated to version-52ce6b53b208434f",
+              "timestamp": 1798155996336,
+              "date": "2026-12-24T23:46:36.336Z",
+              "supportedRobloxVersion": "version-52ce6b53b208434f",
+              "updated": true
+            },
+            {
+              "version": "4.1.0",
+              "changelog": "+ Improved Stability\n+ Module and Renderer\n+ Fixed the in-game overlay and Drawing disappearing after Roblox replaces its Direct3D 11 device while joining another game.\n+ Added animated GIF playback to Drawing Image objects.\n+ Decompiler\n+ Added Luau class and type annotation recovery, and reconstructed calls that the compiler inlined.\n+ Recovered grouped local declarations and table fields containing calls.\n+ Fixed loop variables, captures, conditions, returns and deeply nested output.\n+ Rejected damaged bytecode instead of producing misleading Luau.\n+ Improved speed and memory use on complex scripts.\n+ Interface\n+ Added game and account choices for Auto Execute scripts.\n+ Click the filter icon next to a script, or right-click it and pick \"Choose games and accounts…\".\n+ Type a game ID, paste a game link or pick a game that is open now, then tick the accounts to run it on.\n+ Leave games or accounts empty to allow any. If both are set, both have to match.\n+ Limited scripts run once each time a matching client joins, while Madium is open.\n+ Improved the Clients panel with a wider layout and full game IDs.\n+ Hover over a client's memory use to see its CPU use and process ID.\n+ Removed the File, Edit, Selection, View, Go, Run, Terminal and Help menu from the title bar, along with its setting. Keyboard shortcuts still work.\n+ Fixed tabs and code showing through the Clients panel on the Glass theme and while the panel opens.\n+ Bug Fixes",
+              "timestamp": 1798388138508,
+              "date": "2026-12-27T16:15:38.508Z",
+              "supportedRobloxVersion": "version-52ce6b53b208434f",
+              "updated": true
             }
           ],
-          "count": 111
+          "count": 127
         }
       },
       "WEAO76ngr5y7": {
@@ -10071,8 +10199,8 @@
         "title": "Lucid",
         "trackerId": "WEAO97bjy744",
         "_id": "6ae3b3eb42f3bd8b198f1484",
-        "version": "1.0.4",
-        "updatedDate": "12/08/2026 at 5:01 PM UTC",
+        "version": "1.0.5",
+        "updatedDate": "12/25/2026 at 7:38 PM UTC",
         "changelogs": {
           "trackerId": "WEAO97bjy744",
           "name": "lucid",
@@ -10085,9 +10213,25 @@
               "date": "2026-11-15T23:14:52.578Z",
               "supportedRobloxVersion": "version-4ea8e85481e34f46",
               "updated": true
+            },
+            {
+              "version": "1.0.4",
+              "changelog": "Updated to support the latest Roblox version.",
+              "timestamp": 1797380258354,
+              "date": "2026-12-16T00:17:38.354Z",
+              "supportedRobloxVersion": "version-dd5930ab197f4590",
+              "updated": true
+            },
+            {
+              "version": "1.0.5",
+              "changelog": "Christmas section under account settings\nSmall bugs",
+              "timestamp": 1798227504884,
+              "date": "2026-12-25T19:38:24.884Z",
+              "supportedRobloxVersion": "version-52ce6b53b208434f",
+              "updated": true
             }
           ],
-          "count": 1
+          "count": 3
         }
       },
       "WEAO34bkf821": {

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-28T02:44:44.500Z",
+  "fetchedAt": "2026-12-28T21:39:38.034Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -336,8 +336,8 @@
     {
       "_id": "680eaddf8b44717c060fcf8d",
       "title": "Velocity",
-      "version": "1.7.7",
-      "updatedDate": "12/26/2026 at 5:50 PM UTC",
+      "version": "1.7.8",
+      "updatedDate": "12/28/2026 at 1:11 PM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
@@ -1094,8 +1094,8 @@
     {
       "_id": "6a8fee3adb361db6523cd934",
       "title": "Axis",
-      "version": "0.6.1-9c0394c0a2005164",
-      "updatedDate": "12/28/2026 at 1:25 AM UTC",
+      "version": "0.6.2-3360ab19a2005164",
+      "updatedDate": "12/28/2026 at 1:58 PM UTC",
       "uncStatus": false,
       "free": false,
       "detected": false,
@@ -1255,8 +1255,8 @@
     {
       "_id": "6ae948e0af01819b3a1c0b5c",
       "title": "Athena",
-      "version": "1.1.9",
-      "updatedDate": "12/27/2026 at 10:59 PM UTC",
+      "version": "1.2.1",
+      "updatedDate": "12/28/2026 at 6:23 PM UTC",
       "uncStatus": true,
       "free": true,
       "cost": "$4.99 Weekly",
