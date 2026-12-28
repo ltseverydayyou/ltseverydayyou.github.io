@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-27T22:36:33.229Z",
+  "fetchedAt": "2026-12-28T02:44:44.500Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -1017,12 +1017,12 @@
       "_id": "6a0ea99cfd26ad90bea624eb",
       "title": "Lumen",
       "version": "1.0.9",
-      "updatedDate": "12/16/2026 at 3:09 AM UTC",
+      "updatedDate": "12/28/2026 at 2:34 AM UTC",
       "uncStatus": false,
       "free": false,
       "detected": false,
-      "rbxversion": "version-dd5930ab197f4590",
-      "updateStatus": false,
+      "rbxversion": "version-52ce6b53b208434f",
+      "updateStatus": true,
       "websitelink": "https://getlumen.net/",
       "discordlink": "https://discord.gg/U6RKvuEBDv",
       "purchaselink": "https://bloxproducts.com/r/weao#Lumen",
@@ -1094,8 +1094,8 @@
     {
       "_id": "6a8fee3adb361db6523cd934",
       "title": "Axis",
-      "version": "0.6.0-b64b0f99a2005164",
-      "updatedDate": "12/24/2026 at 11:16 PM UTC",
+      "version": "0.6.1-9c0394c0a2005164",
+      "updatedDate": "12/28/2026 at 1:25 AM UTC",
       "uncStatus": false,
       "free": false,
       "detected": false,
@@ -1123,8 +1123,8 @@
     {
       "_id": "6a97a0b604f7721eb84803fd",
       "title": "Isaeva",
-      "version": "2.8.3.2",
-      "updatedDate": "12/26/2026 at 6:10 PM UTC",
+      "version": "2.8.4",
+      "updatedDate": "12/27/2026 at 11:31 PM UTC",
       "uncStatus": true,
       "free": false,
       "detected": true,
@@ -1255,8 +1255,8 @@
     {
       "_id": "6ae948e0af01819b3a1c0b5c",
       "title": "Athena",
-      "version": "1.1.8",
-      "updatedDate": "12/25/2026 at 4:40 PM UTC",
+      "version": "1.1.9",
+      "updatedDate": "12/27/2026 at 10:59 PM UTC",
       "uncStatus": true,
       "free": true,
       "cost": "$4.99 Weekly",

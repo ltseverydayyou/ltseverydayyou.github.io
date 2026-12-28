@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-27T22:36:33.229Z",
+  "fetchedAt": "2026-12-28T02:44:44.500Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -4685,8 +4685,8 @@
         "title": "Wave",
         "trackerId": "WEAO2c8e5827",
         "_id": "662ae7576238b7f2082f253b",
-        "version": "NEW-1.6.5",
-        "updatedDate": "12/08/2026 at 5:18 PM UTC",
+        "version": "NEW-1.6.6_RC6_2",
+        "updatedDate": "12/26/2026 at 7:00 PM UTC",
         "changelogs": {
           "trackerId": "WEAO2c8e5827",
           "name": "wave",
@@ -4699,9 +4699,57 @@
               "date": "2026-12-08T16:51:47.216Z",
               "supportedRobloxVersion": "version-a6be0dc9d0dd480e",
               "updated": true
+            },
+            {
+              "version": "NEW-1.6.6_RC2",
+              "changelog": "Added `ImGui` library\nAdded GPU and CPU resources to Drawing\nExpanded `DrawingImmediate` with rendering and compute support\nAdded `Loaded` to Drawing fonts and the `Montserrat` font\nAdded shader capture and override APIs to Drawing\nAdded new shader properties and aliases\nFixed full-screen shader rendering and GPU synchronization issues\nImproved GPU resource `Readback` to prevent render thread stalls\nAdded Synapse v3 Filter API with `getfilter` and filter types\nAdded filter support to `hookfunction`, `hookmetamethod`, and `oth.hook`\nFixed `oth.hook` not returning the original function\nFixed `UserdataTypeFilter` capturing the wrong argument\nReduced idle CPU usage and background polling\nImproved HTTP and WebSocket performance with shared connection pools\nFixed hidden property lookup issues\nFixed a property blocklist bypass\nFixed RakNet hook installation and safety issues\nAdded a 16 MiB packet size limit to RakNet",
+              "timestamp": 1797378963729,
+              "date": "2026-12-15T23:56:03.729Z",
+              "supportedRobloxVersion": "version-dd5930ab197f4590",
+              "updated": true
+            },
+            {
+              "version": "NEW-1.6.6_RC3",
+              "changelog": "Added optional boolean arguments to `hookfunction`, `hookmetamethod`, and `oth.hook`\nImproved hook filter argument validation\nFixed `oth.hook` filter dispatch and unmatched calls\nFixed `InstanceTypeFilter` handling non-Instance arguments\nFixed a stack validation issue in the `oth` dispatcher\nFixed D3D11 rendering, shader, and idle render loop issues\nFixed CPU and RAM settings not being reapplied correctly\nFixed HTTP and WebSocket connection pool fallback issues",
+              "timestamp": 1797555091810,
+              "date": "2026-12-18T00:51:31.810Z",
+              "supportedRobloxVersion": "version-43c2aca1168645f1",
+              "updated": true
+            },
+            {
+              "version": "NEW-1.6.6_RC4",
+              "changelog": "Added recursive listing support to `listfiles(path, true)`\nSeparated `renamefile` from `movefile`\nAdded `ConstantCount` filtering to `filtergc`\nFixed script environment and thread lookups selecting dead coroutines\nFixed decompiler branch merging with variable-result returns\nFixed decompiler loop recovery with variable-result returns\nFixed decompiler mishandling tables across control-flow boundaries",
+              "timestamp": 1797704479851,
+              "date": "2026-12-19T18:21:19.851Z",
+              "supportedRobloxVersion": "version-c1f9d027352b4852",
+              "updated": true
+            },
+            {
+              "version": "NEW-1.6.6_RC5_XMAS",
+              "changelog": "Improved script execution speed in Wave\nImproved `newcclosure` and hooked function performance\nReduced CPU, GPU, and memory usage\nUpdated `getinstances` to return all game instances\nImproved `getconnections` support for Actor connections\nUpdated `isfunctionhooked` to exclude `oth.hook` hooks  (eclipse hub compat)\nImproved Drawing image loading and property updates\nImproved `request` error and status messages\nAdded a 64 MB unread message limit to WebSockets\nMitigated several vulnerabilities involving restricted Roblox APIs\nImproved `GetObjects` URL validation\nFixed crashes when removing active filtered hooks\nFixed `restorefunction` interfering with `oth.hook`\nFixed hook removal issues with `newcclosure`\nFixed `coroutine.running` inside protected hook calls\nFixed nested `oth.hook` yielding, errors, and thread handling\nFixed `setfenv(0, env)` inside `oth.hook`\nFixed hook traceback issues and script line exposure\nFixed `getconnections` memory leaks and `:Disconnect()` issues\nFixed `firesignal` and `:Fire()` resuming inactive threads\nFixed Drawing text outline transparency\nFixed Drawing fonts not updating after property changes\nFixed ImGui widget state and `BeginChild` issues\nFixed ImGui blur appearing on collapsed windows\nFixed GPU resource uploads failing silently\nFixed `HttpGet` caching disabled requests\nFixed multiline scripts losing line breaks when switching tabs\nFixed Luau features being enabled prematurely\nFixed startup hangs and local app data errors",
+              "timestamp": 1798156638647,
+              "date": "2026-12-24T23:57:18.647Z",
+              "supportedRobloxVersion": "version-52ce6b53b208434f",
+              "updated": true
+            },
+            {
+              "version": "NEW-1.6.6_RC5_XMAS2",
+              "changelog": "**🎄 Jolly: Limited-time `Lifetime Keys` are now available through our resellers! 🎅**\n**🎁 Complete UI rewrite and overhaul with over 7 major features and hundreds of smaller additions!**\nImproved `print` output isolation from Roblox's log history\nFixed crashes related to yielding functions and UI updates\nFixed crashes involving `BeginTarget` and file dialogs\nFixed `replicatesignal` memory leaks and content ID crashes\nFixed blocked functions causing scripts to hang indefinitely\nFixed `hookfunction` affecting copied Lua functions\nFixed `coroutine.yield` and `coroutine.status` inside `oth.hook`\nFixed `getfenv(0)` returning the wrong environment inside `oth.hook`\nFixed yielding issues in `trampolinecall`\nFixed `CallerFilter` incorrectly identifying game functions\nFixed `debug.info` exposing hooked functions to game scripts\nFixed `getcustomasset` files being detectable through `ContentProvider`",
+              "timestamp": 1798221950925,
+              "date": "2026-12-25T18:05:50.925Z",
+              "supportedRobloxVersion": "version-52ce6b53b208434f",
+              "updated": true
+            },
+            {
+              "version": "NEW-1.6.6_RC6_2",
+              "changelog": "Fixed an occasional crash\nFixed hooked Lua functions adding extra call stack levels\nFixed `debug.getinfo` and `getfenv` returning incorrect stack information\nFixed `debug`, `getfenv`, and `setfenv` misidentifying script callers\nFixed caller detection through cloned `pcall` and `xpcall`\nFixed `coroutine.running` inside `oth.hook` with cloned protected calls\nFixed `debug.info` handling invalid and large stack levels\nFixed `xpcall` tracebacks missing `oth.hook` frames\nFixed `replicatesignal` crashes with numeric arguments\nFixed potential crashes when setting hidden numeric properties",
+              "timestamp": 1798311657509,
+              "date": "2026-12-26T19:00:57.509Z",
+              "supportedRobloxVersion": "version-52ce6b53b208434f",
+              "updated": true
             }
           ],
-          "count": 1
+          "count": 7
         }
       },
       "WEAO74bee327": {
@@ -4722,8 +4770,8 @@
         "title": "Volcano",
         "trackerId": "WEAO57c866d0",
         "_id": "681baa53ab565e11d3feba0e",
-        "version": "v3.2.13.5",
-        "updatedDate": "12/08/2026 at 5:01 PM UTC",
+        "version": "v3.2.15.5",
+        "updatedDate": "12/25/2026 at 3:51 AM UTC",
         "changelogs": {
           "trackerId": "WEAO57c866d0",
           "name": "volcano",
@@ -5360,9 +5408,49 @@
               "date": "2026-12-08T17:01:04.280Z",
               "supportedRobloxVersion": "version-70bb79661b974de9",
               "updated": true
+            },
+            {
+              "version": "v3.2.14",
+              "changelog": "[>] Updated for version-dd5930ab197f4590",
+              "timestamp": 1797481863252,
+              "date": "2026-12-17T04:31:03.252Z",
+              "supportedRobloxVersion": "version-dd5930ab197f4590",
+              "updated": true
+            },
+            {
+              "version": "v3.2.15",
+              "changelog": "[>] Updated for version-43c2aca1168645f1\n[>] Added Multi-Instance Support",
+              "timestamp": 1797559635537,
+              "date": "2026-12-18T02:07:15.537Z",
+              "supportedRobloxVersion": "version-43c2aca1168645f1",
+              "updated": true
+            },
+            {
+              "version": "v3.2.15.2",
+              "changelog": "[>] Updated for version-c1f9d027352b4852",
+              "timestamp": 1797647701237,
+              "date": "2026-12-19T02:35:01.237Z",
+              "supportedRobloxVersion": "version-c1f9d027352b4852",
+              "updated": true
+            },
+            {
+              "version": "v3.2.15.4",
+              "changelog": "[>] Fixed rare crashes when injecting",
+              "timestamp": 1797823204235,
+              "date": "2026-12-21T03:20:04.235Z",
+              "supportedRobloxVersion": "version-c1f9d027352b4852",
+              "updated": true
+            },
+            {
+              "version": "v3.2.15.5",
+              "changelog": "[>] Updated for version-52ce6b53b208434f\n[>] Merry Christmas everyone!",
+              "timestamp": 1798170692738,
+              "date": "2026-12-25T03:51:32.738Z",
+              "supportedRobloxVersion": "version-52ce6b53b208434f",
+              "updated": true
             }
           ],
-          "count": 79
+          "count": 84
         }
       },
       "WEAO719ba76e": {
@@ -5384,7 +5472,7 @@
         "trackerId": "WEAO30580ddb",
         "_id": "688c1b3ccc42af0ea95977e3",
         "version": "v2",
-        "updatedDate": "12/08/2026 at 5:00 PM UTC",
+        "updatedDate": "12/24/2026 at 11:17 PM UTC",
         "changelogs": {
           "trackerId": "WEAO30580ddb",
           "name": "serotonin",
@@ -5801,8 +5889,8 @@
         "title": "MacSploit",
         "trackerId": "WEAO10179289",
         "_id": "692794d789eb1e034ad699c3",
-        "version": "749.1",
-        "updatedDate": "12/04/2026 at 11:15 AM UTC",
+        "version": "751.1",
+        "updatedDate": "12/24/2026 at 1:16 AM UTC",
         "changelogs": {
           "trackerId": "WEAO10179289",
           "name": "macsploit",
@@ -6247,9 +6335,17 @@
               "date": "2026-12-04T11:15:55.362Z",
               "supportedRobloxVersion": "version-b1d67a8b6a484cff",
               "updated": true
+            },
+            {
+              "version": "751.1",
+              "changelog": "- updated macsploit to latest roblox version\n- changed version on old app to be dynamic\n- fixed app crashes on old app",
+              "timestamp": 1798074989506,
+              "date": "2026-12-24T01:16:29.506Z",
+              "supportedRobloxVersion": "version-946bb971ab374656",
+              "updated": true
             }
           ],
-          "count": 55
+          "count": 56
         }
       },
       "6949f6f40260ad9e36c736ff": {
