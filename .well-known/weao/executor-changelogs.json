@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-29T12:58:22.448Z",
+  "fetchedAt": "2026-12-29T20:44:09.807Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -10,7 +10,7 @@
         "trackerId": "WEAO00393718",
         "_id": "67d6005efa8c791236079278",
         "version": "2.7.6",
-        "updatedDate": "12/25/2026 at 2:21 PM UTC",
+        "updatedDate": "12/29/2026 at 4:17 PM UTC",
         "changelogs": {
           "trackerId": "WEAO00393718",
           "name": "potassium",
@@ -1149,8 +1149,8 @@
         "title": "DX9WARE V2",
         "trackerId": "WEAO1181f437",
         "_id": "66837bf003fe5828bec91bc5",
-        "version": "1.1.235",
-        "updatedDate": "12/25/2026 at 1:16 AM UTC",
+        "version": "1.1.236",
+        "updatedDate": "12/29/2026 at 4:19 PM UTC",
         "changelogs": {
           "trackerId": "WEAO1181f437",
           "name": "dx9ware",
@@ -1740,8 +1740,8 @@
         "title": "SirHurt",
         "trackerId": "WEAO5caeb4a7",
         "_id": "67c8a2cb376f9e598b466705",
-        "version": "V5.488",
-        "updatedDate": "12/24/2026 at 11:39 PM UTC",
+        "version": "V5.489",
+        "updatedDate": "12/29/2026 at 7:01 PM UTC",
         "changelogs": {
           "trackerId": "WEAO5caeb4a7",
           "name": "sirhurt",
