@@ -109,3 +109,23 @@ assert.equal(component.android.name,"Vyperia-Component-Control-1.0.0.apk");
 const componentCard = '<a data-component-control-platform="android" href="old"><span data-component-control-asset-version>v0.1.0</span></a>';
 assert.match(applyReleaseUpdates(componentCard,[["component-control",component]],[]),/Vyperia-Component-Control-1\.0\.0\.apk/);
 console.log("Component Control release selection tests passed.");
+
+const ytApk = "Vyperia-Android-arm64.apk", ytZip = "Vyperia-Windows-x64.zip";
+const ytRelease = (tag, files, extra) => make("vyperia-yt-dlp", tag, files, extra);
+const ytStable = select([
+    ytRelease("v1.0.0", [ytApk, ytZip]),
+    ytRelease("v1.1.0", [ytApk]),
+    ytRelease("v1.2.0", [ytZip], { draft: true }),
+    ytRelease("v2.0.0", [ytApk, ytZip], { prerelease: true }),
+    ytRelease("v3.0.0", [ytZip+".sha256", "Vyperia-Android-x86.apk"]),
+    make("other", "v4.0.0", [ytApk, ytZip]),
+], "ytdlp");
+assert.equal(ytStable.android.tag, "v1.1.0");
+assert.equal(ytStable.portable.tag, "v1.0.0");
+const ytCard = ["android","portable"].map(p => '<a data-ytdlp-platform="'+p+'" href="old"><span data-ytdlp-asset-version>v0.1.0</span></a>').join("");
+const ytLinks = applyReleaseUpdates(ytCard, [["ytdlp",ytStable]], []);
+assert.match(ytLinks, /v1\.1\.0\/Vyperia-Android-arm64\.apk"><span data-ytdlp-asset-version>APK \u00b7 v1\.1\.0/);
+assert.match(ytLinks, /v1\.0\.0\/Vyperia-Windows-x64\.zip"><span data-ytdlp-asset-version>ZIP \u00b7 v1\.0\.0/);
+const ytOlder = select([ytRelease("v0.9.9", [ytApk, ytZip])], "ytdlp");
+assert.equal(applyReleaseUpdates(ytLinks, [["ytdlp",ytOlder]], []), ytLinks);
+console.log("Vyperia yt-dlp Android APK and Windows ZIP release refresh tests passed.");

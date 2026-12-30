@@ -66,6 +66,13 @@ export const projects = {
             windows: /^VyperiaLagSwitch(?:-Windows)?(?:-v\d+\.\d+\.\d+)?\.exe$/i,
         },
     },
+    ytdlp: {
+        slug: "vyperia-yt-dlp",
+        files: {
+            android: /^Vyperia-Android-arm64\.apk$/,
+            portable: /^Vyperia-Windows-x64\.zip$/,
+        },
+    },
     optimizer: {
         id: 88913030, slug: "vyperia-optimizer",
         files: { windows: /^Vyperia-Optimizer\.exe$/, android: /^Vyperia-Optimizer\.apk$/ },
