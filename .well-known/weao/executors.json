@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-30T01:49:51.366Z",
+  "fetchedAt": "2026-12-30T09:11:01.406Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -284,13 +284,13 @@
     {
       "_id": "67576d22d9181811c292bb79",
       "title": "Volt",
-      "version": "1.4.3.12",
-      "updatedDate": "12/27/2026 at 3:34 AM UTC",
+      "version": "1.4.4.2",
+      "updatedDate": "12/30/2026 at 5:25 AM UTC",
       "uncStatus": true,
       "free": false,
       "detected": true,
-      "rbxversion": "version-52ce6b53b208434f",
-      "updateStatus": false,
+      "rbxversion": "version-dad5a61e875c45b3",
+      "updateStatus": true,
       "websitelink": "https://volt.rs/",
       "discordlink": "https://discord.com/invite/voltbz",
       "beta": false,
@@ -554,13 +554,13 @@
     {
       "_id": "681baa53ab565e11d3feba0e",
       "title": "Volcano",
-      "version": "v3.2.15.5",
-      "updatedDate": "12/25/2026 at 3:51 AM UTC",
+      "version": "v3.2.15.6",
+      "updatedDate": "12/30/2026 at 4:19 AM UTC",
       "uncStatus": true,
       "free": true,
       "detected": true,
-      "rbxversion": "version-52ce6b53b208434f",
-      "updateStatus": false,
+      "rbxversion": "version-dad5a61e875c45b3",
+      "updateStatus": true,
       "websitelink": "https://volcano.wtf",
       "discordlink": "https://volcano.wtf/discord.html",
       "beta": false,
