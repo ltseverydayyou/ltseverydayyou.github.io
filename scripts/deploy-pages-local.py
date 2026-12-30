@@ -9,7 +9,7 @@ import tempfile
 PROJECTS = {
     "ltseverydayyou": ["public/"],
     "rdd": ["src/", "api/"],
-    "ltseverydayyou.github.io": ["index.html", "site.css", "site-motion.js", ".nojekyll", "ServiceResolver.luau", "UIprotector.luau", "game_checker.luau", "stuffs.luau", ".well-known/", "images/", "SFX/", "scripts/", "tools/"],
+    "ltseverydayyou.github.io": ["index.html", "site.css", "site-motion.js", ".nojekyll", "ServiceResolver.luau", "UIprotector.luau", "game_checker.luau", "stuffs.luau", ".well-known/", "images/", "SFX/", "scripts/", "tools/", "radio/"],
     "NA-docs": ["index.html", ".nojekyll"],
     "Nameless-Admin": None,
     "uuuuuuu": None,
