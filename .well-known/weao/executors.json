@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-30T09:11:01.406Z",
+  "fetchedAt": "2026-12-30T17:14:55.283Z",
   "data": [
     {
       "_id": "67d6005efa8c791236079278",
@@ -1258,8 +1258,8 @@
       "version": "1.2.2",
       "updatedDate": "12/29/2026 at 10:54 AM UTC",
       "uncStatus": true,
-      "free": true,
-      "cost": "$4.99 Weekly",
+      "free": false,
+      "cost": "$19.99 Lifetime",
       "detected": true,
       "rbxversion": "version-dad5a61e875c45b3",
       "updateStatus": true,
@@ -1288,7 +1288,7 @@
       },
       "hasIssues": false,
       "raknet": true,
-      "keysystem": true,
+      "keysystem": false,
       "slug": {
         "fullDescription": "",
         "logo": "https://cdn.weao.gg/slug/athena/logo.png",
