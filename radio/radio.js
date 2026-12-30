@@ -1,10 +1,11 @@
 "use strict";
 const stations = {
-  radio1: {name:"Радио 1 Рок", urls:["https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_1_ROCKAAC_H.aac?dist=WEBSITEBG","https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_1_ROCKAAC_L.aac?dist=WEBSITEBG"]},
-  classic: {name:"Classic Metal Radio",urls:["https://quincy.torontocast.com:2100/stream"]},
-  zrock: {name:"Z-Rock",urls:["https://cdn.bweb.bg/radio/z-rock.mp3"]},
-  naxi: {name:"Naxi Radio",urls:["https://naxi128ssl.streaming.rs:9152/;stream.nsv","https://naxi128ssl.streaming.rs:9152/"]},
-  vanilla: {name:"Vanilla Radio – Smooth Flavors",urls:["https://smooth.vanillaradio.com:8032/live"]}
+  radio1: {site:"https://radio1rock.bg/",name:"Радио 1 Рок", urls:["https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_1_ROCKAAC_H.aac?dist=WEBSITEBG","https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_1_ROCKAAC_L.aac?dist=WEBSITEBG"]},
+  classic: {site:"https://www.radio.net/s/classicmetal",name:"Classic Metal Radio",urls:["https://quincy.torontocast.com:2100/stream"]},
+  zrock: {site:"https://zrock.bg/",name:"Z-Rock",urls:["https://cdn.bweb.bg/radio/z-rock.mp3"]},
+  naxi: {site:"https://www.naxi.rs/live",name:"Naxi Radio",urls:["https://naxi128ssl.streaming.rs:9152/;stream.nsv","https://naxi128ssl.streaming.rs:9152/"]},
+  vanilla: {site:"https://vanillaradio.com/listen-smooth-flavors/",name:"Vanilla Radio – Smooth Flavors",urls:["https://smooth.vanillaradio.com:8032/live"]},
+  hardradio:{site:"https://www.radio.net/s/hardradio",name:"HardRadio",embeds:["https://tunein.com/embed/player/s17292/?background=dark&autoplay=true","https://myradioonline.net/radio-embed/115137/"]}
 };
 const $ = id => document.getElementById(id);
 const read = (key, fallback) => {try{return localStorage.getItem("radio:"+key) ?? fallback}catch{return fallback}};
@@ -12,17 +13,19 @@ const save = (key,value) => {try{localStorage.setItem("radio:"+key,value)}catch{
 let selected=read("station","radio1");
 if(!Object.hasOwn(stations,selected)) selected="radio1";
 let volume=Math.max(0,Math.min(100,Number(read("volume","100"))||0));
-let current=null, wanted=false, state="ready", generation=0, attempt=0, sourceIndex=0, retryTimer=null, startTimer=null, lastProgress=0, lastPosition=-1, lastTick=0, playStarted=0;
-const statusText={ready:"Готово за слушане",connecting:"Свързване…",playing:"Радиото свири",stopped:"Радиото е спряно",buffering:"Зареждане на звука…",offline:"Няма интернет. Изчакване…",blocked:"Натиснете Пусни, за да продължите"};
+let current=null, wanted=false, state="ready", generation=0, attempt=0, sourceIndex=0, retryTimer=null, startTimer=null, lastProgress=0, lastPosition=-1, lastTick=0, playStarted=0, embedIndex=0;
+const statusText={embedded:"Вграден плеър · натиснете ▶ при нужда",ready:"Готово за слушане",connecting:"Свързване…",playing:"Радиото свири",stopped:"Радиото е спряно",buffering:"Зареждане на звука…",offline:"Няма интернет. Изчакване…",blocked:"Натиснете Пусни, за да продължите"};
 function render(next, message){
   state=next;
   document.querySelector(".desk").dataset.state=state;
   $("selected").textContent=stations[selected].name;
+  $("official").href=stations[selected].site;
+  $("volumeRow").hidden=state==="embedded";
   $("status").textContent=message||statusText[state]||"Свързване отново…";
   $("playText").textContent=wanted?"Спри":"Пусни";
   $("play").setAttribute("aria-label",wanted?"Спри радиото":"Пусни радиото");
   $("playIcon").setAttribute("d",wanted?"M6 5h4v14H6zm8 0h4v14h-4z":"M8 5v14l12-7z");
-  $("connection").textContent=state==="playing"?"Свързано":state==="offline"?"Изчакване на интернет":"Автоматично възстановяване";
+  $("connection").textContent=state==="playing"?"Свързано":state==="offline"?"Изчакване на интернет":state==="embedded"?"Външно излъчване":"Автоматично възстановяване";
   for(const button of document.querySelectorAll("[data-station]")){
     const on=button.dataset.station===selected;
     button.setAttribute("aria-pressed",String(on));
@@ -33,6 +36,7 @@ function render(next, message){
 function clearTimers(){clearTimeout(retryTimer);clearTimeout(startTimer);retryTimer=startTimer=null}
 function disconnect(){
   generation++;clearTimers();
+  if(!$("embedPanel").hidden){$("embedFrame").src="about:blank";$("embedPanel").hidden=true}
   if(current){const old=current;current=null;old.pause();old.removeAttribute("src");old.load()}
 }
 function mediaMetadata(){
@@ -55,6 +59,14 @@ function connect(){
   if(!wanted)return;
   disconnect();
   if(!navigator.onLine){render("offline");return}
+  if(stations[selected].embeds){
+    const frame=$("embedFrame");
+    frame.src=stations[selected].embeds[embedIndex];
+    frame.style.height=embedIndex===0?"100px":"120px";
+    $("embedPanel").hidden=false;
+    $("embedAlternate").textContent=embedIndex===0?"Друг плеър":"Основен плеър";
+    render("embedded");return;
+  }
   const token=generation;
   const audio=new Audio();
   current=audio;
@@ -84,7 +96,7 @@ function connect(){
 function start(id=selected){
   if(!Object.hasOwn(stations,id))return;
   if(wanted&&id===selected){stop();return}
-  selected=id;save("station",id);wanted=true;attempt=0;sourceIndex=0;mediaMetadata();connect()
+  selected=id;save("station",id);wanted=true;attempt=0;sourceIndex=0;embedIndex=0;mediaMetadata();connect()
 }
 function watchdog(){
   if(!wanted||!current)return;
@@ -96,7 +108,7 @@ function watchdog(){
   if(now-lastProgress>20000)retry("watchdog");
 }
 for(const button of document.querySelectorAll("[data-station]"))button.addEventListener("click",()=>start(button.dataset.station));
-for(const button of document.querySelectorAll("[data-external]"))button.addEventListener("click",()=>{stop();window.open("https://www.radio.net/s/hardradio","_blank","noopener,noreferrer")});
+$("embedAlternate").addEventListener("click",()=>{if(wanted&&stations[selected].embeds){embedIndex=(embedIndex+1)%stations[selected].embeds.length;connect()}});
 $("play").addEventListener("click",()=>start());
 $("retry").addEventListener("click",()=>{wanted=true;attempt=0;sourceIndex=0;mediaMetadata();connect()});
 function renderVolume(){$("vol").value=String(volume);$("volValue").textContent=volume+"%"}
