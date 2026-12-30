@@ -70,7 +70,7 @@ export const projects = {
         slug: "vyperia-yt-dlp",
         files: {
             android: /^Vyperia-Android-arm64\.apk$/,
-            portable: /^Vyperia-Windows-x64\.zip$/,
+            windows: /^Vyperia\.exe$/,
         },
     },
     optimizer: {
