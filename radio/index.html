@@ -7,8 +7,8 @@
 <meta name="description" content="Шест любими радиостанции на едно място.">
 <title>Рок радио</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=4">
-<script src="radio.js?v=4" defer></script>
+<link rel="stylesheet" href="style.css?v=5">
+<script src="radio.js?v=5" defer></script>
 </head>
 <body>
 <main class="shell">
@@ -17,7 +17,6 @@
 <div class="now"><div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="now-text"><span class="eyebrow">ИЗБРАНА СТАНЦИЯ</span><h2 id="selected">Радио 1 Рок</h2><p id="status" role="status" aria-live="polite">Готово за слушане</p></div></div>
 <button class="play" id="play" type="button" aria-label="Пусни радиото"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M8 5v14l12-7z"/></svg><span id="playText">Пусни</span></button>
 <div id="volumeRow" class="volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg><label for="vol">Звук</label><input id="vol" type="range" min="0" max="100" step="1" value="100" aria-label="Сила на звука"><output id="volValue" for="vol">100%</output></div>
-<div id="embedPanel" class="embedded" hidden><iframe id="embedFrame" title="HardRadio" allow="autoplay" referrerpolicy="strict-origin-when-cross-origin"></iframe><button type="button" id="embedAlternate">Друг плеър</button></div>
 <div class="recovery"><span><i id="connectionDot"></i><span id="connection">Автоматично възстановяване</span></span><div class="tools"><button id="retry" type="button">Свържи отново</button><a id="official" href="https://radio1rock.bg/" target="_blank" rel="noopener noreferrer">Сайт ↗</a></div></div>
 </section>
 <h2 class="section-title">Станции <span>06</span></h2>
@@ -29,7 +28,7 @@
 <article class="station"><button type="button" class="station-button" data-station="vanilla" aria-pressed="false"><span class="badge vr"><strong>V</strong><small>SMOOTH</small></span><span class="station-info"><strong>Vanilla Smooth</strong><small>Лаундж, соул и джаз</small></span><span class="station-action" aria-hidden="true">▶</span></button></article>
 <article class="station"><button type="button" class="station-button" data-station="hardradio" aria-pressed="false"><span class="badge hr"><strong>HR</strong><small>METAL</small></span><span class="station-info"><strong>HardRadio</strong><small>Хард рок и метъл</small></span><span class="station-action" aria-hidden="true">▶</span></button></article>
 </section>
-<footer>При прекъсване радиото се свързва отново. За HardRadio използвайте вградения плеър.</footer>
+<footer>При прекъсване радиото се свързва отново.</footer>
 <noscript>Включете JavaScript или използвайте връзките към радиостанциите.</noscript>
 </main>
 </body>
