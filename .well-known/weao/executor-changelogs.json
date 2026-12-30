@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-29T20:44:09.807Z",
+  "fetchedAt": "2026-12-30T01:49:51.366Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -2423,8 +2423,8 @@
         "title": "Velocity",
         "trackerId": "WEAO4a1e0747",
         "_id": "680eaddf8b44717c060fcf8d",
-        "version": "1.7.7",
-        "updatedDate": "12/26/2026 at 5:50 PM UTC",
+        "version": "1.7.9",
+        "updatedDate": "12/29/2026 at 4:59 PM UTC",
         "changelogs": {
           "trackerId": "WEAO4a1e0747",
           "name": "velocity",
@@ -3653,9 +3653,25 @@
               "date": "2026-12-26T17:50:30.501Z",
               "supportedRobloxVersion": "version-52ce6b53b208434f",
               "updated": true
+            },
+            {
+              "version": "1.7.8",
+              "changelog": "Patched a new vuln\nif a script is crashing or simply not working, ask the script maker as I am not going to try debug your 10,000 line obfuscated mess of a script\n---------\nVelocity is now version 1.7.8\nClose the UI and reopen to apply the update.",
+              "timestamp": 1798463491759,
+              "date": "2026-12-28T13:11:31.759Z",
+              "supportedRobloxVersion": "version-52ce6b53b208434f",
+              "updated": true
+            },
+            {
+              "version": "1.7.9",
+              "changelog": "Updated for version-dad5a61e875c45b3\n---------\nVelocity is now version 1.7.9\nClose the UI and reopen to apply the update.",
+              "timestamp": 1798563596662,
+              "date": "2026-12-29T16:59:56.662Z",
+              "supportedRobloxVersion": "version-dad5a61e875c45b3",
+              "updated": true
             }
           ],
-          "count": 153
+          "count": 155
         }
       },
       "WEAO1af938a2": {
@@ -3663,7 +3679,7 @@
         "trackerId": "WEAO1af938a2",
         "_id": "66633ac4b29bacaa7a568fdc",
         "version": "0.1.9e",
-        "updatedDate": "12/27/2026 at 9:09 PM UTC",
+        "updatedDate": "12/29/2026 at 8:07 PM UTC",
         "changelogs": {
           "trackerId": "WEAO1af938a2",
           "name": "solara",
@@ -4685,8 +4701,8 @@
         "title": "Wave",
         "trackerId": "WEAO2c8e5827",
         "_id": "662ae7576238b7f2082f253b",
-        "version": "NEW-1.6.6_RC6_2",
-        "updatedDate": "12/26/2026 at 7:00 PM UTC",
+        "version": "NEW-1.6.6_RC7",
+        "updatedDate": "12/29/2026 at 12:38 PM UTC",
         "changelogs": {
           "trackerId": "WEAO2c8e5827",
           "name": "wave",
@@ -4747,9 +4763,17 @@
               "date": "2026-12-26T19:00:57.509Z",
               "supportedRobloxVersion": "version-52ce6b53b208434f",
               "updated": true
+            },
+            {
+              "version": "NEW-1.6.6_RC7",
+              "changelog": "Improved server connection handling to prevent Roblox freezes\nAdded account linking prompt protection\nRestricted scripts from accessing local network devices\nBlocked access to HTML and SVG files\nImproved HTTP request validation and added a 256 MB response limit\nImproved `messagebox` and `getcustomasset` security\nImproved FPS when shader and depth features are unused\nImproved Roblox datatype performance\nReduced stutters caused by log writing\nFixed Unicode input issues in Roblox\nFixed Wave UI and Drawing interfering with mouse dragging\nFixed visual glitches caused by Wave UI, Drawing, and shaders\nFixed `oth.hook` callback handling issues\nFixed filtered hooks returning incorrect errors and tracebacks\nFixed missing traceback frames in `oth.hook` callbacks\nFixed potential crashes in `getscripts` and `getmodules`\nFixed `zstddecompress` memory exhaustion with large size limits",
+              "timestamp": 1798547896095,
+              "date": "2026-12-29T12:38:16.095Z",
+              "supportedRobloxVersion": "version-dad5a61e875c45b3",
+              "updated": true
             }
           ],
-          "count": 7
+          "count": 8
         }
       },
       "WEAO74bee327": {
@@ -5472,7 +5496,7 @@
         "trackerId": "WEAO30580ddb",
         "_id": "688c1b3ccc42af0ea95977e3",
         "version": "v2",
-        "updatedDate": "12/24/2026 at 11:17 PM UTC",
+        "updatedDate": "12/29/2026 at 9:50 AM UTC",
         "changelogs": {
           "trackerId": "WEAO30580ddb",
           "name": "serotonin",

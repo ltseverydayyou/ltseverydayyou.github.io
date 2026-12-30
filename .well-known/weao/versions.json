@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-29T12:58:22.448Z",
+  "fetchedAt": "2026-12-30T01:49:51.366Z",
   "data": {
     "current": {
       "Windows": "version-dad5a61e875c45b3",
@@ -12,13 +12,13 @@
         "type": "new"
       },
       "Mac": "version-fa2c38e97b164862",
-      "MacDate": "12/29/2026, 9:50:29 AM UTC",
+      "MacDate": "12/29/2026, 11:02:10 PM UTC",
       "MacResponse": {
         "version": "0.751.0.7511608",
         "clientVersionUpload": "version-fa2c38e97b164862",
         "bootstrapperVersion": "",
-        "timestamp": 1798537829,
-        "type": "new"
+        "timestamp": 1798585330,
+        "type": "revert"
       },
       "Android": "2.744.1081",
       "AndroidDate": "10/22/2026, 11:28:36 PM UTC",
@@ -42,13 +42,13 @@
         "bootstrapperVersion": "0, 751, 0, 7511608",
         "timestamp": 1798506991
       },
-      "Mac": "version-fa2c38e97b164862",
-      "MacDate": "12/29/2026, 1:12:56 AM UTC",
+      "Mac": "version-59e78f132afa431f",
+      "MacDate": "12/29/2026, 2:23:58 PM UTC",
       "MacResponse": {
-        "version": "0.751.0.7511608",
-        "clientVersionUpload": "version-fa2c38e97b164862",
-        "bootstrapperVersion": "0,751,0,7511608",
-        "timestamp": 1798506776
+        "version": "0.753.0.7530000",
+        "clientVersionUpload": "version-59e78f132afa431f",
+        "bootstrapperVersion": "0,753,0,7530000",
+        "timestamp": 1798554238
       }
     },
     "past": {
@@ -61,13 +61,13 @@
         "timestamp": 1798154209,
         "type": "new"
       },
-      "Mac": "version-9949074535e54a0f",
-      "MacDate": "12/24/2026, 11:17:04 PM UTC",
+      "Mac": "version-59e78f132afa431f",
+      "MacDate": "12/29/2026, 10:37:11 PM UTC",
       "MacResponse": {
-        "version": "0.751.0.7511605",
-        "clientVersionUpload": "version-9949074535e54a0f",
+        "version": "0.753.0.7530000",
+        "clientVersionUpload": "version-59e78f132afa431f",
         "bootstrapperVersion": "",
-        "timestamp": 1798154224,
+        "timestamp": 1798583831,
         "type": "new"
       }
     }
