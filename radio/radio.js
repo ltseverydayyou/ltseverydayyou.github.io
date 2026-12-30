@@ -2,7 +2,9 @@
 const stations = {
   radio1: {name:"Радио 1 Рок", urls:["https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_1_ROCKAAC_H.aac?dist=WEBSITEBG","https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_1_ROCKAAC_L.aac?dist=WEBSITEBG"]},
   classic: {name:"Classic Metal Radio",urls:["https://quincy.torontocast.com:2100/stream"]},
-  zrock: {name:"Z-Rock",urls:["https://cdn.bweb.bg/radio/z-rock.mp3"]}
+  zrock: {name:"Z-Rock",urls:["https://cdn.bweb.bg/radio/z-rock.mp3"]},
+  naxi: {name:"Naxi Radio",urls:["https://naxi128ssl.streaming.rs:9152/;stream.nsv","https://naxi128ssl.streaming.rs:9152/"]},
+  vanilla: {name:"Vanilla Radio – Smooth Flavors",urls:["https://smooth.vanillaradio.com:8032/live"]}
 };
 const $ = id => document.getElementById(id);
 const read = (key, fallback) => {try{return localStorage.getItem("radio:"+key) ?? fallback}catch{return fallback}};
@@ -94,6 +96,7 @@ function watchdog(){
   if(now-lastProgress>20000)retry("watchdog");
 }
 for(const button of document.querySelectorAll("[data-station]"))button.addEventListener("click",()=>start(button.dataset.station));
+for(const button of document.querySelectorAll("[data-external]"))button.addEventListener("click",()=>{stop();window.open("https://www.radio.net/s/hardradio","_blank","noopener,noreferrer")});
 $("play").addEventListener("click",()=>start());
 $("retry").addEventListener("click",()=>{wanted=true;attempt=0;sourceIndex=0;mediaMetadata();connect()});
 function renderVolume(){$("vol").value=String(volume);$("volValue").textContent=volume+"%"}
