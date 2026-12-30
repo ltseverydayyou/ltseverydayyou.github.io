@@ -1,6 +1,6 @@
 "use strict";
 const stations = {
-  radio1: {name:"���������� 1 ������", urls:["https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_1_ROCKAAC_H.aac?dist=WEBSITEBG","https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_1_ROCKAAC_L.aac?dist=WEBSITEBG"]},
+  radio1: {name:"Радио 1 Рок", urls:["https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_1_ROCKAAC_H.aac?dist=WEBSITEBG","https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_1_ROCKAAC_L.aac?dist=WEBSITEBG"]},
   classic: {name:"Classic Metal Radio",urls:["https://quincy.torontocast.com:2100/stream"]},
   zrock: {name:"Z-Rock",urls:["https://cdn.bweb.bg/radio/z-rock.mp3"]}
 };
@@ -11,20 +11,20 @@ let selected=read("station","radio1");
 if(!Object.hasOwn(stations,selected)) selected="radio1";
 let volume=Math.max(0,Math.min(100,Number(read("volume","100"))||0));
 let current=null, wanted=false, state="ready", generation=0, attempt=0, sourceIndex=0, retryTimer=null, startTimer=null, lastProgress=0, lastPosition=-1, lastTick=0, playStarted=0;
-const statusText={ready:"������������ ���� ��������������",connecting:"���������������������",playing:"�������������� ����������",stopped:"�������������� �� ������������",buffering:"������������������ ���� �������������",offline:"�������� ����������������. ���������������������",blocked:"������������������ ����������, ���� ���� ��������������������"};
+const statusText={ready:"Готово за слушане",connecting:"Свързване…",playing:"Радиото свири",stopped:"Радиото е спряно",buffering:"Зареждане на звука…",offline:"Няма интернет. Изчакване…",blocked:"Натиснете Пусни, за да продължите"};
 function render(next, message){
   state=next;
   document.querySelector(".desk").dataset.state=state;
   $("selected").textContent=stations[selected].name;
-  $("status").textContent=message||statusText[state]||"������������������ ���������������";
-  $("playText").textContent=wanted?"��������":"����������";
-  $("play").setAttribute("aria-label",wanted?"�������� ��������������":"���������� ��������������");
+  $("status").textContent=message||statusText[state]||"Свързване отново…";
+  $("playText").textContent=wanted?"Спри":"Пусни";
+  $("play").setAttribute("aria-label",wanted?"Спри радиото":"Пусни радиото");
   $("playIcon").setAttribute("d",wanted?"M6 5h4v14H6zm8 0h4v14h-4z":"M8 5v14l12-7z");
-  $("connection").textContent=state==="playing"?"����������������":state==="offline"?"������������������ ���� ����������������":"���������������������� ����������������������������";
+  $("connection").textContent=state==="playing"?"Свързано":state==="offline"?"Изчакване на интернет":"Автоматично възстановяване";
   for(const button of document.querySelectorAll("[data-station]")){
     const on=button.dataset.station===selected;
     button.setAttribute("aria-pressed",String(on));
-    button.querySelector(".station-action").textContent=on&&wanted?"���":"���";
+    button.querySelector(".station-action").textContent=on&&wanted?"■":"▶";
   }
   try{if(navigator.mediaSession) navigator.mediaSession.playbackState=state==="playing"?"playing":wanted?"paused":"none"}catch{}
 }
@@ -34,7 +34,7 @@ function disconnect(){
   if(current){const old=current;current=null;old.pause();old.removeAttribute("src");old.load()}
 }
 function mediaMetadata(){
-  try{if(navigator.mediaSession&&typeof MediaMetadata!=="undefined")navigator.mediaSession.metadata=new MediaMetadata({title:stations[selected].name,artist:"���������� ���� ��������"})}catch{}
+  try{if(navigator.mediaSession&&typeof MediaMetadata!=="undefined")navigator.mediaSession.metadata=new MediaMetadata({title:stations[selected].name,artist:"Радио на живо"})}catch{}
 }
 function stop(mode="stopped"){
   wanted=false;attempt=0;sourceIndex=0;disconnect();render(mode)
@@ -46,7 +46,7 @@ function retry(reason){
   const index=attempt++;
   sourceIndex=(sourceIndex+1)%stations[selected].urls.length;
   const seconds=Math.min(30,2**Math.min(index+1,5));
-  render("retry","�������������������� ������������. ������ �������� �������� "+seconds+" ������.");
+  render("retry","Прекъсната връзка. Нов опит след "+seconds+" сек.");
   retryTimer=setTimeout(()=>{retryTimer=null;if(wanted)connect()},seconds*1000)
 }
 function connect(){
