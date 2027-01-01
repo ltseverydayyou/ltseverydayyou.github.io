@@ -6,9 +6,12 @@
 <meta name="theme-color" content="#071522">
 <meta name="description" content="Седем любими радиостанции на едно място.">
 <title>Рок радио</title>
-<link rel="icon" href="icon.svg?v=7" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=7">
-<script src="radio.js?v=7" defer></script>
+<link rel="icon" href="icon.svg?v=8" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css?v=8">
+<script src="radio.js?v=8" defer></script>
+<script src="player.js?v=8" defer></script>
 </head>
 <body>
 <main class="shell">
@@ -16,6 +19,7 @@
 <section class="desk" aria-labelledby="selected">
 <div class="now"><div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="now-text"><span class="eyebrow">ИЗБРАНА СТАНЦИЯ</span><h2 id="selected">Радио 1 Рок</h2><p id="status" role="status" aria-live="polite">Готово за слушане</p></div></div>
 <button class="play" id="play" type="button" aria-label="Пусни радиото"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M8 5v14l12-7z"/></svg><span id="playText">Пусни</span></button>
+<audio id="radioAudio" preload="none" playsinline aria-hidden="true"></audio>
 <div id="volumeRow" class="volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg><label for="vol">Звук</label><input id="vol" type="range" min="0" max="100" step="1" value="100" aria-label="Сила на звука"><output id="volValue" for="vol">100%</output></div>
 <div class="recovery"><span><i id="connectionDot"></i><span id="connection">Автоматично възстановяване</span></span><div class="tools"><button id="retry" type="button">Свържи отново</button><a id="official" href="https://radio1rock.bg/" target="_blank" rel="noopener noreferrer">Сайт ↗</a></div></div>
 </section>
@@ -29,7 +33,7 @@
 <article class="station"><button type="button" class="station-button" data-station="hardradio" aria-pressed="false"><span class="badge hr"><strong>HR</strong><small>METAL</small></span><span class="station-info"><strong>HardRadio</strong><small>Хард рок и метъл</small></span><span class="station-action" aria-hidden="true">▶</span></button></article>
 <article class="station"><button type="button" class="station-button" data-station="bgradio" aria-pressed="false"><span class="badge bg"><strong>БГ</strong><small>РАДИО</small></span><span class="station-info"><strong>БГ Радио</strong><small>Българска музика</small></span><span class="station-action" aria-hidden="true">▶</span></button></article>
 </section>
-<footer>При прекъсване радиото се свързва отново.</footer>
+<footer>При прекъсване радиото се свързва отново. Слушането във фон и управлението от заключен екран зависят от браузъра.</footer>
 <noscript>Включете JavaScript или използвайте връзките към радиостанциите.</noscript>
 </main>
 </body>
