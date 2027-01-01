@@ -1,24 +1,24 @@
 {
-  "fetchedAt": "2026-12-19T15:14:58.686Z",
+  "fetchedAt": "2027-01-01T18:02:46.548Z",
   "data": {
     "current": {
-      "Windows": "version-c1f9d027352b4852",
-      "WindowsDate": "12/19/2026, 12:47:33 AM UTC",
+      "Windows": "version-dad5a61e875c45b3",
+      "WindowsDate": "12/29/2026, 9:50:10 AM UTC",
       "WindowsResponse": {
-        "version": "0.751.0.7511602",
-        "clientVersionUpload": "version-c1f9d027352b4852",
+        "version": "0.751.0.7511608",
+        "clientVersionUpload": "version-dad5a61e875c45b3",
         "bootstrapperVersion": "",
-        "timestamp": 1797641253,
+        "timestamp": 1798537810,
         "type": "new"
       },
-      "Mac": "version-946bb971ab374656",
-      "MacDate": "12/15/2026, 8:14:39 PM UTC",
+      "Mac": "version-fa2c38e97b164862",
+      "MacDate": "12/29/2026, 11:02:10 PM UTC",
       "MacResponse": {
-        "version": "0.751.0.7511587",
-        "clientVersionUpload": "version-946bb971ab374656",
+        "version": "0.751.0.7511608",
+        "clientVersionUpload": "version-fa2c38e97b164862",
         "bootstrapperVersion": "",
-        "timestamp": 1797365679,
-        "type": "new"
+        "timestamp": 1798585330,
+        "type": "revert"
       },
       "Android": "2.744.1081",
       "AndroidDate": "10/22/2026, 11:28:36 PM UTC",
@@ -26,48 +26,48 @@
         "version": "2.744.1081",
         "timestamp": 1792711716
       },
-      "iOS": "2.751.1587",
-      "iOSDate": "12/17/2026, 4:15:55 PM UTC",
+      "iOS": "2.751.1608",
+      "iOSDate": "12/30/2026, 8:51:28 PM UTC",
       "iOSResponse": {
-        "version": "2.751.1587",
-        "timestamp": 1797524155
+        "version": "2.751.1608",
+        "timestamp": 1798663888
       }
     },
     "future": {
-      "Windows": "version-c1f9d027352b4852",
-      "WindowsDate": "12/18/2026, 4:16:11 PM UTC",
+      "Windows": "version-dad5a61e875c45b3",
+      "WindowsDate": "12/29/2026, 1:16:31 AM UTC",
       "WindowsResponse": {
-        "version": "0.751.0.7511602",
-        "clientVersionUpload": "version-c1f9d027352b4852",
-        "bootstrapperVersion": "0, 751, 0, 7511602",
-        "timestamp": 1797610571
+        "version": "0.751.0.7511608",
+        "clientVersionUpload": "version-dad5a61e875c45b3",
+        "bootstrapperVersion": "0, 751, 0, 7511608",
+        "timestamp": 1798506991
       },
-      "Mac": "version-946bb971ab374656",
-      "MacDate": "12/14/2026, 1:44:18 PM UTC",
+      "Mac": "version-59e78f132afa431f",
+      "MacDate": "12/29/2026, 2:23:58 PM UTC",
       "MacResponse": {
-        "version": "0.751.0.7511587",
-        "clientVersionUpload": "version-946bb971ab374656",
-        "bootstrapperVersion": "0,751,0,7511587",
-        "timestamp": 1797255858
+        "version": "0.753.0.7530000",
+        "clientVersionUpload": "version-59e78f132afa431f",
+        "bootstrapperVersion": "0,753,0,7530000",
+        "timestamp": 1798554238
       }
     },
     "past": {
-      "Windows": "version-43c2aca1168645f1",
-      "WindowsDate": "12/17/2026, 11:48:22 PM UTC",
+      "Windows": "version-52ce6b53b208434f",
+      "WindowsDate": "12/24/2026, 11:16:49 PM UTC",
       "WindowsResponse": {
-        "version": "0.751.0.7511594",
-        "clientVersionUpload": "version-43c2aca1168645f1",
+        "version": "0.751.0.7511605",
+        "clientVersionUpload": "version-52ce6b53b208434f",
         "bootstrapperVersion": "",
-        "timestamp": 1797551302,
+        "timestamp": 1798154209,
         "type": "new"
       },
-      "Mac": "version-9dfb6a41b3924b16",
-      "MacDate": "12/8/2026, 5:00:25 PM UTC",
+      "Mac": "version-59e78f132afa431f",
+      "MacDate": "12/29/2026, 10:37:11 PM UTC",
       "MacResponse": {
-        "version": "0.750.0.7502041",
-        "clientVersionUpload": "version-9dfb6a41b3924b16",
+        "version": "0.753.0.7530000",
+        "clientVersionUpload": "version-59e78f132afa431f",
         "bootstrapperVersion": "",
-        "timestamp": 1796749225,
+        "timestamp": 1798583831,
         "type": "new"
       }
     }
