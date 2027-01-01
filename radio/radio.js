@@ -16,10 +16,20 @@ if(!Object.hasOwn(stations,selected)) selected="radio1";
 let volume=Math.max(0,Math.min(100,Number(read("volume","100"))||0));
 let current=null, wanted=false, state="ready", generation=0, attempt=0, sourceIndex=0, retryTimer=null, startTimer=null, lastProgress=0, lastPosition=-1, lastTick=0, playStarted=0;
 const statusText={ready:"Готово за слушане",connecting:"Свързване…",playing:"Радиото свири",stopped:"Радиото е спряно",buffering:"Зареждане на звука…",offline:"Няма интернет. Изчакване…",blocked:"Натиснете Пусни, за да продължите"};
+let renderedStation=null;
 function render(next, message){
   state=next;
+  const changed=renderedStation!==null&&renderedStation!==selected;
+  renderedStation=selected;
   document.querySelector(".desk").dataset.state=state;
   $("selected").textContent=stations[selected].name;
+  if(changed&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    const title=document.querySelector(".now-text");
+    if(title?.animate){
+      title.getAnimations().forEach(animation=>animation.cancel());
+      title.animate([{opacity:0.32,transform:"translateY(5px)"},{opacity:1,transform:"translateY(0)"}],{duration:280,easing:"cubic-bezier(.2,.8,.2,1)"});
+    }
+  }
   $("official").href=stations[selected].site;
   $("status").textContent=message||statusText[state]||"Свързване отново…";
   $("playText").textContent=wanted?"Спри":"Пусни";
@@ -101,7 +111,7 @@ function watchdog(){
 for(const button of document.querySelectorAll("[data-station]"))button.addEventListener("click",()=>start(button.dataset.station));
 $("play").addEventListener("click",()=>start());
 $("retry").addEventListener("click",()=>{wanted=true;attempt=0;sourceIndex=0;mediaMetadata();connect()});
-function renderVolume(){$("vol").value=String(volume);$("volValue").textContent=volume+"%"}
+function renderVolume(){$("vol").value=String(volume);$("vol").style.setProperty("--volume",volume+"%");$("volValue").textContent=volume+"%"}
 $("vol").addEventListener("input",()=>{volume=Number($("vol").value);save("volume",volume);if(current)current.volume=volume/100;renderVolume()});
 window.addEventListener("offline",()=>{if(wanted){disconnect();render("offline")}});
 window.addEventListener("online",()=>{if(wanted&&(state==="offline"||state==="retry"))connect()});
