@@ -24,7 +24,7 @@ function mediaMetadata(){
     if(session()&&typeof MediaMetadata!=="undefined"){
       session().metadata=new MediaMetadata({
         title:stations[selected].name,artist:config.title,album:"Радио на живо",
-        artwork:[192,512].map(size=>({src:new URL("icon-"+size+".png",location.href).href,sizes:size+"x"+size,type:"image/png"}))
+        artwork:[{src:new URL(document.querySelector('[data-station="'+selected+'"] .station-logo img')?.getAttribute("src")?.replace(/\.png$/,"-art.png")||"icon-192.png",location.href).href,sizes:"256x256",type:"image/png"}]
       });
       if(typeof session().setPositionState==="function")session().setPositionState();
     }
@@ -144,7 +144,7 @@ function watchdog(foreground=false){
   if(gap>12000&&!foreground){lastProgress=now;return}
   if(now-lastProgress>20000&&(gap<=12000||audio.readyState<3||state==="buffering"))retry()
 }
-for(const button of document.querySelectorAll("[data-station]"))button.addEventListener("click",()=>start(button.dataset.station));
+for(const button of document.querySelectorAll("[data-station]")){button.addEventListener("click",()=>start(button.dataset.station));const logo=button.querySelector(".station-logo img");if(logo){logo.addEventListener("error",()=>{logo.hidden=true});if(logo.complete&&!logo.naturalWidth)logo.hidden=true}}
 $("play").addEventListener("click",()=>start());
 $("retry").addEventListener("click",()=>{if(streamable(selected)){wanted=true;paused=false;attempt=0;sourceIndex=0;mediaMetadata();connect()}});
 $("previous")?.addEventListener("click",()=>cycle(-1));
