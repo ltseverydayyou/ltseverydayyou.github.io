@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-31T03:32:58.320Z",
+  "fetchedAt": "2027-01-01T01:33:38.117Z",
   "data": {
     "mode": "per-exploit",
     "endpointPattern": "https://weao.xyz/api/status/exploits/changelogs/{exploit}",
@@ -8474,8 +8474,8 @@
         "title": "Axis",
         "trackerId": "WEAO4ef9k768",
         "_id": "6a8fee3adb361db6523cd934",
-        "version": "0.5.9-9d6d11adf3052d8c",
-        "updatedDate": "12/08/2026 at 10:43 PM UTC",
+        "version": "0.6.2-3360ab19232b3c0c",
+        "updatedDate": "12/29/2026 at 9:50 AM UTC",
         "changelogs": {
           "trackerId": "WEAO4ef9k768",
           "name": "axis",
@@ -8784,9 +8784,73 @@
               "date": "2026-12-08T22:43:15.390Z",
               "supportedRobloxVersion": "version-70bb79661b974de9",
               "updated": true
+            },
+            {
+              "version": "0.5.9-9d6d11ade91dec58",
+              "changelog": "Updated to version-dd5930ab197f4590",
+              "timestamp": 1797378953116,
+              "date": "2026-12-15T23:55:53.116Z",
+              "supportedRobloxVersion": "version-dd5930ab197f4590",
+              "updated": true
+            },
+            {
+              "version": "0.5.9-9d6d11ad1baacb27",
+              "changelog": "Updated to version-43c2aca1168645f1",
+              "timestamp": 1797551338328,
+              "date": "2026-12-17T23:48:58.328Z",
+              "supportedRobloxVersion": "version-43c2aca1168645f1",
+              "updated": true
+            },
+            {
+              "version": "0.5.9-9d6d11ad6b3cfd06",
+              "changelog": "Updated to version-c1f9d027352b4852",
+              "timestamp": 1797641264361,
+              "date": "2026-12-19T00:47:44.361Z",
+              "supportedRobloxVersion": "version-c1f9d027352b4852",
+              "updated": true
+            },
+            {
+              "version": "0.6.0-b64b0f996b3cfd06",
+              "changelog": "Axis Update 🎄🎄❄️❄️🎅🎅🤶🤶🎁🎁\n\n- Axis now supports any external/script config, you can get any config you have, whether its from another external you used to own or not, and put it in your axis config folder, it will automatically rewrite it to support Axis and you can enjoy using your config! [ PREMIUM ONLY ]\n\n# AR2 (Apocalypse Rising 2)\n- Fixed Silentaim issues due to there camera-system\n- Added Loot ESP, Allows you to see all loot nearby \n- Alongside Item Rarity ranking,  Categorization within military, medical, valuables etc \n- Vehicle ESP\n- Zombies, Corpses, Players, and more\n\n\n# Auto-Update\n- Within our past updates, we've had a few issues which caused in a downtime of up to 50 minutes, we've switched to a more reliable, faster, higher quality system to ensure our users get the best compatability no matter what version they're on alongside less issues.\n\n\n- Merry Christmas! New Themes + More\n- ALL FPS DROPS RELATED TO ROBLOX CAUSED BY AXIS HAS BEEN FIXED TOO\n- Several overlay changes\n- Fixed Aspect Ratio\n- Fixed Axis Crashes caused by AI Assistant written configs\n- Fixed Roblox Crashes caused by unstable configs\n- Fixed Fly Stutters\n- MAJOR Optimization updates, axis no longer takes up excessive gpu, cpu, ram usage, with a record of 0.1% cpu usage with most features on, you should get way better cpu usage and everything else now.\n- Fixed ESP jitters and desync (very minor, but not bad to fix)\n- Fixed Aimbot being too blatant, smoothness values now go up to 100.\n- Fixed not being able to set MOUSE1 | MOUSE2 as keybinds.\n- FOV Now follows your actual view and based FOV",
+              "timestamp": 1797984030456,
+              "date": "2026-12-23T00:00:30.456Z",
+              "supportedRobloxVersion": "version-c1f9d027352b4852",
+              "updated": true
+            },
+            {
+              "version": "0.6.0-b64b0f99a2005164",
+              "changelog": "Updated to version-52ce6b53b208434f",
+              "timestamp": 1798154214821,
+              "date": "2026-12-24T23:16:54.821Z",
+              "supportedRobloxVersion": "version-52ce6b53b208434f",
+              "updated": true
+            },
+            {
+              "version": "0.6.1-9c0394c0a2005164",
+              "changelog": "- Axis Update\n\nFixed Noclip\nFixed gravity\nFixed long jump\nfixed bunny hop and up to 6x boost now\nfixed anti void \nfixed lighting issues\n\n\nadded silentaim spread (humanize -> spread)\nfixed auto kill making your shit go crazy if you alt tabbed\n\nenemy list, you can now mark players as enemies\nchanged esp default colors\n\nai assistant\nnew model way smarter and nicer now\nbetter config making now and way better and no longer broken configs\nnow waits for msgs to finish etc alot more\n\nfixed aimbot sens\nfixed aimbot smoothness \nmore\n\n",
+              "timestamp": 1798421127101,
+              "date": "2026-12-28T01:25:27.101Z",
+              "supportedRobloxVersion": "version-52ce6b53b208434f",
+              "updated": true
+            },
+            {
+              "version": "0.6.2-3360ab19a2005164",
+              "changelog": "fixed skin changer\n67",
+              "timestamp": 1798466307461,
+              "date": "2026-12-28T13:58:27.461Z",
+              "supportedRobloxVersion": "version-52ce6b53b208434f",
+              "updated": true
+            },
+            {
+              "version": "0.6.2-3360ab19232b3c0c",
+              "changelog": "Updated to version-dad5a61e875c45b3",
+              "timestamp": 1798537828098,
+              "date": "2026-12-29T09:50:28.098Z",
+              "supportedRobloxVersion": "version-dad5a61e875c45b3",
+              "updated": true
             }
           ],
-          "count": 38
+          "count": 46
         }
       },
       "WEAO28fj47ht": {
