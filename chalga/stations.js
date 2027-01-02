@@ -32,7 +32,11 @@ window.RadioConfig={
       "name": "Радио Пайнер",
       "site": "https://www.payner.bg/medii/",
       "urls": [],
-      "listen": "https://online-radio-bg.com/painer"
+      "embed": {
+        "url": "https://i.cdn.bg/live/S8LTlYjQhF",
+        "height": 195,
+        "provider": "Radio Payner / Evolink"
+      }
     },
     "veselinaretro": {
       "name": "Веселина Ретро",
@@ -51,8 +55,14 @@ window.RadioConfig={
     "jega": {
       "name": "Радио Жега",
       "site": "https://www.radiojega.com/",
-      "urls": [],
-      "listen": "https://www.radiojega.com/"
+      "urls": [
+        "https://g5.turbohost.eu/proxy/radiojega/stream"
+      ],
+      "embed": {
+        "url": "https://radioko.com/embed/player/?s=bg/%D1%80%D0%B0%D0%B4%D0%B8%D0%BE-%D0%B6%D0%B5%D0%B3%D0%B0-96&t=dark",
+        "height": 80,
+        "provider": "radioko"
+      }
     },
     "lelemale": {
       "name": "Радио Леле Мале",
@@ -63,15 +73,27 @@ window.RadioConfig={
     },
     "chalgahit": {
       "name": "Радио Чалга Хит",
-      "site": "https://online-radio-bg.com/chalga-hit",
+      "site": "https://onlineradiobox.com/bg/chalgahit/",
       "urls": [],
-      "listen": "https://online-radio-bg.com/chalga-hit"
+      "embed": {
+        "url": "chalgahit-player.html",
+        "height": 130,
+        "provider": "Online Radio Box",
+        "local": true
+      }
     },
     "folkbg": {
       "name": "Радио Фолк БГ",
       "site": "https://folkbg.net/",
-      "urls": [],
-      "listen": "https://online-radio-bg.com/folk-bg"
+      "urls": [
+        "https://listen.folkbg.net:8443/folkbg",
+        "https://folkbg.ombadmin.com/folkbg"
+      ],
+      "embed": {
+        "url": "https://radioko.com/embed/player/?s=bg/folkbg-player-2&t=dark",
+        "height": 80,
+        "provider": "radioko"
+      }
     },
     "megahit": {
       "name": "Радио Мега Хит",
@@ -97,7 +119,9 @@ window.RadioConfig={
     "chakaraka": {
       "name": "Радио Чака Рака",
       "site": "https://online-radio-bg.com/radio-caka-raka",
-      "urls": []
+      "urls": [
+        "https://play-radio0.jump.bg:7146/;"
+      ]
     },
     "partymix": {
       "name": "Радио Парти Микс",
@@ -108,8 +132,15 @@ window.RadioConfig={
     },
     "adrenalina": {
       "name": "Радио Адреналина",
-      "site": "https://bg-radio.org/radioadrenalina/",
-      "urls": []
+      "site": "https://radioadrenalina.free.bg/",
+      "urls": [
+        "https://ssl22.radyotelekom.com/8386/stream"
+      ],
+      "embed": {
+        "url": "https://ssl22.radyotelekom.com/cp/widgets/player/single/?p=8386",
+        "height": 110,
+        "provider": "Radio Adrenalina"
+      }
     },
     "nazdravegold": {
       "name": "Наздраве Gold",
