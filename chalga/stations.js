@@ -148,33 +148,11 @@ window.RadioConfig={
       "urls": [
         "https://gold.123castbg.eu/stream"
       ]
-    },
-    "ultrablagoevgrad": {
-      "name": "Ултра • Благоевград",
-      "site": "https://play.radioultra.bg/",
-      "urls": [
-        "https://play.radioultra.bg/?stream=1&ch=blagoevgrad",
-        "https://play.radioultra.bg/?stream=1&ch=ultra-low"
-      ],
-      "cacheBust": true
-    },
-    "ultrasandanski": {
-      "name": "Ултра • Сандански",
-      "site": "https://play.radioultra.bg/",
-      "urls": [
-        "https://play.radioultra.bg/?stream=1&ch=sandanski",
-        "https://play.radioultra.bg/?stream=1&ch=ultra-low"
-      ],
-      "cacheBust": true
-    },
-    "ultrapazardzhik": {
-      "name": "Ултра • Пазарджик",
-      "site": "https://play.radioultra.bg/",
-      "urls": [
-        "https://play.radioultra.bg/?stream=1&ch=pazardzhik",
-        "https://play.radioultra.bg/?stream=1&ch=ultra-low"
-      ],
-      "cacheBust": true
     }
+  },
+  "aliases": {
+    "ultrablagoevgrad": "ultra",
+    "ultrasandanski": "ultra",
+    "ultrapazardzhik": "ultra"
   }
 };

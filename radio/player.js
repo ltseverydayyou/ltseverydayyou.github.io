@@ -11,7 +11,7 @@ let embeddedActive=false;
 const read=(key,fallback)=>{try{return localStorage.getItem(config.key+":"+key)??fallback}catch{return fallback}};
 const save=(key,value)=>{try{localStorage.setItem(config.key+":"+key,value)}catch{}};
 let selected=read("station",config.defaultStation);
-if(!Object.hasOwn(stations,selected))selected=config.defaultStation;
+if(!Object.hasOwn(stations,selected)){selected=config.aliases?.[selected]||config.defaultStation;if(!Object.hasOwn(stations,selected))selected=config.defaultStation;save("station",selected)}
 let volume=Math.max(0,Math.min(100,Number(read("volume","100"))||0));
 let wanted=false,paused=false,attached=false,state="ready",generation=0,attempt=0,sourceIndex=0,retryTimer=null,startTimer=null,retryDue=0,lastProgress=0,lastPosition=-1,lastTick=0,playStarted=0,listeners=null,renderedStation=null;
 const statusText={ready:"Готово за слушане",connecting:"Свързване…",playing:"Радиото свири",stopped:"Радиото е спряно",paused:"На пауза",buffering:"Зареждане на звука…",offline:"Няма интернет. Изчакване…",blocked:"Натиснете Пусни, за да продължите",embeddedReady:"Готов вграден плеър",embedded:"Натиснете ▶ във вградения плеър.",external:"Няма достъпен плеър. Използвайте Сайт."};

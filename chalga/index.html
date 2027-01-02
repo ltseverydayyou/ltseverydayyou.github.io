@@ -11,8 +11,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="../radio/style.css?v=9">
 <link rel="stylesheet" href="theme.css?v=2">
-<script src="stations.js?v=2" defer></script>
-<script src="../radio/player.js?v=10" defer></script>
+<script src="stations.js?v=3" defer></script>
+<script src="../radio/player.js?v=11" defer></script>
 </head>
 <body class="chalga">
 <main class="shell">
@@ -25,7 +25,7 @@
 <div id="volumeRow" class="volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg><label for="vol">Звук</label><input id="vol" type="range" min="0" max="100" step="1" value="100" aria-label="Сила на звука"><output id="volValue" for="vol">100%</output></div>
 <div class="recovery"><span><i id="connectionDot"></i><span id="connection">Автоматично възстановяване</span></span><div class="tools"><button id="retry" type="button">Свържи отново</button><button id="fallbackPlayer" type="button" hidden>Резервен плеър</button><a id="official" href="https://www.radioveronika.bg/" target="_blank" rel="noopener noreferrer">Сайт ↗</a></div></div>
 </section>
-<div class="station-header"><h2 class="section-title">Станции <span id="stationCount">20</span></h2><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="stationSearch" type="search" placeholder="Търси станция…" aria-label="Търси радиостанция" autocomplete="off"></label></div>
+<div class="station-header"><h2 class="section-title">Станции <span id="stationCount">17</span></h2><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="stationSearch" type="search" placeholder="Търси станция…" aria-label="Търси радиостанция" autocomplete="off"></label></div>
 <section class="stations" aria-label="Избери радиостанция">
 <article class="station"><button type="button" class="station-button" data-station="veselina" aria-pressed="false"><span class="badge station-logo"><img src="logos/veselina.png" alt="" width="352" height="208" decoding="async" aria-hidden="true"></span><span class="station-info"><strong>Радио Веселина</strong><small>Хитове и балкански ритми</small></span><span class="station-action" aria-hidden="true">▶</span></button></article>
 <article class="station"><button type="button" class="station-button" data-station="veronika" aria-pressed="true"><span class="badge station-logo"><img src="logos/veronika.png" alt="" width="352" height="208" decoding="async" aria-hidden="true"></span><span class="station-info"><strong>Радио Вероника</strong><small>Поп-фолк и балканска музика</small></span><span class="station-action" aria-hidden="true">▶</span></button></article>
@@ -44,9 +44,6 @@
 <article class="station"><button type="button" class="station-button" data-station="partymix" aria-pressed="false"><span class="badge station-logo"><img src="logos/partymix.png" alt="" width="352" height="208" decoding="async" aria-hidden="true"></span><span class="station-info"><strong>Радио Парти Микс</strong><small>Поп-фолк и балкански хитове</small></span><span class="station-action" aria-hidden="true">▶</span></button></article>
 <article class="station"><button type="button" class="station-button" data-station="adrenalina" aria-pressed="false"><span class="badge station-logo"><img src="logos/adrenalina.png" alt="" width="352" height="208" decoding="async" aria-hidden="true"></span><span class="station-info"><strong>Радио Адреналина</strong><small>Стари и нови чалга хитове</small></span><span class="station-action" aria-hidden="true">▶</span></button></article>
 <article class="station"><button type="button" class="station-button" data-station="nazdravegold" aria-pressed="false"><span class="badge station-logo"><img src="logos/nazdravegold.png" alt="" width="352" height="208" decoding="async" aria-hidden="true"></span><span class="station-info"><strong>Наздраве Gold</strong><small>Допълнителен канал • Наздраве</small></span><span class="station-action" aria-hidden="true">▶</span></button></article>
-<article class="station"><button type="button" class="station-button" data-station="ultrablagoevgrad" aria-pressed="false"><span class="badge station-logo"><img src="logos/ultra.png" alt="" width="352" height="208" decoding="async" aria-hidden="true"></span><span class="station-info"><strong>Ултра • Благоевград</strong><small>Ефирна програма</small></span><span class="station-action" aria-hidden="true">▶</span></button></article>
-<article class="station"><button type="button" class="station-button" data-station="ultrasandanski" aria-pressed="false"><span class="badge station-logo"><img src="logos/ultra.png" alt="" width="352" height="208" decoding="async" aria-hidden="true"></span><span class="station-info"><strong>Ултра • Сандански</strong><small>Сандански / Петрич</small></span><span class="station-action" aria-hidden="true">▶</span></button></article>
-<article class="station"><button type="button" class="station-button" data-station="ultrapazardzhik" aria-pressed="false"><span class="badge station-logo"><img src="logos/ultra.png" alt="" width="352" height="208" decoding="async" aria-hidden="true"></span><span class="station-info"><strong>Ултра • Пазарджик</strong><small>Ефирна програма</small></span><span class="station-action" aria-hidden="true">▶</span></button></article>
 </section>
 <p id="noStations" hidden>Няма намерени станции.</p>
 <footer>При прекъсване радиото се свързва отново. Слушането във фон и управлението от заключен екран зависят от браузъра. <br>За някои станции се използва вграден плеър на доставчика.</footer>
