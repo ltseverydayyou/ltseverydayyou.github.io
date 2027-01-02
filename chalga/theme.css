@@ -14,3 +14,5 @@
 @media(max-width:450px){.station-header{margin-top:20px;align-items:center}.search{max-width:170px;padding:7px 8px;gap:5px}.search input{font-size:12px}.chalga .station-button{min-height:128px}.chalga .play-controls{grid-template-columns:39px minmax(0,1fr) 39px;gap:6px}.chalga .play{font-size:18px}}
 @media(hover:hover){.chalga .station:hover{border-color:#aa80c4}}
 @media(prefers-reduced-motion:reduce){.chalga *, .chalga *::before,.chalga *::after{animation:none!important;transition:none!important}}
+
+.embedded-player{grid-column:1/-1;min-width:0;background:#1d132d;border:1px solid #6f5086;border-radius:13px;padding:12px;animation:rise-in .25s ease both}.embedded-caption{display:flex;flex-direction:column;gap:4px;padding:0 2px 9px;color:#f2d6ff}.embedded-caption strong{font-size:13px}.embedded-caption small{font-size:12px;color:#cdb7dc}.embedded-player iframe{display:block;width:100%;border:0;border-radius:8px;background:#1a1025}.chalga .tools{flex-wrap:wrap}.chalga .play:disabled{opacity:.5;cursor:not-allowed}
